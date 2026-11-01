@@ -706,9 +706,11 @@ def run_episode(cfg: EpisodeConfig, out: Printer) -> EpisodeResult:
             last_print = t
             c = ft["can"]
             st = fsm.state if not ecu_dead else "ECU_DOWN"
+            pedal = f"{c['pedal_pct']:3.0f}%" if c else "n/a"
+            torque_peak = f"{c['peak_hz']:.1f}Hz" if c else "n/a"
             out.raw(Color.c(f"{'':10}telemetry t={t:5.1f}s v={frame['vehicle']['speed_kph']:5.1f} km/h "
-                            f"pedal={'n/a' if not c else f'{c['pedal_pct']:3.0f}%'} "
-                            f"torque_peak={'n/a' if not c else f'{c['peak_hz']:.1f}Hz'} "
+                            f"pedal={pedal} "
+                            f"torque_peak={torque_peak} "
                             f"HR={'n/a' if d.hr_bpm is None else f'{d.hr_bpm:3.0f}'} "
                             f"pulse(cam/rad/ecg)={d.pulse['camera'][:3]}/{d.pulse['radar'][:3]}/{d.pulse['steering'][:3]} "
                             f"hands_off={d.hands_off_s:3.1f}s avail={mask_to_str(d.available_mask)} "
