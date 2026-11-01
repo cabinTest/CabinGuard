@@ -25,6 +25,8 @@ This is a Phase 1 entry for the TSYP14 CabinGuard-ADI challenge.
 
 You need Python 3.9 or newer, and no extra packages for the demo.
 
+On Windows, double-click `prototype_poc/run_demo.bat`. Otherwise, run:
+
 ```bash
 cd prototype_poc
 python live_demo_cli.py

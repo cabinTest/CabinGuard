@@ -6,6 +6,15 @@ A software simulation of the whole CabinGuard chain, from sensors to a safe stop
 
 **What it doesn't show:** clinical performance. The sensor data is simulated by the same team that wrote the detector, and detection uses hand-set rules, not a trained AI model.
 
+## Quick start on Windows
+
+Extract the ZIP if you have one, install Python 3.9 or newer, then double-click one of these files in this folder:
+
+- `run_demo.bat` opens the live demo menu.
+- `run_security_test.bat` runs the message security test.
+
+If Python is missing, the file tells you where to get it. If Windows shows a security warning, choose **More info**, then **Run anyway**, only if you trust where you got the files.
+
 ## How to make it work
 
 ### 1. Install Python
