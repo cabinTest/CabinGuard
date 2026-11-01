@@ -10,9 +10,6 @@ This is a Phase 1 entry for the TSYP14 CabinGuard-ADI challenge.
 
 - **Simulated:** the whole chain runs in software on simulated sensor data, so the results show that the logic is consistent, not how it performs clinically.
 - **Tested on real data:** the heart rules were checked on public hospital, Holter and road-driving ECG recordings, not on a steering-wheel sensor.
-- **Not done yet:** real in-car sensors and trained AI models. These are planned for Phase 2.
-
-It is not a medical device and is not certified to any safety standard.
 
 ## What's here
 
