@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-When a driver has a seizure or faints at the wheel, nobody is braking or steering. In a large US crash survey, about 1.3\% of drivers crashed because of a medical emergency, and they were more likely to be severely injured or to die. Today's driver-monitoring cameras look for tiredness and distraction, and smartwatches only help if they are worn and charged. This paper proposes CabinGuard-ADI, a system built into the car that asks the driver to wear nothing. It combines a camera, a radar, a steering wheel with touch and heart sensors, and the car's own driving data to recognize an epileptic seizure or a cardiac faint and tell them apart from normal driving. The car then warns the driver and, if no response comes, stops safely and calls for help. The stop request is protected against hacking, and health information goes only to the emergency services. In simulation, every medical episode ended in a safe stop with no false stop, although 40--45\% of seizures were missed without the camera or the radar. Tests on real heart recordings corrected two of our rules and showed that one still fires too often in everyday driving. These results support the design, but it has not yet been tested with real in-car sensors; that is the goal of Phase~2.
+When a driver has a seizure or faints at the wheel, nobody is braking or steering. In a large US crash survey, about 1.3\% of drivers crashed because of a medical emergency, and they were more likely to be severely injured or to die. Today's driver-monitoring cameras look for tiredness and distraction, and smartwatches only help if they are worn and charged. This paper proposes CabinGuard-ADI, a system built into the car that asks the driver to wear nothing. It combines a camera, a radar, a steering wheel with touch and heart sensors, and the car's own driving data to recognize an epileptic seizure or a cardiac faint and tell them apart from normal driving. The car then warns the driver and, if no response comes, stops safely and calls for help. The stop request is protected against hacking, and health information goes only to the emergency services. In our own simulation, all 40 seizure and 40 faint episodes ended in a safe stop, but without the camera or the radar 16 to 18 of the 40 seizures were missed. Tests on real heart recordings corrected two of our rules and showed that one still fires too often in everyday driving. These results check the logic, not real-world performance, which Phase~2 will test with real in-car sensors.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -170,9 +170,9 @@ We measured what matters for safety rather than per-sample accuracy: emergencies
 
 \section{Preliminary Results}
 \subsection{Simulation Results}
-Table~\ref{tab:results} summarizes 40 seizure and 40 syncope episodes, 1\,h of normal driving and 20 glove-box episodes for each sensor configuration. With all sensors working, every medical episode ended in a confirmed stop with the correct cause, and there were no false stops, but the harsh disturbances caused 17 alerts per hour. Syncope triggered an alert a median of 3.3\,s after the pulse faded, before the driver lost consciousness; confirmation then waited for the driver not to respond. Seizures triggered an alert after a median of 7.1\,s, but confirmation took longer because the assumed 10--20\,s stiff phase gives weak evidence, and during that time the system can only cut engine power.
+Table~\ref{tab:results} summarizes 40 seizure and 40 syncope episodes, 1\,h of normal driving and 20 glove-box episodes for each sensor configuration. With all sensors working, all 40 seizure and 40 syncope episodes ended in a confirmed stop with the correct cause, and there were no false stops in 1\,h of normal driving, but the harsh disturbances caused 17 alerts per hour. These counts check the logic and are not performance estimates: even 40 of 40 only shows a rate above about 91\% (95\% confidence) on this data. Syncope triggered an alert a median of 3.3\,s after the pulse faded, before the driver lost consciousness. Seizures triggered an alert after a median of 7.1\,s, but confirmation took longer because the assumed 10--20\,s stiff phase gives weak evidence, and during that time the system can only cut engine power.
 
-Syncope was still caught with any sensor removed, because the other confirmation paths take over. Seizure detection, however, lost 40--45\% of episodes without the camera or the radar, so sensing body motion is critical for seizures. None of the glove-box episodes caused a stop. In 20 attack runs, none of the 100 replayed, altered or forged messages was accepted, and when we crashed the ECU during a stop, the motion controller still completed it.
+The most useful result is what failed: without the camera or the radar, 16 to 18 of the 40 seizures were missed, so sensing body motion is critical for seizures. Syncope was caught in all 40 episodes in every row, but this is partly by design, because a collapsed simulated driver stops responding and triggers the no-response paths; with both camera and radar removed, all 40 were confirmed that way. None of the 20 glove-box episodes caused a stop, which still allows a rate of up to about 17\%. In 20 attack runs, none of the 100 replayed, altered or forged messages was accepted, and when we crashed the ECU during a stop, the motion controller still completed it.
 
 \begin{table}[t]
 \caption{Simulation Results}
@@ -184,15 +184,15 @@ Syncope was still caught with any sensor removed, because the other confirmation
  & \multicolumn{2}{c}{Seizure} & \multicolumn{2}{c}{Syncope} & Alerts & Glove-box\\
 Sensors & Detected & Delay (s) & Detected & Delay (s) & per h & stops\\
 \midrule
-All sensors & 100\% & 17.3/24.4 & 100\% & 11.3/13.7 & 17 & 0/20\\
-No camera & 60\% & 11.3/27.6 & 100\% & 12.3/14.4 & 17 & 0/20\\
-No radar & 55\% & 11.3/27.6 & 100\% & 14.1/16.6 & 17 & 0/20\\
-No wheel & 100\% & 16.1/22.2 & 100\% & 11.3/13.6 & 4 & 0/20\\
-No CAN & 100\% & 24.0/29.3 & 100\% & 13.5/16.2 & 17 & 0/20\\
-No camera, radar & 60\% & 11.3/27.6 & 100\% & 17.3/19.1 & 17 & 0/20\\
+All sensors & 40/40 & 17.3/24.4 & 40/40 & 11.3/13.7 & 17 & 0/20\\
+No camera & 24/40 & 11.3/27.6 & 40/40 & 12.3/14.4 & 17 & 0/20\\
+No radar & 22/40 & 11.3/27.6 & 40/40 & 14.1/16.6 & 17 & 0/20\\
+No wheel & 40/40 & 16.1/22.2 & 40/40 & 11.3/13.6 & 4 & 0/20\\
+No CAN & 40/40 & 24.0/29.3 & 40/40 & 13.5/16.2 & 17 & 0/20\\
+No camera, radar & 24/40 & 11.3/27.6 & 40/40 & 17.3/19.1 & 17 & 0/20\\
 \bottomrule
 \end{tabular}
-\\[2pt]\raggedright\scriptsize Delay: median/90th percentile from onset to confirmation. False stops in normal driving: 0 in every row. The cause was correct in at least 90\% of confirmed episodes in every row, and 100\% with all sensors.
+\\[2pt]\raggedright\scriptsize Delay: median/90th percentile from onset to confirmation. False stops in normal driving: 0 in every row. The cause was correct in at least 90\% of confirmed episodes in every row, and in all 80 with all sensors.
 \end{table}
 
 \subsection{Validation on Real ECG Recordings}\label{sec:real}
@@ -223,7 +223,7 @@ Arrest, sddb (20 VF onsets) & caught $\leq$60\,s; alarms/h & 18 (8\,s); 9.9 & 18
 \end{table}
 
 \subsection{Limitations}
-Our team wrote both the simulator and the detector, so the simulation shows that the logic is consistent, not how the system performs on patients. The absence of false stops applies only to the disturbances we modelled. Only the heart rules met real data, and that data came from hospital, Holter and body-electrode ECGs, with focal rather than GTC seizures in the seizure database, so it tests the rules and not a steering-wheel sensor. We revised the rules after seeing four of the six databases, and the seizure rule has no independent test yet. The seizure phases, the stuck-accelerator rate and the time to unconsciousness are literature-based assumptions awaiting clinical review. Radar in a moving car, NIR pulse reading under motion and steering-wheel ECG are all known to degrade~\cite{nowara2020,physdrive,warnecke2023}, and we do not yet know by how much in our setup.
+Our team wrote both the simulator and the detector, so the simulation shows that the logic is consistent, not how the system performs on patients. The absence of false stops applies only to the disturbances we modelled. Only the heart rules met real data, and that data came from hospital, Holter and body-electrode ECGs, with focal rather than GTC seizures in the seizure database, so it tests the rules and not a steering-wheel sensor. The revised seizure rule has no independent test yet. The seizure phases, the stuck-accelerator rate and the time to unconsciousness are literature-based assumptions awaiting clinical review. Radar in a moving car, NIR pulse reading under motion and steering-wheel ECG are all known to degrade~\cite{nowara2020,physdrive,warnecke2023}, and we do not yet know by how much in our setup.
 
 Focal seizures with impaired awareness, diabetic reactions and stroke are not covered; hypoglycemia is the planned third class, because diabetic reactions caused 20\% of medical crashes~\cite{nhtsa2009} and a gradual onset allows earlier warning. The prototype does not comply with ISO~26262 or ISO~21448; we propose that the motion controller's checks and held stop carry the higher safety integrity, with the learned models covered by a safety-of-the-intended-functionality analysis~\cite{iso26262,iso21448}.
 
