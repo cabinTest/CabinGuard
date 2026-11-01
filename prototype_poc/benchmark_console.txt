@@ -1,0 +1,22 @@
+done: full system  (41 s)
+done: no camera  (79 s)
+done: no radar  (115 s)
+done: no steering  (150 s)
+done: no CAN  (162 s)
+done: camera+radar off  (198 s)
+
+======================================================================================================================
+configuration     | SEIZURE sens  etiol.    lat med/p90 | SYNCOPE sens  etiol.    lat med/p90    C/U/B | alerts/h  MRM/h | confuser MRM
+----------------------------------------------------------------------------------------------------------------------
+full system       |       100.0%  100.0%  17.3s/ 24.4s |       100.0%  100.0%  11.3s/ 13.7s  39/1/0   |     17.0   0.00 | 0/20
+no camera         |        60.0%  100.0%  11.3s/ 27.6s |       100.0%  100.0%  12.3s/ 14.4s  38/2/0   |     17.0   0.00 | 0/20
+no radar          |        55.0%  100.0%  11.3s/ 27.6s |       100.0%   97.5%  14.1s/ 16.6s  13/26/1   |     17.0   0.00 | 0/20
+no steering       |       100.0%   90.0%  16.1s/ 22.2s |       100.0%  100.0%  11.3s/ 13.6s  38/2/0   |      4.0   0.00 | 0/20
+no CAN            |       100.0%  100.0%  24.0s/ 29.3s |       100.0%   97.5%  13.5s/ 16.2s  14/25/1   |     17.0   0.00 | 0/20
+camera+radar off  |        60.0%  100.0%  11.3s/ 27.6s |       100.0%   90.0%  17.3s/ 19.1s   0/36/4   |     17.0   0.00 | 0/20
+----------------------------------------------------------------------------------------------------------------------
+Full system, onset -> first cabin alert: seizure median   7.1s, syncope median   3.3s (p90   4.5s)
+C/U/B = syncope episodes confirmed via classifier / unresponsive / backbone path
+SecOC: 0 of 100 replayed/tampered/forged frames accepted
+Normal driving simulated: 1.0 h per configuration (benign perturbations ~3/min, far denser than real driving)
+Saved benchmark_results.json  |  total runtime 198 s

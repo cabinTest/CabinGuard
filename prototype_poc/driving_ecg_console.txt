@@ -1,0 +1,34 @@
+record     hours  med HR  HR>180  HR<30  HR>=130  relative
+drive01     1.10      89       0      0        0         4
+drive02     1.40      69       0      2        2         1
+drive03     1.54      75       0      0        0         3
+drive04     1.37      73       0      1        0        18
+drive05     1.40      73       1      3       12        45
+drive06     1.35      88       0      0        1         4
+drive07     1.48      74       0      0        0        10
+drive08     1.35      63       0      0        0         3
+drive09     1.18      69       0      0        0         2
+drive10     1.35      78       0      0        0        28
+drive11     1.35      64       0      3        0         7
+drive12     1.38      62       0      2        0         0
+drive13     1.34      97       0      0        0         9
+drive15     1.29      63       0      0        0         2
+drive16     1.08      99       0      0       16        15
+drive17a    0.48      73       0      0        0         1
+drive17b    0.42      72       0      0        0         0
+
+Total: 17 records, 20.9 h of real driving ECG. All firings are false alarms.
+rule                               events  per hour  median rec/h  records  % time
+Arrest, revised (HR>180)                1      0.05          0.00        1    0.01
+Arrest, removed branch (HR<30)         11      0.53          0.00        5    0.03
+Ictal, original (HR>=130)              31      1.48          0.00        4    0.13
+Ictal, revised (baseline-relative)    152      7.28          2.97       15    1.26
+
+Relative ictal rule: how long the rise must last (exploratory)
+must last (s)   false firings/h  real seizures  median delay (s)
+1                          7.28           8/10              11.5
+3                          5.31           8/10              13.5
+5                          2.68           7/10              15.0
+10                         1.01           7/10              21.0
+15                         0.48           6/10              28.5
+20                         0.34           6/10              33.5

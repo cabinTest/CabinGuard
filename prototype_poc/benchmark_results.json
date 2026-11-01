@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "data": "synthetic, closed-loop (synthetic_data_sim.py); NOT clinical data",
+    "episodes_per_medical_class": 40,
+    "normal_minutes_per_episode": 6.0,
+    "benign_perturbation_rate_per_min": 3.0,
+    "deadline_s": 40.0,
+    "seed": 1000
+  },
+  "full system": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 13,
+        "unresponsive": 27,
+        "backbone": 0
+      },
+      "latency_median_s": 17.3,
+      "latency_p90_s": 24.4,
+      "first_alert_median_s": 7.100000000000001,
+      "first_alert_p90_s": 18.2
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 39,
+        "unresponsive": 1,
+        "backbone": 0
+      },
+      "latency_median_s": 11.3,
+      "latency_p90_s": 13.7,
+      "first_alert_median_s": 3.3000000000000007,
+      "first_alert_p90_s": 4.5
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 17.000000000000004,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 20,
+      "false_mrm": 0
+    }
+  },
+  "no camera": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 0.6,
+      "missed": 16,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 0,
+        "unresponsive": 24,
+        "backbone": 0
+      },
+      "latency_median_s": 11.3,
+      "latency_p90_s": 27.6,
+      "first_alert_median_s": 3.8000000000000007,
+      "first_alert_p90_s": 17.5
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 38,
+        "unresponsive": 2,
+        "backbone": 0
+      },
+      "latency_median_s": 12.3,
+      "latency_p90_s": 14.399999999999999,
+      "first_alert_median_s": 3.5,
+      "first_alert_p90_s": 4.9
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 17.000000000000004,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 20,
+      "false_mrm": 0
+    }
+  },
+  "no radar": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 0.55,
+      "missed": 18,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 0,
+        "unresponsive": 22,
+        "backbone": 0
+      },
+      "latency_median_s": 11.3,
+      "latency_p90_s": 27.6,
+      "first_alert_median_s": 3.8000000000000007,
+      "first_alert_p90_s": 17.5
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 0.975,
+      "unclassified": 1,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 13,
+        "unresponsive": 26,
+        "backbone": 1
+      },
+      "latency_median_s": 14.100000000000001,
+      "latency_p90_s": 16.6,
+      "first_alert_median_s": 3.5999999999999996,
+      "first_alert_p90_s": 4.800000000000001
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 17.000000000000004,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 20,
+      "false_mrm": 0
+    }
+  },
+  "no steering": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 0.9,
+      "unclassified": 4,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 6,
+        "unresponsive": 30,
+        "backbone": 4
+      },
+      "latency_median_s": 16.1,
+      "latency_p90_s": 22.2,
+      "first_alert_median_s": 9.2,
+      "first_alert_p90_s": 12.3
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 38,
+        "unresponsive": 2,
+        "backbone": 0
+      },
+      "latency_median_s": 11.3,
+      "latency_p90_s": 13.600000000000001,
+      "first_alert_median_s": 3.9000000000000004,
+      "first_alert_p90_s": 4.800000000000001
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 4.000000000000001,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 15,
+      "false_mrm": 0
+    }
+  },
+  "no CAN": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 0,
+        "unresponsive": 40,
+        "backbone": 0
+      },
+      "latency_median_s": 24.0,
+      "latency_p90_s": 29.299999999999997,
+      "first_alert_median_s": 16.0,
+      "first_alert_p90_s": 20.3
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 0.975,
+      "unclassified": 1,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 14,
+        "unresponsive": 25,
+        "backbone": 1
+      },
+      "latency_median_s": 13.5,
+      "latency_p90_s": 16.2,
+      "first_alert_median_s": 3.3000000000000007,
+      "first_alert_p90_s": 4.5
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 17.000000000000004,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 20,
+      "false_mrm": 0
+    }
+  },
+  "camera+radar off": {
+    "seizure": {
+      "episodes": 40,
+      "sensitivity": 0.6,
+      "missed": 16,
+      "etiology_correct": 1.0,
+      "unclassified": 0,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 0,
+        "unresponsive": 24,
+        "backbone": 0
+      },
+      "latency_median_s": 11.3,
+      "latency_p90_s": 27.6,
+      "first_alert_median_s": 3.8000000000000007,
+      "first_alert_p90_s": 17.5
+    },
+    "syncope": {
+      "episodes": 40,
+      "sensitivity": 1.0,
+      "missed": 0,
+      "etiology_correct": 0.9,
+      "unclassified": 4,
+      "wrong_class": 0,
+      "confirm_paths": {
+        "classifier": 0,
+        "unresponsive": 36,
+        "backbone": 4
+      },
+      "latency_median_s": 17.3,
+      "latency_p90_s": 19.1,
+      "first_alert_median_s": 9.4,
+      "first_alert_p90_s": 11.600000000000001
+    },
+    "normal": {
+      "hours": 0.9999999999999999,
+      "nuisance_alerts_per_h": 17.000000000000004,
+      "false_mrm": 0,
+      "false_mrm_per_h": 0.0
+    },
+    "confuser": {
+      "episodes": 20,
+      "alerted": 20,
+      "false_mrm": 0
+    }
+  },
+  "secoc": {
+    "attack_runs": 20,
+    "malicious_frames_sent": 100,
+    "malicious_frames_accepted": 0
+  }
+}

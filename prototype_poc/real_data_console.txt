@@ -1,0 +1,29 @@
+1/5 R-peak detector vs. reference beat labels (mitdb, szdb) ...
+2/5 Ictal heart rate on real seizures (szdb) ...
+3/5 Arrest rule on VT/VF databases (vfdb, cudb) ...
+4/5 Arrest rule false alarms on MIT-BIH Arrhythmia ...
+5/5 Latency after documented VF onset, Holter false alarms (sddb, 20 VF onsets) ...
+
+========================================================================================================
+REAL-DATA CHECKS (PhysioNet ECG)
+--------------------------------------------------------------------------------------------------------
+R-peak detector  mitdb : 109494 beats  Se= 95.2%  PPV= 99.6%
+R-peak detector  szdb  :  73843 beats  Se= 99.2%  PPV= 99.9%
+
+Seizures (szdb, 10 seizures): baseline median 69 bpm, ictal peak median 122 bpm
+  original rule HR >= 130 bpm:                      5/10 seizures, median 63.0 s after onset
+  revised  rule HR >= max(1.3 x base, base + 25):   8/10 seizures, median 11.5 s after onset
+
+ECG arrest rule           database    VT/VF caught  median delay  false alarms/h   hours
+HR<30 or >180 (original)  vfdb     72/106 episodes         4.0 s           45.02   10.48
+HR>180 only (revised)     vfdb     67/106 episodes         4.0 s           11.45   10.48
+HR<30 or >180 (original)  cudb      49/49 episodes         5.0 s           70.65    3.86
+HR>180 only (revised)     cudb      47/49 episodes         7.0 s           19.41    3.86
+HR<30 or >180 (original)  mitdb      5/11 episodes         3.0 s           19.67   23.95
+HR>180 only (revised)     mitdb      5/11 episodes         5.0 s            0.58   23.95
+HR<30 or >180 (original)  sddb        18/20 onsets         8.0 s            9.92   210.3
+HR>180 only (revised)     sddb        18/20 onsets         8.0 s            0.83   210.3
+--------------------------------------------------------------------------------------------------------
+sddb: VF caught = rule fires within 60 s of the documented VF onset; false alarms counted in the Holter
+      hours before onset, excluding the last 10 minutes. False alarms on other databases: outside VT/VF labels.
+========================================================================================================

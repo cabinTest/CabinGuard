@@ -1,0 +1,274 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric}
+
+\begin{document}
+
+\title{CabinGuard-ADI: Wearable-Free Detection of Driver Medical Emergencies and Safe Stop}
+
+\maketitle
+
+\begin{abstract}
+When a driver has a seizure or faints at the wheel, nobody is braking or steering. In a large US crash survey, about 1.3\% of drivers crashed because of a medical emergency, and they were more likely to be severely injured or to die. Today's driver-monitoring cameras look for tiredness and distraction, and smartwatches only help if they are worn and charged. This paper proposes CabinGuard-ADI, a system built into the car that asks the driver to wear nothing. It combines a camera, a radar, a steering wheel with touch and heart sensors, and the car's own driving data to recognize an epileptic seizure or a cardiac faint and tell them apart from normal driving. The car then warns the driver and, if no response comes, stops safely and calls for help. The stop request is protected against hacking, and health information goes only to the emergency services. In simulation, every medical episode ended in a safe stop with no false stop, although 40--45\% of seizures were missed without the camera or the radar. Tests on real heart recordings corrected two of our rules and showed that one still fires too often in everyday driving. These results support the design, but it has not yet been tested with real in-car sensors; that is the goal of Phase~2.
+\end{abstract}
+
+\begin{IEEEkeywords}
+driver medical emergency, driver monitoring, sensor fusion, minimum-risk maneuver, vehicle cybersecurity, emergency call
+\end{IEEEkeywords}
+
+\section{Introduction and Motivation}
+A sudden medical emergency leaves a moving car with nobody in control. In NHTSA's analysis of the National Motor Vehicle Crash Causation Survey, which covered light passenger vehicles with emergency services dispatched, about 1.3\% of drivers crashed because of a medical emergency. Of these drivers, 69\% left the road before the collision, against 17\% of other drivers, and they were more likely to be severely injured or to die~\cite{nhtsa2009}. Seizures accounted for 35\% of these cases, blackouts for 29\%, diabetic reactions for 20\%, heart attacks for 11\% and strokes for 3\%, although the sample is small (138 drivers before weighting)~\cite{nhtsa2009}.
+
+Driver-monitoring cameras are tuned to drowsiness and distraction. Some newer cars can stop when the driver stops responding, but these functions treat every collapse alike and act only after a period of inactivity~\cite{euroncap}. Wearables can measure the heart, but a safety system cannot depend on a driver remembering to wear and charge a device.
+
+We propose CabinGuard-ADI (Acute Driver Incapacitation), which uses sensors built into the car to recognize a medical emergency early, identify which one it is, and bring the car to a safe stop. Knowing the cause matters because the right response differs: a seizure can leave the foot pressed on the accelerator, and a cardiac collapse calls for a defibrillator when help arrives.
+
+The design rests on one principle: a failed sensor must never be mistaken for a medical event, and must never prevent a needed stop. We test the logic by simulating the whole system, and we check the heart rules on real recordings from six public databases~\cite{physionet}.
+
+\section{Related Work and State of the Art}
+Euro NCAP's 2026 protocol rewards cars that warn, slow and stop when a driver becomes unresponsive, for example through sudden sickness~\cite{euroncap}. UN Regulation 157 defines a minimum-risk manoeuvre (MRM), an automatic controlled stop, for automated lane keeping~\cite{unr157}. These functions do not ask why the driver stopped responding. CabinGuard keeps the same safety net and adds early detection of the cause.
+
+Millimetre-wave radar can recover breathing and heart rate from small chest movements in static settings~\cite{alizadeh2019}, but road vibration overlaps the same frequencies in a moving car. Remote photoplethysmography (rPPG), which reads the pulse from small skin-colour changes on video, works better with near-infrared (NIR) light during driving, yet remains sensitive to head motion~\cite{nowara2020}. The PhysDrive dataset provides camera, radar and reference heart signals from 48 drivers on real roads~\cite{physdrive}. In a real-driving study of a steering wheel with built-in ECG and pulse sensors, combined heartbeat detection was usable only 52--59\% of the time~\cite{warnecke2023}. No single sensor is therefore enough. POS~\cite{wang2017pos} and Pan--Tompkins~\cite{pantompkins} are standard methods for finding the pulse in video and heartbeats in an ECG.
+
+A system that can stop a car must also be secure. The AUTOSAR standards address this with SecOC (Secure Onboard Communication), which signs messages and numbers them to prevent replay~\cite{autosarsecoc}, and with end-to-end (E2E) protection against corruption and loss~\cite{autosare2e}. ISO/SAE~21434 and UN Regulation 155 define the cybersecurity process~\cite{iso21434}, and the ROAD dataset offers real-vehicle recordings of network attacks~\cite{road}.
+
+\section{Problem Definition}
+The system distinguishes normal driving from two emergencies. The first is the generalized tonic-clonic (GTC) seizure~\cite{ilae2017}: the body first stiffens, commonly for 10--20\,s, and then jerks rhythmically, more slowly over time. The heart usually speeds up as well, in about 82\% of patients~\cite{eggleston2014}, and we assume, pending clinical review, that the stiff leg presses the accelerator in half of cases. The second is cardiac syncope~\cite{brignole2018}, a faint caused by the heart failing to pump, either because it stops or because it beats too fast to be effective. Consciousness is lost about 6--10\,s after blood stops reaching the brain~\cite{rossen1943}, which leaves a short window in which the pulse has gone but the driver still holds the wheel. If the evidence fits both emergencies equally, the system reports ``unclassified'' instead of guessing.
+
+Errors in both directions are dangerous. A missed event can be fatal, while a false alarm that stops a car in traffic creates its own risk. ``Normal driving'' must therefore include situations that resemble an emergency: sneezing, rough roads, mirror checks, taking one or both hands off the wheel, drumming fingers on the rim, a raised heart rate from stress, and sunglasses that block the camera. Our goal is to stop the car for every incapacitating event, as early as possible, while keeping needless alerts low and false stops near zero. Missing data must never block a needed stop or cause an unneeded one.
+
+\section{Proposed Methodology}
+\subsection{System Architecture}
+Fig.~\ref{fig:arch} follows the information from the sensors to the response. Four sources observe the driver, and none needs to be worn. A 940\,nm NIR camera on the instrument cluster, with its own illumination so that it works at night, tracks the face and the pulse. A 60\,GHz radar in the headliner, where the steering wheel cannot block it, senses breathing, heartbeat and body motion. The steering wheel detects hand contact and, when both palms are on the rim, a simple ECG. Finally, the vehicle's CAN network, its internal data bus, already provides steering torque, accelerator position and speed.
+
+Each source yields a few measurements plus a signal-quality score, so the system knows how far to trust it. Detection combines these measurements, and a safety state machine decides what to do. The state machine runs on the CabinGuard electronic control unit (ECU), which can only \emph{request} a stop. The request travels over a signed CAN message to the vehicle motion controller (VMC), the existing controller responsible for the car's movement. The VMC checks the request, plans the stop and commands the brakes, so a fault in CabinGuard cannot directly command the brakes. Once the car has stopped, the telematics unit calls the emergency services (SAMU~190 in Tunisia), and a V2X radio message warns nearby vehicles.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=1.6mm]}, line width=0.5pt,
+  blk/.style={draw, align=center, text width=#1, minimum height=8.5mm, inner sep=2pt}, blk/.default=19mm,
+  tall/.style={draw, align=center, text width=17mm, minimum height=39mm, inner sep=2pt}]
+\node[blk=19mm] (cam) at (1.05,1.5) {NIR camera\\(940\,nm)};
+\node[blk=19mm] (rad) at (1.05,0.5) {mmWave radar\\(60\,GHz)};
+\node[blk=19mm] (whl) at (1.05,-0.5) {Steering wheel\\(touch, ECG)};
+\node[blk=19mm] (can) at (1.05,-1.5) {CAN bus\\(torque, pedal)};
+\node[tall] (fe) at (3.55,0) {Feature extraction and signal quality};
+\node[tall] (fu) at (5.75,0) {Evidence fusion};
+\node[tall] (sm) at (7.95,0) {Safety state machine};
+\node[blk=18mm] (hsm) at (10.2,1.2) {Security module (HSM)};
+\node[blk=18mm] (tri) at (10.2,-1.2) {Triage data encoder};
+\node[blk=19mm] (vmc) at (13.5,1.2) {Vehicle motion controller};
+\node[blk=19mm] (act) at (16.4,1.2) {Brakes, steering, hazard lights};
+\node[blk=19mm] (v2x) at (16.4,0) {V2X radio};
+\node[blk=19mm] (tcu) at (13.5,-1.2) {Telematics unit};
+\node[blk=19mm] (ems) at (16.4,-1.2) {Emergency services};
+\foreach \s in {cam,rad,whl,can} \draw[->] (\s.east) -- (\s.east -| fe.west);
+\draw[->] (fe) -- (fu);
+\draw[->] (fu) -- (sm);
+\draw[->] (sm.east |- hsm) -- (hsm);
+\draw[->] (sm.east |- tri) -- (tri);
+\draw[->] (hsm) -- node[above, pos=0.62]{SecOC} (vmc);
+\draw[->] (tri) -- (tcu);
+\draw[->] (vmc) -- (act);
+\draw[->] (vmc.south) |- node[above, pos=0.72]{DENM} (v2x.west);
+\draw[->] (tcu) -- node[above]{eCall} (ems);
+\node[draw, dashed, fit=(fe)(fu)(sm)(hsm)(tri), inner sep=4pt, label={[font=\footnotesize]above:CabinGuard ECU}] {};
+\end{tikzpicture}
+\caption{CabinGuard-ADI system architecture.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Medical Event Detection Approach}
+The system updates its sensor readings every 100\,ms. In a seizure, the steering wheel picks up a steady push followed by a rhythmic shake, which appears in the 3--6\,Hz band of the steering torque, and the radar and camera see the body shaking. The accelerator may also stay pressed above 70\% while normal small steering corrections disappear. In a cardiac faint, the pulse vanishes on the radar and the camera while the wheel ECG shows a very fast or missing rhythm; hands then leave the wheel, the head drops, and the steering corrections stop.
+
+A pulse reading is one of three states: present, absent or unknown. It is ``absent'' only if the sensor has a good-quality signal, can actually see the driver, and has seen no pulse for a full second. If the face has turned away or the hands have left the wheel, the state is ``unknown''. This single rule keeps a blind sensor from looking like a stopped heart.
+
+Each sensor then contributes evidence for each emergency, with the weights listed in Table~\ref{tab:evidence}. Independent signs reinforce each other: the score for emergency $k$ is $S_k=1-\prod_m(1-w_{m,k})$, where $w_{m,k}$ is the weight from sensor $m$. A good-quality reading that sees a pulse cuts the syncope score to a fifth. If neither score reaches 0.5, the driving is considered normal. If both exceed 0.5 and are within 0.15 of each other, the result is ``unclassified''. These weights are expert estimates for now; Phase~2 will learn them from recorded data, for example with gradient-boosted trees (XGBoost~\cite{xgboost}).
+
+We do not claim a precise probability for an emergency. The stop request instead carries the uncertainty directly: which sensors are working, how many agree (weight of at least 0.3), and whether the pulse is unknown.
+
+\begin{table}[t]
+\caption{Sensor Evidence Weights}
+\label{tab:evidence}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Sensor & GTC seizure & Cardiac syncope\\
+\midrule
+CAN & 3--6\,Hz shaking 0.70; steady & no steering corrections, pedal\\
+ & push + pedal 0.50; held pedal 0.30 & released 0.45\\
+Radar & strong body motion 0.45 & no pulse 0.75; no breathing 0.55\\
+Camera & face shaking 0.45; signal loss 0.40 & no pulse 0.65; head drop 0.40\\
+Wheel & HR\,$\geq\max(1.3b,\,b{+}25)$ 0.35, & ECG $>$180\,bpm 0.70; few or no\\
+ & $b$ = driver's own baseline HR & beats 0.25 (pulse unknown);\\
+ & & both hands off 0.35\\
+\midrule
+Veto & -- & a good-quality reading sees a pulse\\
+Response & clamp the throttle early; & alert before collapse; tell EMS\\
+ & tell EMS: airway support & to bring a defibrillator\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Safety Decision and Fail-Safe Design}
+Fig.~\ref{fig:fsm} shows the six stages from normal driving to a safe stop, where $S$ is the emergency score and $v$ the vehicle speed. Normally the system only watches. If an emergency score reaches 0.5 for half a second, or the driver has shown no activity for 2\,s, it enters \emph{Suspect} and sounds a chime with a dashboard warning. After 1.5\,s without improvement, \emph{Verification} adds a vibrating seatbelt and asks the driver to press an ``I'm OK'' button.
+
+Touching the wheel never cancels an alert, because a person having a seizure grips the rim. A press while warning signs continue only delays the stop by 2\,s, and repeated presses raise an advisory and limit the speed, since a confused driver may keep pressing. An alert clears only when the evidence has gone \emph{and} the driver is visibly active, because evidence also disappears when the sensors that carried it go blind.
+
+An emergency can be confirmed in three independent ways: at least two sensors agree with a score of 0.85 or more; the score is still at least 0.5 after 6\,s of verification with no press; or the driver has shown no activity and no response for 10\,s. The third path needs no medical sensor at all, so broken sensors cannot prevent a stop. If fewer than two sensors are usable, the first path is suspended, the driver is informed, and the other two remain active.
+
+The response grows with the certainty. A suspected stuck accelerator already cuts engine power at the Suspect stage, because that is low-risk, but braking starts only after confirmation. The motion controller then brakes smoothly at 2.5\,m/s$^2$, and never above 4\,m/s$^2$, which takes about 13\,s and 200\,m from 110\,km/h. It keeps the car in its lane where the vehicle supports this; simpler cars stop in a straight line. Accelerator input is ignored during the stop, and once started the stop is held: if CabinGuard crashes or its messages stop arriving for 300\,ms, the car still completes it. The same timeout before a stop only warns the driver that monitoring is unavailable. At standstill the system applies the parking brake, unlocks the doors and places the emergency call. Stopping in a live lane remains a risk.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=1.5mm]}, line width=0.5pt,
+  st/.style={draw, minimum width=15mm, minimum height=6.5mm, align=center, inner sep=2pt},
+  lbl/.style={font=\scriptsize, align=center, inner sep=1pt}]
+\node[st] (dg) at (0,1.6) {Degraded};
+\node[st] (n) at (0,0) {Normal};
+\node[st] (s) at (3.0,0) {Suspect};
+\node[st] (v) at (6.2,0) {Verification};
+\node[st] (c) at (6.2,-2.1) {Confirmed};
+\node[st] (d) at (3.0,-2.1) {Deceleration};
+\node[st] (ss) at (0,-2.1) {Safe stop};
+\draw[->] (n) -- node[lbl, above=1pt]{$S\geq0.5$ or\\inactive 2\,s} (s);
+\draw[->] (s) -- node[lbl, above=1pt]{after 1.5\,s,\\not cleared} (v);
+\draw[->] (v) -- node[lbl, left=1pt, align=right]{$S\geq0.85$, $\geq$2 sensors;\\or no press in 6\,s;\\or inactive 10\,s} (c);
+\draw[->] (c) -- node[lbl, above=1pt]{throttle cut} (d);
+\draw[->] (d) -- node[lbl, above=1pt]{$v=0$} (ss);
+\draw[->] (s.south) to[bend left=25] node[lbl, below=1pt]{cleared, driver active} (n.south);
+\draw[->, dashed] (v.north) to[bend right=25] node[lbl, above=1pt]{button press (2\,s delay)} (s.north);
+\draw[<->] (n) -- node[lbl, right=1pt]{$<$2 usable sensors} (dg);
+\end{tikzpicture}
+\caption{Safety state machine.}
+\label{fig:fsm}
+\end{figure}
+
+\subsection{CAN/V2X Message Design and Privacy}
+On an ordinary CAN bus, any device can send any message, so a compromised infotainment unit or a plug-in OBD dongle could fake a stop command at highway speed. The stop request is therefore an 8-byte SecOC message (CAN ID 0x0F2, sent every 100\,ms). Its first three bytes state the requested action, the event class, the confidence, and which sensors are working and agree. The next byte holds part of a 32-bit message counter, and the last four hold a 32-bit HMAC-SHA256 signature computed with a key kept in a security chip (HSM). The receiver accepts only a valid signature with a counter higher than any seen before, so forged, altered and replayed messages are rejected, and three failures in a row raise a security alert. A separate heartbeat message (0x0F3) with a checksum and counter shows that CabinGuard is still alive, and the VMC's own command to the brakes (0x1A0) is protected in the same way. No heart rate or other vital sign appears on any bus. The full layout is published as a DBC file for standard CAN tools.
+
+Video and raw heart signals stay inside the ECU. After a stop, an encrypted (TLS) emergency call based on the eCall standard (EN~15722~\cite{en15722}) sends SAMU the suspected cause, a confidence band, whether a pulse is present, absent or unknown, whether the driver responded, and suggested equipment such as a defibrillator. This data is pseudonymized, not anonymous, because rescuers need the location and vehicle identity; the legal basis is the driver's vital interest. Nearby cars receive only a standard V2X warning (ETSI DENM~\cite{etsidenm}): ``dangerous situation'' (cause code 99) while slowing and ``stationary vehicle'' (94) once stopped, sent under rotating temporary identities. We deliberately avoid the standard's ``human problem'' code (93), because anyone in range can read a broadcast.
+
+\subsection{Cybersecurity and Threat Model}
+Our threat analysis follows the ISO/SAE~21434 structure and covers 14 threat scenarios. The protected assets are the stop commands, the heartbeat, biometric data, health decisions, keys and counters, the software, and the emergency message. The four trust boundaries are the in-cabin sensors, the CabinGuard ECU, the motion and braking domain, and external links such as the OBD port, infotainment, cellular and V2X. The threats include forged, replayed, tampered and unauthorized commands, missing or blinded sensors, an ECU failure, disabling the system through diagnostics, altered software, and tracking through V2X. Two risks remain only partly solved: SecOC signs messages without encrypting them, so the event class can be read on the CAN bus during an alert, and flooding the whole bus can only be limited by holding the stop and by rate limits at the gateway.
+
+\section{Evaluation Methodology}
+We tested the logic with a software prototype (\texttt{prototype\_poc/}) that runs the whole chain in a loop: simulated sensors feed the detection and the state machine, messages are signed and verified, and a simple vehicle model reacts to the commands. It contains no trained AI model: detection uses the hand-set rules above, and the ECG tests use the open-source NumPy~\cite{numpy} and SciPy~\cite{scipy} libraries. Each simulated episode draws a different driver and event, using the clinical ranges above, a resting heart rate of 60--88\,bpm, sunglasses in 10\% of cases and speeds of 60--130\,km/h. Harmless disturbances occur about three times a minute, far more often than on real roads, and a simulated driver presses ``I'm OK'' 0.8--2\,s after an alert while conscious.
+
+We measured what matters for safety rather than per-sample accuracy: emergencies confirmed within 40\,s of onset, correct cause, delay before confirmation, needless alerts and false stops per hour, and whether a driver reaching into the glove box, with hands off and face turned away, wrongly stopped the car. We repeated everything with sensors removed, and we attacked the CAN messages.
+
+\section{Preliminary Results}
+\subsection{Simulation Results}
+Table~\ref{tab:results} summarizes 40 seizure and 40 syncope episodes, 1\,h of normal driving and 20 glove-box episodes for each sensor configuration. With all sensors working, every medical episode ended in a confirmed stop with the correct cause, and there were no false stops, but the harsh disturbances caused 17 alerts per hour. Syncope triggered an alert a median of 3.3\,s after the pulse faded, before the driver lost consciousness; confirmation then waited for the driver not to respond. Seizures triggered an alert after a median of 7.1\,s, but confirmation took longer because the assumed 10--20\,s stiff phase gives weak evidence, and during that time the system can only cut engine power.
+
+Syncope was still caught with any sensor removed, because the other confirmation paths take over. Seizure detection, however, lost 40--45\% of episodes without the camera or the radar, so sensing body motion is critical for seizures. None of the glove-box episodes caused a stop. In 20 attack runs, none of the 100 replayed, altered or forged messages was accepted, and when we crashed the ECU during a stop, the motion controller still completed it.
+
+\begin{table}[t]
+\caption{Simulation Results}
+\label{tab:results}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Seizure} & \multicolumn{2}{c}{Syncope} & Alerts & Glove-box\\
+Sensors & Detected & Delay (s) & Detected & Delay (s) & per h & stops\\
+\midrule
+All sensors & 100\% & 17.3/24.4 & 100\% & 11.3/13.7 & 17 & 0/20\\
+No camera & 60\% & 11.3/27.6 & 100\% & 12.3/14.4 & 17 & 0/20\\
+No radar & 55\% & 11.3/27.6 & 100\% & 14.1/16.6 & 17 & 0/20\\
+No wheel & 100\% & 16.1/22.2 & 100\% & 11.3/13.6 & 4 & 0/20\\
+No CAN & 100\% & 24.0/29.3 & 100\% & 13.5/16.2 & 17 & 0/20\\
+No camera, radar & 60\% & 11.3/27.6 & 100\% & 17.3/19.1 & 17 & 0/20\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Delay: median/90th percentile from onset to confirmation. False stops in normal driving: 0 in every row. The cause was correct in at least 90\% of confirmed episodes in every row, and 100\% with all sensors.
+\end{table}
+
+\subsection{Validation on Real ECG Recordings}\label{sec:real}
+No public camera, radar or CAN recordings of real medical events in a car exist, but the heart rules can be tested on real ECG (Table~\ref{tab:real}). Our heartbeat detector found 95.2\% of 109{,}494 cardiologist-labelled beats in the MIT-BIH database~\cite{mitdb}, with 99.6\% of its detections correct, and 99.2\% of beats in a seizure database~\cite{szdb}.
+
+On the 10 seizures in that database, the median heart rate rose from 69 to 122\,bpm, a rise of about 50\,bpm. A fixed threshold of 130\,bpm fired in only 5 of the 10 seizures, after a median of 63\,s. A threshold relative to the driver's own resting rate $b$, $\max(1.3b,\,b{+}25)$, fired in 8 of 10 after 11.5\,s, so we adopted it. For cardiac arrest, our first rule fired on a heart rate below 30 or above 180\,bpm. The below-30 part caused most false alarms, 19.3 of 19.7 per hour on MIT-BIH, because missing beats usually mean noise or a loose electrode, not a stopped heart. Keeping only the above-180 part, which ventricular tachycardia (VT) and ventricular fibrillation (VF) still trigger, cut false alarms about 4--34$\times$ and missed a few more episodes on two databases (vfdb~\cite{sddb}, cudb~\cite{cudb}). ``Few or no beats'' is now weak evidence with the pulse marked unknown.
+
+We chose these revisions after looking at four databases, so we then checked them on two others. On the Sudden Cardiac Death Holter database~\cite{sddb}, the revised rule still caught 18 of 20 documented VF onsets, a median of 8\,s after onset, with false alarms down from 9.9 to 0.8 per hour over 210\,h. Road-driving recordings of healthy volunteers~\cite{drivedb} (17 records, 20.9\,h), where every firing is false, showed a problem. The arrest rule fired only once (0.05 per hour), but the relative seizure rule fired 7.3 times per hour against 1.5 for the fixed rule, because heart rate also rises in everyday driving. It cannot raise an alert alone, since its weight is 0.35, but it can tip other weak evidence over the threshold, and we have not measured that combined effect on real data. Requiring the rise to last 10\,s reduced this to 1.0 per hour, but caught only 7 of 10 seizures with a 21\,s delay, so this problem remains open.
+
+\begin{table}[t]
+\caption{Real ECG Results}
+\label{tab:real}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Rule, database & Metric & Initial & Revised\\
+\midrule
+Seizure, szdb (10 seizures) & fired, median delay & 5/10, 63\,s & 8/10, 11.5\,s\\
+Seizure, drivedb (20.9\,h) & false firings/h & 1.48 & 7.28\\
+Arrest, vfdb (106 episodes) & caught; alarms/h & 72; 45.0 & 67; 11.4\\
+Arrest, cudb (49 episodes) & caught; alarms/h & 49; 70.7 & 47; 19.4\\
+Arrest, mitdb (24\,h, 11 ep.) & caught; alarms/h & 5; 19.7 & 5; 0.58\\
+Arrest, sddb (20 VF onsets) & caught $\leq$60\,s; alarms/h & 18 (8\,s); 9.9 & 18 (8\,s); 0.83\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Initial: HR\,$\geq$130\,bpm; ECG HR $<$30 or $>$180\,bpm for 1\,s. Revised: HR\,$\geq\max(1.3b, b{+}25)$; ECG HR $>$180\,bpm for 1\,s. vfdb and cudb come from patients with frequent ventricular arrhythmia, which explains their higher false-alarm rates.
+\end{table}
+
+\subsection{Limitations}
+Our team wrote both the simulator and the detector, so the simulation shows that the logic is consistent, not how the system performs on patients. The absence of false stops applies only to the disturbances we modelled. Only the heart rules met real data, and that data came from hospital, Holter and body-electrode ECGs, with focal rather than GTC seizures in the seizure database, so it tests the rules and not a steering-wheel sensor. We revised the rules after seeing four of the six databases, and the seizure rule has no independent test yet. The seizure phases, the stuck-accelerator rate and the time to unconsciousness are literature-based assumptions awaiting clinical review. Radar in a moving car, NIR pulse reading under motion and steering-wheel ECG are all known to degrade~\cite{nowara2020,physdrive,warnecke2023}, and we do not yet know by how much in our setup.
+
+Focal seizures with impaired awareness, diabetic reactions and stroke are not covered; hypoglycemia is the planned third class, because diabetic reactions caused 20\% of medical crashes~\cite{nhtsa2009} and a gradual onset allows earlier warning. The prototype does not comply with ISO~26262 or ISO~21448; we propose that the motion controller's checks and held stop carry the higher safety integrity, with the learned models covered by a safety-of-the-intended-functionality analysis~\cite{iso26262,iso21448}.
+
+\section{Phase 2 Validation Plan}
+We will put the radar and NIR camera on an embedded computer, connect them to a CAN interface built from our published message definitions, and run the stop in the open-source CARLA driving simulator~\cite{carla}. Healthy volunteers on a driving simulator will provide normal driving and staged confusing situations, with ethics approval. We will add steering-wheel electrode noise and hand dropouts to the ECG recordings, and use video-EEG seizure recordings for motion, MR-NIRP~\cite{nowara2020} and PhysDrive~\cite{physdrive} for camera and radar quality, and ROAD~\cite{road} for detecting CAN attacks.
+
+Phase~2 will also introduce AI models: open-source XGBoost~\cite{xgboost} for calibrated fusion, and face-landmark and pulse networks that we will train on NIR driving data, with Face Mesh~\cite{facemesh} and EfficientPhys~\cite{efficientphys} as published design references. We will not reuse the Face Mesh model, whose model card excludes life-critical decisions, or rPPG-Toolbox~\cite{rppgtoolbox} code, whose licence restricts inferring medical conditions. No model has been trained yet. We will report false alarms per 1000\,h with confidence intervals. A neurologist and an emergency physician will review every assumption.
+
+\section{Conclusion}
+CabinGuard-ADI recognizes a driver's medical emergency early, identifies its likely cause, and stops the car even if sensors or its own computer fail. Our prototype shows that this logic holds up against the faults and attacks we modelled. Real heart recordings have already corrected two rules and exposed one open problem, which is why Phase~2 will test the system with real sensors, volunteers and clinicians.
+
+\begin{thebibliography}{99}
+\bibitem{nhtsa2009} NHTSA, ``The contribution of medical conditions to passenger vehicle crashes,'' U.S. DOT, Rep. DOT HS 811 219, Nov. 2009.
+\bibitem{euroncap} Euro NCAP, ``Safe Driving: Driver Engagement, Assessment Protocol,'' v1.1, Oct. 2025 (implementation 2026).
+\bibitem{physionet} T. Pollard \textit{et al.}, ``PhysioNet as a global platform for biomedical research,'' \textit{Nature Health}, 2026, doi:10.1038/s44360-026-00096-z.
+\bibitem{unr157} UNECE, ``UN Regulation No.~157: Automated Lane Keeping Systems,'' 2021.
+\bibitem{alizadeh2019} M. Alizadeh, G. Shaker, J. C. M. De Almeida, P. P. Morita, and S. Safavi-Naeini, ``Remote monitoring of human vital signs using mm-wave FMCW radar,'' \textit{IEEE Access}, vol.~7, pp.~54958--54968, 2019.
+\bibitem{nowara2020} E. M. Nowara, T. K. Marks, H. Mansour, and A. Veeraraghavan, ``Near-infrared imaging photoplethysmography during driving,'' \textit{IEEE Trans. Intell. Transp. Syst.}, 2020, doi:10.1109/TITS.2020.3038317.
+\bibitem{physdrive} J. Wang \textit{et al.}, ``PhysDrive: A multimodal remote physiological measurement dataset for in-vehicle driver monitoring,'' in \textit{Proc. NeurIPS Datasets and Benchmarks Track}, 2025.
+\bibitem{warnecke2023} J. M. Warnecke, J. Lasenby, and T. M. Deserno, ``Robust in-vehicle heartbeat detection using multimodal signal fusion,'' \textit{Sci. Rep.}, vol.~13, art.~20864, 2023.
+\bibitem{wang2017pos} W. Wang, A. C. den Brinker, S. Stuijk, and G. de Haan, ``Algorithmic principles of remote PPG,'' \textit{IEEE Trans. Biomed. Eng.}, vol.~64, no.~7, pp.~1479--1491, 2017.
+\bibitem{pantompkins} J. Pan and W. J. Tompkins, ``A real-time QRS detection algorithm,'' \textit{IEEE Trans. Biomed. Eng.}, vol.~32, no.~3, pp.~230--236, 1985.
+\bibitem{autosarsecoc} AUTOSAR, ``Specification of Secure Onboard Communication,'' Classic Platform R21-11, 2021.
+\bibitem{autosare2e} AUTOSAR, ``E2E Protocol Specification,'' Foundation R21-11, 2021.
+\bibitem{iso21434} ISO/SAE 21434:2021, ``Road vehicles -- Cybersecurity engineering''; UNECE Regulation No.~155, 2021.
+\bibitem{road} M. E. Verma \textit{et al.}, ``A comprehensive guide to CAN IDS data and introduction of the ROAD dataset,'' \textit{PLoS ONE}, vol.~19, no.~1, art.~e0296879, 2024.
+\bibitem{ilae2017} R. S. Fisher \textit{et al.}, ``Operational classification of seizure types by the International League Against Epilepsy,'' \textit{Epilepsia}, vol.~58, no.~4, pp.~522--530, 2017.
+\bibitem{eggleston2014} K. S. Eggleston, B. D. Olin, and R. S. Fisher, ``Ictal tachycardia: The head--heart connection,'' \textit{Seizure}, vol.~23, no.~7, pp.~496--505, 2014.
+\bibitem{brignole2018} M. Brignole \textit{et al.}, ``2018 ESC Guidelines for the diagnosis and management of syncope,'' \textit{Eur. Heart J.}, vol.~39, no.~21, pp.~1883--1948, 2018.
+\bibitem{rossen1943} R. Rossen, H. Kabat, and J. P. Anderson, ``Acute arrest of cerebral circulation in man,'' \textit{Arch. Neurol. Psychiatry}, vol.~50, no.~5, pp.~510--528, 1943.
+\bibitem{xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{en15722} EN 15722:2020, ``Intelligent transport systems -- eSafety -- eCall minimum set of data.''
+\bibitem{etsidenm} ETSI EN 302 637-3 V1.3.1, ``ITS; Basic Set of Applications; Part 3: DENM,'' 2019; ETSI TS 102 894-2, ``Common Data Dictionary.''
+\bibitem{numpy} C. R. Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol. 585, pp. 357--362, 2020.
+\bibitem{scipy} P. Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol. 17, pp. 261--272, 2020.
+\bibitem{mitdb} G. B. Moody and R. G. Mark, ``The impact of the MIT-BIH Arrhythmia Database,'' \textit{IEEE Eng. Med. Biol. Mag.}, vol.~20, no.~3, pp.~45--50, 2001 (PhysioNet mitdb).
+\bibitem{szdb} I. C. Al-Aweel \textit{et al.}, ``Postictal heart rate oscillations in partial epilepsy,'' \textit{Neurology}, vol.~53, no.~7, pp.~1590--1592, 1999 (PhysioNet szdb).
+\bibitem{sddb} S. D. Greenwald, ``Development and analysis of a ventricular fibrillation detector,'' M.S. thesis, MIT, 1986 (PhysioNet sddb and vfdb).
+\bibitem{cudb} F. M. Nolle, F. K. Badura, J. M. Catlett, R. W. Bowser, and M. H. Sketch, ``CREI-GARD, a new concept in computerized arrhythmia monitoring systems,'' \textit{Computers in Cardiology}, vol.~13, pp.~515--518, 1986 (PhysioNet cudb).
+\bibitem{drivedb} J. A. Healey and R. W. Picard, ``Detecting stress during real-world driving tasks using physiological sensors,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol.~6, no.~2, pp.~156--166, 2005 (PhysioNet drivedb).
+\bibitem{iso26262} ISO 26262:2018, ``Road vehicles -- Functional safety.''
+\bibitem{iso21448} ISO 21448:2022, ``Road vehicles -- Safety of the intended functionality.''
+\bibitem{carla} A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun, ``CARLA: An open urban driving simulator,'' in \emph{Proc. CoRL}, 2017, pp. 1--16.
+\bibitem{facemesh} Y. Kartynnik, A. Ablavatski, I. Grishchenko, and M. Grundmann, ``Real-time facial surface geometry from monocular video on mobile GPUs,'' in \emph{Proc. CVPR Workshops}, 2019, arXiv:1907.06724.
+\bibitem{efficientphys} X. Liu, B. Hill, Z. Jiang, S. Patel, and D. McDuff, ``EfficientPhys: Enabling simple, fast and accurate camera-based cardiac measurement,'' in \emph{Proc. IEEE/CVF WACV}, 2023, pp. 5008--5017.
+\bibitem{rppgtoolbox} X. Liu \emph{et al.}, ``rPPG-Toolbox: Deep remote PPG toolbox,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track}, 2023.
+\end{thebibliography}
+
+\end{document}

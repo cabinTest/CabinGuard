@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CabinGuard_eCall_OptionalTriageData",
+  "description": "Point-to-point emergency message from the vehicle TCU to the PSAP (SAMU 190, Tunisia) over an authenticated, encrypted (TLS 1.3) cellular link. Structure follows the eCall Minimum Set of Data concept (EN 15722) plus an 'optional additional data' block carrying etiology-aware triage. This is the ONLY channel that carries medical content. It is pseudonymised, not anonymous: the PSAP needs location and VIN to dispatch help. Legal basis: vital interests (GDPR Art. 9(2)(c); Tunisian Organic Law 2004-63 equivalent provisions). Data minimisation: categorical states only, no raw values, no images, no waveforms, no medical history. Phase 1: JSON for readability; a vehicle would encode the MSD in ASN.1 UPER.",
+  "type": "object",
+  "required": ["msd", "optional_triage"],
+  "additionalProperties": false,
+  "properties": {
+    "msd": {
+      "type": "object",
+      "required": ["message_id", "automatic_activation", "timestamp_utc", "vehicle_position", "vehicle_direction_deg", "vin"],
+      "additionalProperties": false,
+      "properties": {
+        "message_id": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "automatic_activation": { "type": "boolean", "const": true },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "vehicle_position": {
+          "type": "object",
+          "properties": { "lat_deg": { "type": "number" }, "lon_deg": { "type": "number" }, "position_trusted": { "type": "boolean" } }
+        },
+        "vehicle_direction_deg": { "type": "integer", "minimum": 0, "maximum": 359 },
+        "vin": { "type": "string", "description": "Required by eCall for vehicle identification; never combined with driver identity by CabinGuard." },
+        "number_of_occupants": { "type": ["integer", "null"] }
+      }
+    },
+    "optional_triage": {
+      "oneOf": [
+        { "type": "string", "const": "UNAVAILABLE", "description": "CabinGuard ECU not responding: MSD is still sent (stop was completed by the Vehicle Motion Controller)." },
+        {
+          "type": "object",
+          "required": ["suspected_etiology", "confidence_band", "detection_path", "pulse_status", "responsive_to_prompts", "seconds_since_first_alert", "vehicle_secured"],
+          "additionalProperties": false,
+          "properties": {
+            "suspected_etiology": { "enum": ["EPILEPTIC_SEIZURE_GTC", "CARDIAC_SYNCOPE", "UNCLASSIFIED_INCAPACITATION"] },
+            "confidence_band": { "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Bands, not a falsely precise probability." },
+            "detection_path": { "enum": ["classifier", "unresponsive", "backbone"] },
+            "pulse_status": { "enum": ["PRESENT", "ABSENT", "UNKNOWN"], "description": "UNKNOWN when no sensor could observe the pulse (e.g. face out of view, hands off the wheel). Never inferred from missing data." },
+            "responsive_to_prompts": { "type": "boolean" },
+            "seconds_since_first_alert": { "type": "number", "minimum": 0 },
+            "suggested_resources": { "type": "array", "items": { "enum": ["AED", "ALS", "airway", "glucose"] } },
+            "vehicle_secured": {
+              "type": "object",
+              "properties": {
+                "standstill": { "type": "boolean" }, "epb_engaged": { "type": "boolean" },
+                "hazard_lights": { "type": "boolean" }, "doors_unlocked": { "type": "boolean" },
+                "stopped_in_live_lane": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-never-transmitted": ["video", "face images or landmarks", "raw ECG / rPPG / radar waveforms", "numeric heart or respiration rate", "driver name or ID", "medical history"],
+  "x-failure-handling": "No cellular link: retry with back-off, SMS-MSD fallback, hazard lights + horn pattern continue; DENM broadcast is independent of the cellular link.",
+  "examples": [
+    {
+      "msd": { "message_id": 1, "automatic_activation": true, "timestamp_utc": "2026-11-07T10:45:31Z",
+               "vehicle_position": { "lat_deg": 36.8065, "lon_deg": 10.1815, "position_trusted": true },
+               "vehicle_direction_deg": 42, "vin": "VF1RFB00000000001", "number_of_occupants": null },
+      "optional_triage": { "suspected_etiology": "CARDIAC_SYNCOPE", "confidence_band": "HIGH", "detection_path": "classifier",
+                           "pulse_status": "ABSENT", "responsive_to_prompts": false, "seconds_since_first_alert": 20.7,
+                           "suggested_resources": ["AED", "ALS"],
+                           "vehicle_secured": { "standstill": true, "epb_engaged": true, "hazard_lights": true,
+                                                "doors_unlocked": true, "stopped_in_live_lane": true } }
+    }
+  ]
+}
