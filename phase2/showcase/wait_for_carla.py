@@ -10,6 +10,6 @@ for i in range(80):
         print("CARLA is ready.")
         sys.exit(0)
     except OSError:
-        print(f"waiting for CARLA... {3 * i} s", end="")
+        print(f"waiting for CARLA... {3 * i} s", end="\r")
         time.sleep(3)
 sys.exit(1)

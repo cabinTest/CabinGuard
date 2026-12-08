@@ -66,6 +66,7 @@ def unit():
 def firmware():
     if not os.path.exists(ARDUINO):
         return False, "arduino-cli not found"
+    run([PY, "-m", "cabinguard.keys_tool"])      # a fresh copy has no keys.h yet (it is secret, never shared)
     res = []
     for sketch, fqbn in (("vmc_esp32", "esp32:esp32:esp32"), ("sensor_node_esp32", "esp32:esp32:esp32"),
                          ("can_gateway_esp32", "esp32:esp32:esp32"), ("radar_bridge_xiao", "esp32:esp32:XIAO_ESP32C6")):
@@ -200,11 +201,13 @@ def sim_board(extra=()):
 
 
 def bus_ids():
-    run([PY, "experiments/evaluate_bus_ids.py", "--offline"])
+    # re-score the saved recording; a fresh copy has none (the raw logs are not shared), so record one first (10 min)
+    recorded = os.path.exists(os.path.join(R, "ids_bench_log.txt"))
+    run([PY, "experiments/evaluate_bus_ids.py", *(["--offline"] if recorded else [])])
     r = load("bus_ids_report.json")
     fa = sum(t["false_alarms"] for t in r["test"])
     al = sum(a["alarm"] for a in r["attacks"])
-    return fa == 0 and al == len(r["attacks"]), f"{al}/{len(r['attacks'])} attacks alarmed, {fa} false alarms ({', '.join(r['worlds'])})"
+    return len(r["attacks"]) > 0 and fa == 0 and al == len(r["attacks"]),f"{al}/{len(r['attacks'])} attacks alarmed, {fa} false alarms ({', '.join(r['worlds'])})"
 
 
 def camera():
