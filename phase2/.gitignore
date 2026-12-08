@@ -1,0 +1,29 @@
+# secrets: never commit
+keys/
+certs/
+firmware/**/keys.h
+# Arduino and Wokwi build output (binaries contain the keys)
+firmware/**/build/
+
+# generated reports: keep the summaries the paper cites, not the raw logs and recordings
+results/*
+!results/ALL_CHECKS.md
+!results/*_report.md
+!results/*_report.json
+!results/benchmark_*.md
+!results/benchmark_*.json
+!results/ids_bench_phases*.json
+
+# third-party model, downloaded separately (optional MediaPipe reference for the camera)
+models/*.task
+
+# large third-party datasets (download with the links in docs/DATASETS.md)
+datasets/
+
+# Python, tests and LaTeX build files
+__pycache__/
+*.pyc
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out

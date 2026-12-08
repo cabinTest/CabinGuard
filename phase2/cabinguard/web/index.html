@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CabinGuard-ADI · live dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg:#F4F5F7; --card:#FFFFFF; --line:#E3E6EB; --ink:#1B2333; --dim:#667085; --faint:#98A2B3;
+  --blue:#2563EB; --blue-soft:#E8EFFD; --green:#15803D; --green-soft:#E7F6EC; --amber:#B45309; --amber-soft:#FEF3E2;
+  --red:#C62828; --red-soft:#FDECEC;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+header { display:flex; align-items:center; gap:14px; padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+header h1 { font-size:19px; margin:0; font-weight:700; }
+header .tag { font-size:13px; color:var(--dim); }
+.alive { margin-left:auto; display:flex; gap:12px; font-size:12px; color:var(--dim); }
+.alive i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; background:var(--red); vertical-align:1px; }
+.alive i.on { background:#22A55A; }
+.wrap { padding:18px 24px 24px; display:grid; gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; min-width:0; }
+.card h2 { margin:0 0 12px; font-size:13px; font-weight:600; color:var(--dim); text-transform:uppercase; letter-spacing:.6px; }
+.grid-top { display:grid; grid-template-columns: 1.6fr 1fr 1fr; gap:16px; }
+.grid-mid { display:grid; grid-template-columns: 1.1fr 1fr 1fr; gap:16px; }
+.grid-bot { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+
+/* status hero */
+.hero { display:flex; flex-direction:column; gap:14px; }
+.status { display:flex; align-items:center; gap:14px; }
+.status .badge { width:14px; height:14px; border-radius:50%; background:#22A55A; flex:none; }
+.status .text { font-size:30px; font-weight:700; line-height:1.15; }
+.status .sub { font-size:14px; color:var(--dim); }
+.hero.warn .badge { background:#E8A33D; } .hero.alarm .badge { background:var(--red); } .hero.done .badge { background:var(--blue); }
+.steps { display:grid; grid-template-columns: repeat(6, 1fr); gap:6px; }
+.steps div { text-align:center; font-size:12.5px; font-weight:600; color:var(--faint); padding:8px 2px; border-radius:8px; background:#F2F4F7; }
+.steps div.done { color:var(--green); background:var(--green-soft); }
+.steps div.active { color:#fff; background:var(--blue); }
+.times { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+.times div { background:#F8F9FB; border-radius:10px; padding:8px 10px; }
+.times b { display:block; font-size:18px; }
+.times span { font-size:12px; color:var(--dim); }
+
+/* car */
+.carline { display:flex; align-items:baseline; gap:8px; }
+.speed { font-size:40px; font-weight:700; }
+.unit { color:var(--dim); }
+canvas#road { width:100%; height:150px; display:block; border-radius:10px; margin:8px 0; }
+.lights { display:flex; flex-wrap:wrap; gap:6px; }
+
+.pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:600; background:#F2F4F7; color:var(--dim); }
+.pill.ok { background:var(--green-soft); color:var(--green); }
+.pill.warn { background:var(--amber-soft); color:var(--amber); }
+.pill.bad { background:var(--red-soft); color:var(--red); }
+.pill.info { background:var(--blue-soft); color:var(--blue); }
+
+/* detection */
+.verdict { font-size:24px; font-weight:700; margin-bottom:6px; }
+.bar { height:9px; background:#EEF0F3; border-radius:6px; overflow:hidden; margin:4px 0 10px; }
+.bar > i { display:block; height:100%; width:0; background:var(--blue); transition:width .25s; }
+.bar.red > i { background:#E0574F; } .bar.amber > i { background:#E8A33D; } .bar.gray > i { background:#98A2B3; }
+.lbl { display:flex; justify-content:space-between; font-size:13px; color:var(--dim); }
+.sources { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:6px; }
+.src { border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; }
+.src b { display:block; font-size:14px; }
+.src.agree { border-color:#F0B7B3; background:var(--red-soft); }
+.src.off { background:#F2F4F7; color:var(--faint); }
+
+/* signals */
+.sig { display:grid; grid-template-columns: 128px 1fr 54px; gap:8px; align-items:center; font-size:13px; margin:5px 0; color:var(--dim); }
+.sig canvas { width:100%; height:26px; }
+.sig b { text-align:right; color:var(--ink); }
+
+/* timeline */
+.timeline { max-height:250px; overflow:auto; font-size:13.5px; }
+.timeline div { padding:6px 0; border-bottom:1px solid #F0F1F4; }
+.timeline .t { color:var(--dim); font-variant-numeric:tabular-nums; margin-right:6px; }
+
+/* security */
+.counters { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+.counter { background:#F8F9FB; border-radius:10px; padding:10px 12px; }
+.counter b { display:block; font-size:26px; }
+.counter span { font-size:12.5px; color:var(--dim); }
+.counter.bad b { color:var(--red); } .counter.ok b { color:var(--green); }
+details { margin-top:10px; font-size:13px; }
+summary { cursor:pointer; color:var(--blue); font-weight:600; }
+.mono { font-family:Consolas, "Cascadia Mono", monospace; font-size:12px; max-height:200px; overflow:auto; background:#F8F9FB; border-radius:8px; padding:8px; margin-top:6px; white-space:pre-wrap; }
+
+/* controls */
+.controls { display:grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap:16px; }
+.btns { display:flex; flex-wrap:wrap; gap:8px; }
+button { font:inherit; font-size:13.5px; padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+button:hover { border-color:var(--blue); color:var(--blue); }
+button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+button.primary:hover { background:#1D4FD8; color:#fff; }
+button.on { background:var(--red-soft); border-color:#E7A5A0; color:var(--red); }
+.hint { font-size:12.5px; color:var(--dim); margin-top:8px; }
+.truth { font-size:12.5px; color:var(--amber); margin-top:8px; }
+@media (max-width: 1200px) { .grid-top, .grid-mid, .grid-bot, .controls { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CabinGuard-ADI</h1><span class="tag">live dashboard</span>
+  <span class="tag" id="sources"></span>
+  <div class="alive" id="alive"></div>
+</header>
+
+<div class="wrap">
+  <div class="grid-top">
+    <section class="card hero" id="hero">
+      <div class="status"><span class="badge"></span>
+        <div><div class="text" id="statusText">Waiting for the car…</div><div class="sub" id="statusSub">Start a scenario below.</div></div>
+      </div>
+      <div class="steps" id="steps"><div>Alert</div><div>Are you OK?</div><div>Slowing down</div><div>Right lane</div><div>Stopped</div><div>Help called</div></div>
+      <div class="times">
+        <div><span>Event started</span><b id="tEvent">–</b></div>
+        <div><span>First warning</span><b id="tAlert">–</b></div>
+        <div><span>Confirmed</span><b id="tConf">–</b></div>
+        <div><span>Car stopped</span><b id="tStop">–</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>The car</h2>
+      <div class="carline"><span class="speed" id="speed">–</span><span class="unit">km/h</span></div>
+      <canvas id="road" width="600" height="220"></canvas>
+      <div class="lights" id="lights"></div>
+      <div class="truth" id="truth"></div>
+    </section>
+
+    <section class="card">
+      <h2>Emergency call</h2>
+      <div class="verdict" id="callState">Not needed</div>
+      <div class="lights" id="callPills"></div>
+      <div class="hint" id="callHint">Sent only after the car has stopped safely. Only the minimum data, over an encrypted link.</div>
+      <details><summary>Message received by the emergency centre</summary><div class="mono" id="msd">Nothing sent yet.</div></details>
+    </section>
+  </div>
+
+  <div class="grid-mid">
+    <section class="card">
+      <h2>What CabinGuard sees</h2>
+      <div class="verdict" id="verdict">–</div>
+      <div class="lbl"><span>How sure</span><span id="confTxt">–</span></div><div class="bar"><i id="conf"></i></div>
+      <div class="lbl"><span>Seizure signs</span><span id="szTxt"></span></div><div class="bar amber"><i id="sz"></i></div>
+      <div class="lbl"><span>Cardiac faint signs</span><span id="syTxt"></span></div><div class="bar red"><i id="sy"></i></div>
+      <div class="sources" id="srcs"></div>
+      <details><summary>AI second opinion</summary><div id="ai" style="margin-top:6px"></div></details>
+    </section>
+
+    <section class="card">
+      <h2>Driver signals</h2>
+      <div id="sigs"></div>
+      <div class="lights" style="margin-top:8px" id="pulse"></div>
+    </section>
+
+    <section class="card">
+      <h2>Timeline</h2>
+      <div class="timeline" id="events"><div class="hint">Nothing yet.</div></div>
+    </section>
+  </div>
+
+  <div class="grid-bot">
+    <section class="card">
+      <h2>Security</h2>
+      <div class="counters">
+        <div class="counter ok" id="cBlocked"><b>0</b><span>fake messages blocked</span></div>
+        <div class="counter ok" id="cAlarms"><b>0</b><span>gateway alarms</span></div>
+        <div class="counter ok" id="cHb"><b>OK</b><span>CabinGuard link</span></div>
+      </div>
+      <div class="hint" id="secHint">Every stop, brake and "I'm OK" message is signed. A message without the key is rejected.</div>
+      <details><summary>Details: what was rejected and why</summary><div class="mono" id="secDetail">No attack seen.</div></details>
+      <details><summary>Live car network (CAN) traffic</summary><div class="hint" id="load"></div><div class="mono" id="canlog"></div></details>
+    </section>
+
+    <section class="card">
+      <h2>Computer health</h2>
+      <div class="lights" id="health"></div>
+      <div class="hint" id="cycle"></div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <section class="card">
+      <h2>1 · Choose a scenario</h2>
+      <div class="btns">
+        <button class="primary" onclick="scen('syncope')">Cardiac faint</button>
+        <button class="primary" onclick="scen('seizure')">Epileptic seizure</button>
+        <button onclick="scen('normal')">Normal driving</button>
+        <button onclick="scen('confuser')">Reaching for the glovebox</button>
+      </div>
+      <div class="hint">The event starts 10 s after you click, at 110 km/h.</div>
+    </section>
+    <section class="card">
+      <h2>2 · Break something</h2>
+      <div class="btns">
+        <button data-f="camera" onclick="fault(this)">Cover the camera</button>
+        <button data-f="radar" onclick="fault(this)">Unplug the radar</button>
+        <button data-f="hands" onclick="fault(this)">Wheel sensor fails</button>
+        <button data-f="seat" onclick="fault(this)">Seat sensor fails</button>
+        <button data-f="ecu_wire" onclick="fault(this)">Cut CabinGuard's wire</button>
+        <button data-f="ecu_crash" onclick="fault(this)">Crash CabinGuard</button>
+        <button data-f="vmc_crash" onclick="fault(this)">Crash the brake computer</button>
+        <button data-f="psap_down" onclick="fault(this)">Emergency centre offline</button>
+        <button data-f="shoulder_blocked" onclick="fault(this)">Right lane blocked</button>
+      </div>
+      <div class="hint">Click again to repair.</div>
+    </section>
+    <section class="card">
+      <h2>3 · Attack the car network</h2>
+      <div class="btns">
+        <button onclick="attack('forge')">Fake stop request</button>
+        <button onclick="attack('tamper')">Altered stop request</button>
+        <button onclick="attack('replay')">Replayed stop request</button>
+        <button onclick="attack('spoof_brake')">Fake brake command</button>
+        <button onclick="attack('replay_brake')">Replayed brake command</button>
+        <button onclick="attack('flood')">Flood the network</button>
+        <button onclick="attack('fake_ok')">Fake "I'm OK" presses</button>
+      </div>
+      <div class="hint" id="alog">The attacker has no keys.</div>
+    </section>
+  </div>
+</div>
+
+<script>
+const post = (p, b) => fetch('/api/' + p, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(b || {})});
+function scen(s) { post('scenario', {scenario:s, onset_s:10, speed_kph:110}); }
+function fault(btn) { const on = !btn.classList.contains('on'); btn.classList.toggle('on', on); post('fault', {what:btn.dataset.f, on}); }
+function attack(k) { post('attack', {kind:k}); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const pill = (t, c) => `<span class="pill ${c || ''}">${t}</span>`;
+
+const STATE_TEXT = {
+  NORMAL: ['Driving normally', 'CabinGuard is watching. Nothing to report.', ''],
+  DEGRADED: ['Driving normally', 'Some sensors are unavailable; the safety net is still armed.', 'warn'],
+  SUSPECT: ['Warning the driver', 'Something looks wrong: chime and dashboard warning.', 'warn'],
+  VERIFICATION: ['Asking: are you OK?', 'Vibrating seat belt. The driver can press "I’m OK".', 'warn'],
+  CONFIRMED: ['Emergency confirmed', 'Two sources agree and the driver did not answer.', 'alarm'],
+  DECELERATION: ['Stopping the car safely', 'Gentle braking and a move to the right lane.', 'alarm'],
+  SAFE_STOP: ['Car stopped safely', 'Parking brake on, doors unlocked, hazard lights on.', 'done'],
+};
+const CLASS_TEXT = { NORMAL_DRIVING:'Normal driving', EPILEPTIC_SEIZURE_GTC:'Epileptic seizure', CARDIAC_SYNCOPE:'Cardiac faint', UNCLASSIFIED:'Emergency, cause unclear' };
+const SIGS = [['rppg_amp','Camera pulse'], ['radar_bcg','Radar heartbeat'], ['radar_rr','Breathing /min'],
+              ['radar_motion','Body movement'], ['torque_band','Wheel shaking'], ['seat_motion','Seat jerking']];
+const hist = {};
+$('sigs').innerHTML = SIGS.map(([k, l]) => `<div class="sig"><span>${l}</span><canvas id="c_${k}" width="320" height="52"></canvas><b id="v_${k}">–</b></div>`).join('');
+SIGS.forEach(([k]) => hist[k] = []);
+function spark(k, v) {
+  const h = hist[k]; h.push(v == null ? null : +v); if (h.length > 150) h.shift();
+  const c = $('c_' + k), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+  const vals = h.filter(z => z != null);
+  if (!vals.length) { $('v_' + k).textContent = 'n/a'; return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1e-6) hi = lo + 1;
+  x.strokeStyle = '#2563EB'; x.lineWidth = 2.4; x.lineJoin = 'round'; x.beginPath(); let on = false;
+  h.forEach((z, i) => { if (z == null) { on = false; return; }
+    const px = i / 149 * c.width, py = c.height - 5 - (z - lo) / (hi - lo) * (c.height - 10);
+    on ? x.lineTo(px, py) : x.moveTo(px, py); on = true; });
+  x.stroke();
+  $('v_' + k).textContent = v == null ? 'n/a' : (+v).toFixed(v > 20 ? 0 : 2);
+}
+
+const road = $('road'), rc = road.getContext('2d');
+function drawRoad(w) {
+  const W = road.width, H = road.height; rc.clearRect(0, 0, W, H);
+  rc.fillStyle = '#E9EDF2'; rc.fillRect(0, 0, W, H);
+  const lane = 110, x0 = W / 2 - lane * 1.5;
+  rc.fillStyle = '#5B6474'; rc.fillRect(x0, 0, lane * 3, H);
+  rc.fillStyle = w.shoulder_free === false ? '#8A5A5A' : '#6E7787'; rc.fillRect(x0 + lane * 2, 0, lane, H);
+  rc.strokeStyle = '#F7F8FA'; rc.lineWidth = 4;
+  rc.beginPath(); rc.moveTo(x0, 0); rc.lineTo(x0, H); rc.moveTo(x0 + lane * 3, 0); rc.lineTo(x0 + lane * 3, H); rc.stroke();
+  const off = ((w.odometer_m || 0) * 6) % 60;
+  rc.setLineDash([28, 32]); rc.lineDashOffset = -off;
+  rc.beginPath(); rc.moveTo(x0 + lane, 0); rc.lineTo(x0 + lane, H); rc.moveTo(x0 + lane * 2, 0); rc.lineTo(x0 + lane * 2, H); rc.stroke();
+  rc.setLineDash([]);
+  rc.fillStyle = '#F7F8FA'; rc.font = '600 15px Segoe UI'; rc.fillText(w.shoulder_free === false ? 'blocked' : 'right lane', x0 + lane * 2 + 14, 22);
+  const cx = (w.lane_index === -1 ? x0 + lane * 2.5 : x0 + lane * 1.5) - (w.lat_offset || 0) / 3.5 * lane, cy = H * 0.58;
+  rc.save(); rc.translate(cx, cy);
+  rc.fillStyle = '#2563EB'; rc.beginPath(); rc.roundRect(-24, -44, 48, 88, 12); rc.fill();
+  rc.fillStyle = '#BFD3FB'; rc.fillRect(-17, -28, 34, 16);
+  const blink = w.hazards && (Date.now() % 800 < 400);
+  rc.fillStyle = blink ? '#F5A524' : 'rgba(0,0,0,0)';
+  for (const [hx, hy] of [[-24,-44],[18,-44],[-24,38],[18,38]]) rc.fillRect(hx, hy, 6, 6);
+  rc.fillStyle = (w.decel || 0) > 0.1 ? '#E5484D' : '#1E40AF'; rc.fillRect(-18, 40, 12, 4); rc.fillRect(6, 40, 12, 4);
+  rc.restore();
+}
+
+function render(s) {
+  const e = s.ecu || {}, w = s.world || {}, v = s.vmc || {}, b = s.bus || {}, tc = s.tcu || {};
+  const ecall = tc.ecall_state || 'IDLE';
+  $('alive').innerHTML = Object.entries(s.alive || {}).map(([k, on]) => `<span><i class="${on ? 'on' : ''}"></i>${k}</span>`).join('');
+  $('sources').textContent = e.sources ? `camera: ${e.sources.camera} · radar: ${e.sources.radar}` : '';
+
+  // status hero
+  const st = e.state || null;
+  let [txt, sub, cls] = STATE_TEXT[st] || ['CabinGuard offline', 'The car keeps its own safety fallback.', 'alarm'];
+  if (st === 'SAFE_STOP' && ecall === 'MSD_SENT') { txt = 'Help is on the way'; sub = 'Car stopped safely, emergency centre informed.'; }
+  if (st === 'DECELERATION' && w.lane_index === -1) sub = 'Now in the right lane, still braking gently.';
+  $('statusText').textContent = txt; $('statusSub').textContent = sub;
+  $('hero').className = 'card hero ' + cls;
+  let cur = -1;
+  if (st === 'SUSPECT') cur = 0; else if (st === 'VERIFICATION') cur = 1;
+  else if (st === 'CONFIRMED' || st === 'DECELERATION') cur = w.lane_index === -1 ? 3 : 2;
+  else if (st === 'SAFE_STOP') cur = ecall === 'MSD_SENT' ? 5 : 4;
+  [...$('steps').children].forEach((el, i) => { el.className = i === cur ? 'active' : (i < cur ? 'done' : ''); });
+
+  const onset = w.onset_s, emerg = w.scenario && w.scenario !== 'normal';
+  const evs = e.events || [];
+  const tOf = n => { const x = evs.find(z => z.state === n); return x ? x.t : null; };
+  const rel = t => t == null || !emerg ? '–' : `+${(t - onset).toFixed(1)} s`;
+  $('tEvent').textContent = emerg ? `${onset} s` : '–';
+  $('tAlert').textContent = rel(e.first_alert_t); $('tConf').textContent = rel(tOf('CONFIRMED')); $('tStop').textContent = rel(tOf('SAFE_STOP'));
+
+  // car
+  drawRoad(w);
+  $('speed').textContent = w.speed_kph != null ? w.speed_kph.toFixed(0) : '–';
+  $('lights').innerHTML = pill((w.decel || 0) > 0.1 ? `braking ${(+w.decel).toFixed(1)} m/s²` : 'not braking', (w.decel || 0) > 0.1 ? 'warn' : '') +
+    pill(w.hazards ? 'hazard lights on' : 'hazard lights off', w.hazards ? 'warn' : '') +
+    pill(w.epb ? 'parking brake on' : 'parking brake off', w.epb ? 'info' : '') +
+    pill(w.doors_unlocked ? 'doors unlocked' : 'doors locked', w.doors_unlocked ? 'info' : '') +
+    (w.brake_fallback ? pill('brakes finishing the stop alone', 'bad') : '') +
+    (w.collisions ? pill(w.collisions + ' collision(s)', 'bad') : '');
+  $('truth').textContent = w.scenario ? `Simulator truth (hidden from CabinGuard): ${w.scenario}, ${w.phase}` : '';
+
+  // emergency call
+  const ps = (s.psap || []).slice(-1)[0];
+  const CALL = { IDLE:['Not needed', ''], TRIGGERED:['Calling…', 'warn'], CONNECTING:['Connecting…', 'warn'], MSD_SENT:['Help called', 'ok'],
+                 VOICE_OPEN:['Voice line open', 'ok'], FAILED_RETRYING:['No answer, retrying…', 'bad'] };
+  const [ct, cc] = CALL[ecall] || [ecall, ''];
+  $('callState').textContent = ct;
+  $('callPills').innerHTML = ps ? pill(ps.tls || 'TLS', 'ok') + pill(ps.accepted ? 'accepted by the centre' : 'refused: ' + esc(ps.reason), ps.accepted ? 'ok' : 'bad')
+                                   + pill('car identity: pseudonym', 'info') : pill(ct, cc);
+  $('msd').textContent = ps && ps.message ? JSON.stringify(ps.message, null, 1) : 'Nothing sent yet.';
+
+  // detection
+  $('verdict').textContent = CLASS_TEXT[e.class] || (e.class || '–');
+  const pct = x => Math.round((x || 0) * 100);
+  $('conf').style.width = pct(e.confidence) + '%'; $('confTxt').textContent = e.confidence != null ? pct(e.confidence) + '%' : '–';
+  const sc = e.scores || {};
+  $('sz').style.width = pct(sc.seizure) + '%'; $('szTxt').textContent = pct(sc.seizure) + '%';
+  $('sy').style.width = pct(sc.syncope) + '%'; $('syTxt').textContent = pct(sc.syncope) + '%';
+  const av = (e.available || '').split('+'), co = (e.concurring || '').split('+');
+  $('srcs').innerHTML = [['CAM','Camera'],['RAD','Radar'],['STR','Wheel and seat'],['CAN','Car data']].map(([k, n]) => {
+    const ok = av.includes(k), agrees = co.includes(k);
+    return `<div class="src ${!ok ? 'off' : agrees ? 'agree' : ''}"><b>${n}</b>${!ok ? 'not available' : agrees ? 'sees the emergency' : 'nothing unusual'}</div>`; }).join('');
+  const ai = e.ai;
+  $('ai').innerHTML = ai ? [['normal','Normal'],['seizure','Seizure'],['syncope','Cardiac faint']].map(([k, n]) =>
+    `<div class="lbl"><span>${n}</span><span>${pct(ai[k])}%</span></div><div class="bar gray"><i style="width:${pct(ai[k])}%"></i></div>`).join('') +
+    '<div class="hint">The AI only advises; the stop is decided by the rules.</div>' : '<div class="hint">Model not trained yet (python experiments/train_model.py).</div>';
+
+  // signals
+  const sg = e.signals || {};
+  SIGS.forEach(([k]) => spark(k, sg[k]));
+  const PC = { PRESENT:['pulse seen', 'ok'], ABSENT:['no pulse', 'bad'], UNKNOWN:['pulse unknown', ''] };
+  const hands = sg.hands || [null, null];
+  $('pulse').innerHTML = Object.entries(e.pulse || {}).map(([k, p]) => pill(`${k}: ${(PC[p] || [p])[0]}`, (PC[p] || [p, ''])[1])).join('') +
+    pill('hands: ' + (hands[0] == null ? 'unknown' : (hands[0] || hands[1]) ? 'on the wheel' : 'off the wheel'), hands[0] == null ? '' : (hands[0] || hands[1]) ? 'ok' : 'warn');
+
+  // timeline
+  const TCU_TEXT = { ECALL:'Calling the emergency centre', ECALL_DELIVERED:'Emergency centre received the call',
+                     ECALL_RETRY:'No answer, calling again', ECALL_FAILED:'Call failed, retrying' };
+  const ev1 = evs.map(x => `<div><span class="t">${x.t} s</span><b>${esc((STATE_TEXT[x.state] || [x.state])[0])}</b> · ${esc(x.why)}</div>`);
+  const ev2 = (tc.events || []).map(x => `<div><span class="t">${esc(x.t)}</span><b>${esc(TCU_TEXT[x.state] || x.state)}</b>` +
+                                         (String(x.why || '').startsWith('{') ? '' : ` · ${esc(x.why)}`) + '</div>');
+  const tl = ev1.concat(ev2).reverse();
+  $('events').innerHTML = tl.length ? tl.join('') : '<div class="hint">Nothing yet.</div>';
+
+  // security
+  const rej = v.rejected || {};
+  const blocked = (rej.AUTH_FAILED || 0) + (rej.REPLAY_DETECTED || 0) + (rej.MALFORMED || 0) + (w.chassis_rejected || 0) + (e.ack_rejected || 0);
+  const alarms = (b.ids || {}).alarms || 0;
+  $('cBlocked').className = 'counter ' + (blocked ? 'bad' : 'ok'); $('cBlocked').firstElementChild.textContent = blocked;
+  $('cAlarms').className = 'counter ' + (alarms ? 'bad' : 'ok'); $('cAlarms').firstElementChild.textContent = alarms;
+  $('cHb').className = 'counter ' + (v.heartbeat_lost ? 'bad' : 'ok'); $('cHb').firstElementChild.textContent = v.heartbeat_lost ? 'LOST' : 'OK';
+  $('secHint').textContent = blocked ? `The car never acted on them: every stop, brake and "I’m OK" message must carry a valid signature.`
+                                     : 'Every stop, brake and "I’m OK" message is signed. A message without the key is rejected.';
+  const lines = [];
+  if (rej.AUTH_FAILED) lines.push(`${rej.AUTH_FAILED} stop requests with a wrong signature (forged or altered)`);
+  if (rej.REPLAY_DETECTED) lines.push(`${rej.REPLAY_DETECTED} old stop requests sent again (replay)`);
+  if (rej.MALFORMED) lines.push(`${rej.MALFORMED} malformed messages`);
+  if (w.chassis_rejected) lines.push(`${w.chassis_rejected} fake or replayed brake commands`);
+  if (e.ack_rejected) lines.push(`${e.ack_rejected} unsigned "I’m OK" presses`);
+  ((b.ids || {}).last || []).forEach(x => lines.push(`gateway alarm: ${x.id} (${x.checks.join(', ')})`));
+  (v.ids_events || []).forEach(x => lines.push(`${x.t} s: ${x.event}`));
+  $('secDetail').textContent = lines.length ? lines.join('\n') : 'No attack seen.';
+  $('load').textContent = b.frames_per_s != null ? `${b.frames_per_s} messages per second · network load ${b.bus_load_pct}%` +
+    ((b.cut || []).length ? ' · wire cut: ' + b.cut.join(', ') : '') : '';
+  $('canlog').textContent = (b.recent || []).slice(-14).reverse().map(r => `${r.id}  ${r.data}  ${r.from}`).join('\n');
+
+  // health
+  const NAMES = { can_hub:'car network', psap:'emergency centre', world:'car', vmc:'brake computer', tcu:'telematics', ecu:'CabinGuard', gateway:'USB-CAN gateway' };
+  $('health').innerHTML = Object.entries(s.alive || {}).map(([k, on]) => pill((NAMES[k] || k) + (on ? ' running' : ' stopped'), on ? 'ok' : 'bad')).join('');
+  $('cycle').textContent = e.proc_ms != null ? `CabinGuard needs ${e.proc_ms} ms of every 100 ms cycle.` : '';
+  $('alog').textContent = (s.attacks || []).length ? 'Last attack: ' + (s.attacks.slice(-1)[0].attack) + ', ' + s.attacks.slice(-1)[0].frames_sent + ' messages sent. The attacker has no keys.'
+                                                   : 'The attacker has no keys.';
+}
+
+const es = new EventSource('/events');
+es.onmessage = ev => { try { render(JSON.parse(ev.data)); } catch (err) { console.error(err); } };
+</script>
+</body>
+</html>

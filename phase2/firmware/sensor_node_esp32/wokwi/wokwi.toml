@@ -1,0 +1,9 @@
+# Wokwi simulation of the CabinGuard wheel/seat sensor node (see README.md in this folder).
+# Build the firmware first:  python firmware/sensor_node_esp32/wokwi/build_firmware.py
+[wokwi]
+version = 1
+firmware = 'build/sensor_node_esp32.ino.merged.bin'
+elf = 'build/sensor_node_esp32.ino.elf'
+# The board's USB serial port is shared with the laptop on localhost:4000 (RFC 2217), so the demo can use it as a gateway:
+#   python run_demo.py --gateway rfc2217://localhost:4000 --real-sensors
+rfc2217ServerPort = 4000

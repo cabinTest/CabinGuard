@@ -1,0 +1,10 @@
+# CabinGuard Phase 2 prototype (Python 3.10 or newer)
+numpy
+scipy
+opencv-python
+cryptography      # TLS certificates when the openssl program is not installed
+pyserial          # real radar / ESP32 boards over USB
+pytest            # tests
+xgboost           # second learned model (experiments/train_model.py)
+scikit-learn
+# CARLA only (Python 3.9):  py -3.9 -m pip install carla==0.9.15 numpy scipy

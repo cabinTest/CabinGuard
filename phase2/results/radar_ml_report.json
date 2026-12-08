@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-07 14:08",
+ "recordings": 54,
+ "people": 30,
+ "seconds_scored": 19854,
+ "breath_hold_seconds": 1016,
+ "roc_auc": 0.973,
+ "average_precision": 0.85,
+ "events": [
+  {
+   "detector": "rule: no breath for 12 s",
+   "holds_detected": 22,
+   "holds": 24,
+   "median_delay_s": 10.0,
+   "false_alarms_per_hour_rest": 22.1
+  },
+  {
+   "detector": "rule: no breath for 17 s",
+   "holds_detected": 21,
+   "holds": 24,
+   "median_delay_s": 15.0,
+   "false_alarms_per_hour_rest": 6.7
+  },
+  {
+   "detector": "rule: no breath for 22 s",
+   "holds_detected": 14,
+   "holds": 24,
+   "median_delay_s": 19.6,
+   "false_alarms_per_hour_rest": 3.3
+  },
+  {
+   "detector": "ML (XGBoost), threshold 0.5",
+   "holds_detected": 24,
+   "holds": 24,
+   "median_delay_s": 7.1,
+   "false_alarms_per_hour_rest": 16.5
+  },
+  {
+   "detector": "ML (XGBoost), threshold 0.7",
+   "holds_detected": 22,
+   "holds": 24,
+   "median_delay_s": 8.0,
+   "false_alarms_per_hour_rest": 7.1
+  },
+  {
+   "detector": "ML (XGBoost), threshold 0.8",
+   "holds_detected": 22,
+   "holds": 24,
+   "median_delay_s": 8.5,
+   "false_alarms_per_hour_rest": 5.8
+  },
+  {
+   "detector": "ML (XGBoost), threshold 0.9",
+   "holds_detected": 20,
+   "holds": 24,
+   "median_delay_s": 10.1,
+   "false_alarms_per_hour_rest": 3.1
+  },
+  {
+   "detector": "ML (XGBoost), threshold 0.95",
+   "holds_detected": 19,
+   "holds": 24,
+   "median_delay_s": 12.5,
+   "false_alarms_per_hour_rest": 2.7
+  }
+ ],
+ "feature_importance": {
+  "since_last_breath_s": 0.244,
+  "breath_amp_5s_vs_base": 0.096,
+  "breath_amp_10s_vs_base": 0.074,
+  "breaths_last_20s": 0.403,
+  "breath_rate_20s": 0.046,
+  "heart_power_10s_vs_base": 0.037,
+  "motion_5s_vs_base": 0.049,
+  "drift_10s": 0.049
+ },
+ "rest_hours": 4.79
+}

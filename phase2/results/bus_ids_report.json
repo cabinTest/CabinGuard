@@ -1,0 +1,183 @@
+{
+ "date": "2026-11-24 21:54",
+ "ids_learned": 12,
+ "worlds": [
+  "builtin",
+  "carla"
+ ],
+ "train_minutes": 12.5,
+ "test": [
+  {
+   "what": "builtin: normal seed 7",
+   "minutes": 1.0,
+   "false_alarms": 0,
+   "alarms": []
+  },
+  {
+   "what": "builtin: syncope seed 2",
+   "minutes": 1.0,
+   "false_alarms": 0,
+   "alarms": []
+  },
+  {
+   "what": "carla: normal seed 7",
+   "minutes": 1.0,
+   "false_alarms": 0,
+   "alarms": []
+  },
+  {
+   "what": "carla: syncope seed 2",
+   "minutes": 1.0,
+   "false_alarms": 0,
+   "alarms": []
+  }
+ ],
+ "attacks": [
+  {
+   "attack": "forge",
+   "world": "builtin",
+   "attacker_frames": 10,
+   "frames_flagged": 5,
+   "alarm": true,
+   "checks": [
+    "jump"
+   ],
+   "delay_s": 0.11,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "tamper",
+   "world": "builtin",
+   "attacker_frames": 10,
+   "frames_flagged": 3,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.0,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "replay",
+   "world": "builtin",
+   "attacker_frames": 10,
+   "frames_flagged": 6,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.1,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "spoof_brake",
+   "world": "builtin",
+   "attacker_frames": 10,
+   "frames_flagged": 10,
+   "alarm": true,
+   "checks": [
+    "jump"
+   ],
+   "delay_s": 0.03,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "replay_brake",
+   "world": "builtin",
+   "attacker_frames": 10,
+   "frames_flagged": 5,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.06,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "flood",
+   "world": "builtin",
+   "attacker_frames": 15541,
+   "frames_flagged": 15541,
+   "alarm": true,
+   "checks": [
+    "jump",
+    "unknown_id"
+   ],
+   "delay_s": 0.0,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "forge",
+   "world": "carla",
+   "attacker_frames": 10,
+   "frames_flagged": 6,
+   "alarm": true,
+   "checks": [
+    "jump"
+   ],
+   "delay_s": 0.05,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "tamper",
+   "world": "carla",
+   "attacker_frames": 10,
+   "frames_flagged": 4,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.0,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "replay",
+   "world": "carla",
+   "attacker_frames": 10,
+   "frames_flagged": 6,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.1,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "spoof_brake",
+   "world": "carla",
+   "attacker_frames": 10,
+   "frames_flagged": 10,
+   "alarm": true,
+   "checks": [
+    "jump"
+   ],
+   "delay_s": 0.02,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "replay_brake",
+   "world": "carla",
+   "attacker_frames": 10,
+   "frames_flagged": 5,
+   "alarm": true,
+   "checks": [
+    "timing"
+   ],
+   "delay_s": 0.06,
+   "alarms_before_attack": 0
+  },
+  {
+   "attack": "flood",
+   "world": "carla",
+   "attacker_frames": 15683,
+   "frames_flagged": 15683,
+   "alarm": true,
+   "checks": [
+    "jump",
+    "unknown_id"
+   ],
+   "delay_s": 0.0,
+   "alarms_before_attack": 0
+  }
+ ]
+}

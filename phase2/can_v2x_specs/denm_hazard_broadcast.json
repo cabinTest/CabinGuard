@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CabinGuard_DENM_HazardBroadcast",
+  "description": "ETSI EN 302 637-3 DENM broadcast to surrounding vehicles and roadside units (ITS-G5 or C-V2X PC5). Purpose: warn following traffic about a decelerating / stopped vehicle. It carries NO medical information: a broadcast is receivable by anyone in radio range. Messages are signed (ETSI TS 103 097 / IEEE 1609.2) with short-lived pseudonym certificates that rotate, so the vehicle is not linkable over time; they are not encrypted. Cause codes per ETSI TS 102 894-2 CauseCodeType. Phase 1: JSON view; on air the DENM is ASN.1 UPER.",
+  "type": "object",
+  "required": ["header", "management", "situation", "location"],
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "protocolVersion": { "const": 2 },
+        "messageID": { "const": 1, "description": "1 = DENM" },
+        "stationID": { "type": "integer", "description": "Pseudonymous, changes with the pseudonym certificate." }
+      }
+    },
+    "management": {
+      "type": "object",
+      "properties": {
+        "detectionTime": { "type": "string", "format": "date-time" },
+        "eventPosition": { "type": "object", "properties": { "lat_deg": { "type": "number" }, "lon_deg": { "type": "number" } } },
+        "validityDuration_s": { "type": "integer", "default": 600 },
+        "transmissionInterval_ms": { "type": "integer", "default": 1000 },
+        "stationType": { "const": 5, "description": "passengerCar" }
+      }
+    },
+    "situation": {
+      "type": "object",
+      "properties": {
+        "informationQuality": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "eventType": {
+          "type": "object",
+          "properties": {
+            "causeCode": {
+              "enum": [99, 94],
+              "description": "99 dangerousSituation while the MRM decelerates the vehicle; 94 stationaryVehicle once stopped. 93 humanProblem (sub-causes glycemiaProblem / heartProblem) is deliberately NOT used because it would broadcast health information."
+            },
+            "subCauseCode": { "const": 0, "description": "0 = unavailable; for 94 we also avoid sub-cause 1 'humanProblem' for the same privacy reason" }
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "eventSpeed_kph": { "type": "number" },
+        "eventPositionHeading_deg": { "type": "number" },
+        "laneInformation": { "enum": ["CURRENT_LANE", "HARD_SHOULDER", "UNKNOWN"] }
+      }
+    }
+  },
+  "examples": [
+    { "header": { "protocolVersion": 2, "messageID": 1, "stationID": 1928374 },
+      "management": { "detectionTime": "2026-11-07T10:45:18Z", "eventPosition": { "lat_deg": 36.8061, "lon_deg": 10.1809 },
+                      "validityDuration_s": 600, "transmissionInterval_ms": 1000, "stationType": 5 },
+      "situation": { "informationQuality": 5, "eventType": { "causeCode": 99, "subCauseCode": 0 } },
+      "location": { "eventSpeed_kph": 84.0, "eventPositionHeading_deg": 42.0, "laneInformation": "CURRENT_LANE" } }
+  ]
+}

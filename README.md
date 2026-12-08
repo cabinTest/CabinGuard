@@ -2,34 +2,38 @@
 
 Wearable-free detection of driver medical emergencies and safe stop.
 
-When a driver has a seizure or faints at the wheel, nobody is braking or steering. CabinGuard-ADI combines a camera, a radar, a sensing steering wheel and the car's own driving data to recognize the emergency, tell the two causes apart, stop the car safely and call for help. Stop requests are signed against forgery, and health data goes only to the emergency services.
+When a driver has a seizure or faints at the wheel, nobody is braking or steering. CabinGuard-ADI combines a camera, a radar, a sensing steering wheel and seat, and the car's own driving data to recognize the emergency, tell the two causes apart, stop the car safely and call for help. Stop and brake commands are signed against forgery, and health data goes only to the emergency services.
 
-This is a Phase 1 entry for the TSYP14 CabinGuard-ADI challenge.
+This repository holds our entry to the TSYP14 CabinGuard-ADI challenge.
 
-## Status
+## Phase 2: end-to-end prototype → [`phase2/`](phase2/)
 
-- **Simulated:** the whole chain runs in software on simulated sensor data, so the results show that the logic is consistent, not how it performs clinically.
-- **Tested on real data:** the heart rules were checked on public hospital, Holter and road-driving ECG recordings, not on a steering-wheel sensor.
+A working prototype: one program per car computer on a CAN bus, signed commands, an independent motion controller that owns the stop, a private emergency call over TLS 1.3, the CARLA driving simulator, ESP32 firmware (the wheel/seat node also runs in the Wokwi simulator), and checks on real recordings.
 
-## What's here
+| Start here | |
+|---|---|
+| [`phase2/README.md`](phase2/README.md) | what it is, how to run it in 2 minutes, folder layout |
+| [`phase2/paper/cabinguard_phase2_paper.pdf`](phase2/paper/cabinguard_phase2_paper.pdf) | the Phase 2 IEEE paper |
+| [`phase2/docs/`](phase2/docs/) | setup, architecture, extending, testing, experiments, datasets, threat model |
+| [`phase2/results/`](phase2/results/) | the reports behind every number in the paper ([`ALL_CHECKS.md`](phase2/results/ALL_CHECKS.md) for the latest full check) |
+
+```bash
+cd phase2
+pip install -r requirements.txt
+python run_demo.py          # dashboard at http://127.0.0.1:8770
+python -m pytest tests      # 78 unit tests
+```
+
+Secret keys and TLS certificates are created locally on first run and are never in this repository.
+
+## Phase 1: concept and proof of concept
 
 | Path | Contents |
 |---|---|
-| [`paper/`](paper/) | The IEEE paper as PDF and LaTeX |
-| [`prototype_poc/`](prototype_poc/) | Prototype code, saved results and setup steps |
-| [`can_v2x_specs/`](can_v2x_specs/) | CAN DBC file, eCall and V2X message formats |
-| [`threat_model/`](threat_model/) | ISO/SAE 21434 style threat analysis |
-| [`DATA_SOURCES.md`](DATA_SOURCES.md) | Where the public ECG data comes from |
+| [`paper/`](paper/) | The Phase 1 IEEE paper as PDF and LaTeX |
+| [`prototype_poc/`](prototype_poc/) | Phase 1 proof-of-concept code, saved results and setup steps |
+| [`can_v2x_specs/`](can_v2x_specs/) | Phase 1 CAN DBC file, eCall and V2X message formats (Phase 2 versions are in `phase2/can_v2x_specs/`) |
+| [`threat_model/`](threat_model/) | ISO/SAE 21434 style threat analysis (Phase 2 additions: `phase2/docs/THREAT_MODEL_PHASE2.md`) |
+| [`DATA_SOURCES.md`](DATA_SOURCES.md) | Where the public ECG data used in Phase 1 comes from |
 
-## Quick start
-
-You need Python 3.9 or newer, and no extra packages for the demo.
-
-On Windows, double-click `prototype_poc/run_demo.bat`. Otherwise, run:
-
-```bash
-cd prototype_poc
-python live_demo_cli.py
-```
-
-Full setup steps are in [`prototype_poc/README.md`](prototype_poc/README.md).
+The Phase 1 demo needs Python 3.9 or newer and no extra packages: `cd prototype_poc` then `python live_demo_cli.py` (on Windows, double-click `prototype_poc/run_demo.bat`).

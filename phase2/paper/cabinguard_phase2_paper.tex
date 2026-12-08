@@ -1,0 +1,290 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\definecolor{linkblue}{RGB}{0,51,153}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+
+\begin{document}
+
+\title{CabinGuard-ADI: An End-to-End Prototype for Detecting Driver Medical Emergencies and Stopping Safely}
+
+\maketitle
+
+\begin{abstract}
+A driver who has a seizure or faints can no longer steer or brake. CabinGuard-ADI detects these two emergencies with sensors built into the car (a camera, a radar, the steering wheel, the seat and the car's own data), warns the driver, and if no answer comes, stops the car safely and calls the emergency services. This paper reports the Phase~2 prototype: one program per car computer on a CAN bus, signed stop and brake commands, an independent motion controller that owns the stop, a private emergency call, and a link to the CARLA driving simulator. In 20 live emergencies with randomly drawn drivers, every one was classified correctly and ended in a stop in the right-most lane 20--31\,s after onset, and no non-emergency stopped the car. The stop still completed with any single sensor failed, the CabinGuard computer crashed or the emergency centre unreachable, and all 64 forged or replayed commands were rejected. On real recordings, a CAN intrusion detector flagged all 16 real attacks on a real car, and a learned radar model, tested on 30 people it never saw, detected breath-holds in 8.5\,s instead of 15\,s for our rule, with fewer false alarms. We also report the limits that the real data revealed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+driver medical emergency, sensor fusion, minimum-risk manoeuvre, SecOC, intrusion detection, eCall, CARLA
+\end{IEEEkeywords}
+
+\section{Introduction}
+When a driver has a seizure or faints, nobody is braking or steering. In NHTSA's crash causation survey about 1.3\% of drivers crashed because of a medical emergency, mostly seizures and blackouts, and they left the road far more often than other drivers~\cite{nhtsa2009}. Our Phase~1 paper proposed CabinGuard-ADI: four wearable-free sources (a near-infrared camera, a 60\,GHz radar, the steering wheel and the car's own CAN data) feed a rule-based fusion and a safety state machine that \emph{requests} a stop from the vehicle motion controller (VMC) over a signed CAN message~\cite{repo}.
+
+Phase~2 asks for a functional end-to-end prototype with real sensors and an approved environment. This paper describes what we built (Section~\ref{sec:proto}), how it stays safe and secure when parts fail or are attacked (Sections~\ref{sec:safety}--\ref{sec:sec}), and what live tests and real recordings showed (Section~\ref{sec:eval}). We keep the Phase~1 principle: a failed sensor must never look like a medical event and must never prevent a needed stop.
+
+\section{Prototype}\label{sec:proto}
+\subsection{One program per car computer}
+Fig.~\ref{fig:proto} shows the prototype. Each car computer is a separate process, so that a crash, a cut wire or a reboot of one does not affect the others, as in a real car. They exchange 8-byte CAN frames through a bus hub that delivers every frame to every node, logs the traffic and can cut one node's wire for fault tests. A USB gateway (an ESP32 with a CAN transceiver) bridges the same frames to real CAN wires, so the VMC and the wheel and seat node can run on ESP32 boards without changing the other programs; all four firmware programs compile for the ESP32. The message layout is published as a DBC file~\cite{repo}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Latex[length=1.3mm]}, line width=0.45pt,
+  b/.style={draw, align=center, text width=#1, minimum height=7mm, inner sep=1.5pt}, b/.default=19mm]
+\node[b=16mm] (cam) at (0,2.7) {Webcam\\(face, pulse)};
+\node[b=16mm] (rad) at (0,1.75) {60\,GHz radar\\(MR60BHA2)};
+\node[b=16mm] (ws) at (0,0.8) {Wheel, seat,\\OK button};
+\node[b=16mm] (car) at (0,-0.15) {Car / CARLA\\(speed, torque)};
+\node[b=16mm, minimum height=16mm] (ecu) at (2.35,1.75) {CabinGuard ECU\\fusion and\\state machine};
+\node[draw, minimum width=1.4mm, minimum height=50mm, fill=black!8] (bus) at (3.95,1.0) {};
+\node[font=\scriptsize, rotate=90] at (3.7,-0.95) {CAN bus};
+\node[b] (vmc) at (5.75,3.15) {VMC (ESP32),\\owns the stop};
+\node[b] (brk) at (5.75,2.15) {Brakes / ESC\\(CARLA car)};
+\node[b] (tcu) at (5.75,1.15) {Telematics unit\\(calls for help)};
+\node[b] (ids) at (5.75,0.15) {Gateway intrusion\\detection};
+\node[b] (psap) at (5.75,-1.0) {Emergency centre\\(TLS 1.3, mTLS)};
+\draw[->] (cam.east) -- (ecu.west |- cam.east);
+\draw[->] (rad.east) -- (ecu.west |- rad.east);
+\draw[->] (ws.east) -- (bus.west |- ws.east);
+\draw[->] (car.east) -- (bus.west |- car.east);
+\draw[<->] (ecu.east) -- node[above, font=\tiny]{0x0F2} (bus.west |- ecu.east);
+\draw[<->] (bus.east |- vmc) -- node[above, font=\tiny]{0x1A0} (vmc.west);
+\draw[<->] (bus.east |- brk) -- (brk.west);
+\draw[<->] (bus.east |- tcu) -- (tcu.west);
+\draw[<-] (bus.east |- ids) -- (ids.west);
+\draw[->] (tcu.east) -- ++(0.22,0) |- node[pos=0.25, right, font=\tiny]{eCall} (psap.east);
+\end{tikzpicture}
+\caption{Phase~2 prototype: separate programs (or boards) per car computer on one CAN bus.}
+\label{fig:proto}
+\end{figure}
+
+\subsection{Sensors and environment}
+The camera module reads a webcam: OpenCV finds the face and eyes, and the POS method~\cite{wang2017pos} reads the pulse from the skin colour of the forehead and cheeks. When the light or the face is poor, it reports the pulse as \emph{unknown}, never as absent. Video stays in memory and only summary numbers leave the module. We kept to our Phase~1 commitment not to use the Face Mesh model for decisions~\cite{facemesh}; it is wired in only as an optional reference for comparison. The radar module reads the Seeed MR60BHA2 60\,GHz kit, which reports breathing and heart rate from chest motion. A wheel and seat node (ESP32) senses hand contact with two touch strips, seat pressure with four pads, and the ``I'm OK'' button, and drives the chime and the vibrating seatbelt.
+
+The car runs either in our simple vehicle model or in CARLA 0.9.15~\cite{carla}, the open-source driving simulator, on the Town06 highway. The bridge sends the same CAN messages as the vehicle model, so CabinGuard and the VMC do not know which one they drive. It drives the car with its own lane-keeping and speed loop, and during a stop a closed-loop brake tracks the deceleration that the VMC commands. The driver's physiology stays simulated, since no simulator models a seizure and no volunteer can have one on demand.
+
+\subsection{Detection}
+Detection keeps the Phase~1 evidence fusion and adds the seat: pressure shaking supports a seizure and a sideways slump supports a faint. As planned in Phase~1, we added learned models as a \emph{second opinion}: a small neural network and XGBoost~\cite{xgboost} take 32 features per 100\,ms with a ``missing'' flag per source, and are trained with random sensor failures. On 60 simulated emergencies from 30 drivers never seen in training, both models missed none and detected earlier than the rules (median 0.9\,s against 3.4\,s for seizures), with no false alarms in 0.8\,h of disturbed normal driving. These near-perfect scores show that our simulated signals are too easy, not that the models are clinically accurate, so the stop decision stays with the rules and their two-source agreement.
+
+For the radar we could go further, because real recordings exist. We trained an XGBoost model that decides, every second, whether breathing has stopped, from eight simple features of the radar signal (time since the last breath, breathing amplitude against the person's own baseline, breaths in the last 20\,s, motion, drift). It is trained and tested on real radar from 30 people (Section~\ref{sec:real}).
+
+\section{Safety Chain and Fail-Safe Design}\label{sec:safety}
+The safety state machine is the one from Phase~1: \emph{Suspect} (chime), \emph{Verification} (vibrating belt, ``I'm OK'' button), \emph{Confirmed}, \emph{Deceleration}, \emph{Safe stop}. CabinGuard only requests. The VMC verifies each request, then \emph{latches} the minimum-risk manoeuvre: it cuts the throttle, brakes at 2.5\,m/s$^2$ with limited jerk, moves the car to the right-most lane, and at standstill applies the parking brake, unlocks the doors and turns on the hazard lights. Once latched, the stop continues even if CabinGuard falls silent; the brakes also finish a latched stop alone if the VMC goes silent. Only an ignition cycle clears it.
+
+Our first live tests showed one gap: if CabinGuard is cut off \emph{before} an event, the VMC only warned. We added a fallback in the VMC, similar to the unresponsive-driver stop that Euro NCAP rewards~\cite{euroncap}: while CabinGuard is silent and the car is above 30\,km/h, the VMC measures the driver's steering micro-corrections itself, warns after 10\,s without any and latches the stop after 15\,s. Shaking counts as input, so this fallback covers a collapsed driver, not a seizure.
+
+The emergency call moved from the CabinGuard ECU to the telematics unit in Phase~2. The unit calls when the VMC reports the car secured, adds CabinGuard's triage if it has it, and marks the triage ``unavailable'' if CabinGuard has crashed, so a crash cannot cancel the call. The call retries with back-off until the centre answers.
+
+\section{Cybersecurity and Privacy}\label{sec:sec}
+\subsection{Signed commands that survive restarts}
+The stop request (0x0F2) carries a 32-bit HMAC-SHA256 tag and the VMC's brake command (0x1A0) a 24-bit AES-128-CMAC tag (checked against RFC~4493), as in AUTOSAR SecOC~\cite{autosarsecoc}. Each carries the low 8 bits of a freshness counter. Our first version lost the counter when a program restarted, so a rebooted ECU was rejected as a replay. Senders and receivers now keep the counter in non-volatile storage and senders broadcast a signed full counter every second (0x0F4, 0x1A1), so a late or rebooted receiver resynchronizes, while old or forged sync frames are ignored. Wheel, seat and status frames carry AUTOSAR-style E2E protection (CRC-8 and a counter)~\cite{autosare2e}. Three rejected frames within 1\,s raise a security event. Because a truncated MAC can be guessed with probability $2^{-24}$ (0x1A0) or $2^{-32}$ (0x0F2) per try, a receiver acts on a change of state only when two consecutive authenticated frames agree, so a single lucky forgery during a flood does nothing; this costs one frame of delay (20 or 100\,ms).
+
+\subsection{Gateway intrusion detection}
+SecOC protects only the signed frames. Most of a real bus is unsigned, so the hub, acting as a central gateway, also runs a light intrusion detector learned from normal traffic only. It raises an alarm for an unknown CAN identifier, a periodic identifier arriving faster than ever seen, or a byte jumping by more than ever seen, when three frames of one identifier fail within 1\,s. It needs a few comparisons per frame and fits a microcontroller gateway.
+
+\subsection{Emergency message and privacy}
+The emergency message follows the eCall minimum set of data~\cite{en15722} plus a small triage block (suspected cause, confidence band, pulse present, absent or unknown, driver response, suggested equipment). It travels over TLS~1.3 with mutual certificates; the car's certificate carries a pseudonym, not the vehicle identity. The emergency centre checks the message and refuses any field outside the minimal set, so raw signals or video cannot leak by mistake. No vital sign appears on the CAN bus.
+
+\section{Evaluation}\label{sec:eval}
+\subsection{Experimental setup}
+All tests ran on one Windows laptop: every car computer as its own process on the virtual CAN bus, in real time, with the vehicle model or CARLA~0.9.15 (Town06). Each emergency starts at 10\,s at 110\,km/h; times are measured from that onset. Driver profiles are drawn at random, and the learned models are always tested on drivers or people not used for training.
+
+\subsection{Live system and detection latency}
+Table~\ref{tab:live} summarizes the live benchmark. Both emergencies were classified correctly and stopped in the right-most lane with the call delivered; the CabinGuard computer needed 1.6--1.9\,ms per 100\,ms cycle (median). Removing the camera, radar, wheel or seat did not change the outcome. When we killed the CabinGuard process during the stop, the VMC finished it and the telematics unit still called. A faint while the emergency centre was down was delivered on retry. A driver reaching into the glove box raised an alert but no stop, and 150\,s of normal driving with three disturbances per minute raised no alert. When we cut the CAN wire to CabinGuard before a faint, the VMC fallback stopped the car in the right-most lane and the call was delivered without triage; in 60\,s of normal driving with the wire cut it neither warned nor stopped.
+
+\subsection{Classification performance}
+Table~\ref{tab:cm} counts whole episodes of the live system: what happened, against what the system decided. All 20 emergencies were stopped with the right cause, and none of the 9 non-emergency runs (5 glove-box reaches and 20\,min of disturbed normal driving) stopped the car. This gives, for the stop decision, a sensitivity and a precision of 20/20 each, and a 100\% correct cause. The cost is in warnings: normal driving with three disturbances per minute raised 8 chimes in 20\,min, each cancelled without driver action. Fig.~\ref{fig:timeline} shows the timing: faints were confirmed earlier than seizures, and three seizures were first warned late (14--20\,s), because the stiff phase gives weak signs.
+
+\begin{table}[t]
+\caption{Confusion Matrix of the Live System (Whole Episodes)}
+\label{tab:cm}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+True situation & Stopped: seizure & Stopped: faint & No stop\\
+\midrule
+Seizure (10 drivers) & \textbf{10} & 0 & 0\\
+Faint (10 drivers) & 0 & \textbf{10} & 0\\
+Glove-box reach (5 runs) & 0 & 0 & \textbf{5}\\
+Normal driving (4$\times$5\,min) & 0 & 0 & \textbf{4}\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Simulated driver physiology, random driver profiles, real-time system.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_timeline.pdf}
+\caption{When each step happened in the 20 live emergencies (10 per type, 110\,km/h).}
+\label{fig:timeline}
+\end{figure}
+
+\subsection{Driving simulator}
+In CARLA (Fig.~\ref{fig:carla}), a faint and a seizure were confirmed 11.2--11.5\,s after onset and the car stopped 23.8--26.1\,s after onset in the right-most lane, with the call delivered; during the stop the car stayed on a driving lane, within 1.7\,m of a lane centre. With 8 other cars driven by CARLA's traffic manager, the car changes lane only when the target lane is free; 3 faints and 3 seizures all stopped in the right-most lane with the call delivered and no collision.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{carla_stop.jpg}
+\caption{CARLA, Town06: (a) normal driving in a middle lane; (b) after a simulated faint, stopped in the right-most lane with hazard lights.}
+\label{fig:carla}
+\end{figure}
+
+\begin{table}[t]
+\caption{Live System Benchmark (Real Time)}
+\label{tab:live}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scenario & Alert (s) & Confirmed (s) & Stopped (s) & Call\\
+\midrule
+Seizure, 3 driver profiles & 3.7--3.8 & 11.4--11.5 & 25.8--27.0 & 3/3\\
+Faint, 3 driver profiles & 1.9--3.6 & 7.1--11.4 & 21.1--24.4 & 3/3\\
+Glove box, 2 runs & 2.4 & -- & no stop & --\\
+Faint / seizure in CARLA & 3.6--3.7 & 11.2--11.5 & 23.8--26.1 & 2/2\\
+\midrule
+Camera, radar, wheel or seat failed & 3.5--3.9 & -- & 24.3--27.2 & 4/4\\
+ECU crashed during the stop & 3.5 & -- & stopped & yes\\
+Emergency centre down & 3.4 & -- & 24.4 & on retry\\
+CAN wire to ECU cut before faint & -- & -- & fallback stop & yes\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Times after the event starts. Simulated driver physiology; one run per failure.
+\end{table}
+
+\subsection{Attacks}
+An attacker on the bus without keys (an OBD dongle) sent forged, tampered and replayed stop requests, forged and replayed brake commands, and a flood of 75\,k frames. Table~\ref{tab:sec} shows that all 50 command frames were rejected and the car never braked; the flood raised the bus load to 44\% without stopping the system. The gateway detector, trained on 6.3\,min of our own bus and tested on 2\,min of new normal and emergency traffic, raised no false alarm there and an alarm for every attack within 0.11\,s.
+
+Reviewing the state machine revealed one more attack. The ``I'm OK'' button frame carries a checksum but no MAC, and every confirmation path waited until no press had arrived for 2\,s, so a dongle sending a fake press every 1.5\,s could hold off the stop while the driver is unconscious. After 3 presses while the warning signs persist, presses no longer delay the stop; a unit test fails without this change. We then also signed this frame on the wheel and seat node with its own key (HMAC-SHA256 and a freshness counter, as for the stop request), so forged and replayed presses are now rejected: in the live system all 14 fake presses during a faint were rejected and the car stopped exactly as without the attack (21.4\,s after onset, call delivered); the cap remains as a second layer against a confused driver who keeps pressing.
+
+\begin{table}[t]
+\caption{Attacks on the Live Bus (Attacker Without Keys)}
+\label{tab:sec}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Attack & Rejected & Car braked & Gateway alarm\\
+\midrule
+Forged stop request (0x0F2) & 10/10 & no & yes, 0.11\,s\\
+Tampered stop request & 10/10 & no & yes, 0.00\,s\\
+Replayed stop request & 10/10 & no & yes, 0.10\,s\\
+Forged brake command (0x1A0) & 10/10 & no & yes, 0.03\,s\\
+Replayed brake command & 10/10 & no & yes, 0.06\,s\\
+Flooding (75\,k frames) & -- & no & yes, at once\\
+Fake ``I'm OK'' presses in a faint & 14/14 & stopped as needed & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Real recordings}\label{sec:real}
+No public recording of a real seizure or faint in a car exists, so we checked each part that real data can test (Table~\ref{tab:real}).
+
+\emph{CAN intrusion detection on a real car.} We trained the detector on 2.4\,h of normal driving from the ROAD dataset~\cite{road} and tested it on its physically verified attacks. It raised an alarm on the attacked identifier in all 16 injection attacks (fuzzing, maximum speedometer, coolant temperature, reverse light, correlated wheel speeds), within 0.12\,s, with 16.5 false alarms per hour on 22\,min of normal driving it had never seen. Raising an alarm on a single suspicious frame also caught 7 of the 13 masquerade attacks, in which the real sender is silenced, but at 118 false alarms per hour. The other 6, which keep values in the normal range, were missed by both settings. This is the limit of any content-based check and the reason our safety commands carry a MAC. While designing the checks we found that absolute value ranges caused constant false alarms on real cars, because flags and slowly drifting values reach new values on another day, so we removed them.
+
+\emph{Radar vital signs.} On the clinical radar dataset of Schellenberger et al.~\cite{schellenberger} (30 people, 24\,GHz radar, reference ECG and breathing belt, 24\,h), our processing measured heart rate with a median error of 3.2\,bpm per person at rest (80\% of 10\,s windows within 5\,bpm), and 9.7\,bpm when the table tilted up. Breathing rate was within 0.7 breaths per minute. Our Phase~1 apnoea rule (no breath for 12\,s) caught 45 of 47 real breath-holds, a median 11.7\,s after they began, but also fired 25 times per hour at rest; most of these (92 of 129) were real pauses that the reference belt also recorded. A breathing pause alone is therefore not proof of an emergency, which supports our rule that a stop needs two agreeing sources and no response from the driver.
+
+\emph{Learned breathing-stop detector.} We tested the XGBoost model of Section~\ref{sec:proto} on the same recordings with 5-fold cross-validation \emph{by person}, so every result comes from people the model never saw. Per second, it reached an ROC AUC of 0.973. Fig.~\ref{fig:radarml} compares it with the rule on the 24 breath-holds that have a full baseline before them. At a threshold of 0.8 it found 22 of 24 holds after a median 8.5\,s with 5.8 false alarms per hour at rest; to reach a similar alarm rate (6.7/h) the rule must wait 17\,s, and then finds 21 holds after 15\,s. The most useful features were the number of breaths in the last 20\,s and the time since the last breath. The model therefore gives the radar's evidence about 6\,s earlier; it still only adds evidence, and a stop still needs two sources.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_radar_ml.pdf}
+\caption{Breath-hold detection on real radar (30 people, tested on unseen people): speed against false alarms. Labels: setting and holds found out of 24.}
+\label{fig:radarml}
+\end{figure}
+
+\emph{Camera in a real car.} We ran the camera module unchanged on the public PhysDrive video of one driver (six 5-minute drives on flat, congested and bumpy roads, silent or talking) with a reference pulse sensor. It found the face 77--94\% of the time and wrongly reported closed eyes in only 0.4--3.3\% of checks, but its pulse was typically 20--31\,bpm off, and its quality score did not separate good readings from bad ones. Since a camera ``pulse present'' could then hide a real faint, the camera alone no longer vetoes a faint while the car moves; only the radar can.
+
+\emph{In-car radar.} We also ran our radar processing on the public part of PhysDrive~\cite{physdrive}, but the released radar is a processed cube whose phase does not behave like chest motion, so we report no numbers until the format is confirmed with the authors.
+
+\begin{table}[t]
+\caption{Checks on Real Recordings}
+\label{tab:real}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Check (data) & Metric & Result\\
+\midrule
+CAN injection attacks (ROAD, 1 car) & alarms; delay & 16/16; $\leq$0.12\,s\\
+CAN masquerade attacks (ROAD) & alarms (sensitive / confirmed) & 7/13 / 0/13\\
+Normal driving (ROAD, 22\,min) & false alarms per hour & 16.5\\
+Radar heart rate at rest (30 people) & median error per person & 3.2\,bpm\\
+Radar breathing rate at rest & mean error & 0.7/min\\
+Breath-holds (24 people) & detected; median delay & 45/47; 11.7\,s\\
+Apnoea rule at rest (5.2\,h) & alarms/h; also seen by belt & 25; 92/129\\
+Radar ML model (unseen people) & holds; delay; alarms/h & 22/24; 8.5\,s; 5.8\\
+Camera face (1 driver, 6 drives) & face found; false eyes closed & 77--94\%; $\leq$3.3\%\\
+Camera pulse in a moving car & error; within 10\,bpm & 20--31\,bpm; 4--32\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\subsection{What the results show}
+The prototype shows that the whole chain works end to end in real time and in a professional driving simulator, and that its safety does not rest on any single part: each of the failures we caused still ended in a stop and a call. The security results follow from design rather than from detection: a frame without the right key is never acted upon, and the intrusion detector only adds an alarm.
+
+\subsection{Limitations}
+The driver's physiology in the live and CARLA tests is simulated by our own team, so the perfect confusion matrix checks the chain and the logic, not clinical accuracy; the near-perfect scores of the learned fusion models say the same. The real-data checks test parts separately: the radar data was recorded in a clinic with voluntary breath-holds, not in a moving car with a fainting driver; ROAD comes from one car; and the in-car radar check is still open. If CabinGuard is cut off before a seizure, the VMC fallback does not help, because shaking looks like driver input. The camera pulse is not yet usable in a moving car. The thresholds still await clinical review, and the prototype does not claim ISO~26262 compliance~\cite{iso26262}.
+
+\subsection{Lessons from real data}
+Three design changes came directly from real recordings: absolute range checks were dropped from the intrusion detector because they fail on real cars, a breathing pause alone was confirmed not to be an emergency, and the camera lost its veto over a faint. Where real data exists, a learned model already beats our hand-written rule (Fig.~\ref{fig:radarml}); collecting in-car recordings of simulated collapses is therefore the most valuable next step.
+
+\section{Reproducibility}
+Every number in this paper is produced by a script in the repository~\cite{repo}, the experiments are in \texttt{experiments/}, and one command (\texttt{run\_all\_checks.py}) reruns the unit tests, attacks and benchmarks and writes a report. Table~\ref{tab:repro} maps results to scripts. The prototype runs on a Windows or Linux PC with Python~3.10 or newer; CARLA~0.9.15 is optional. The datasets are public~\cite{road,schellenberger,physdrive} and are not redistributed; \texttt{docs/DATASETS.md} says where to get each one and where to put it. The ESP32 firmware builds with \texttt{arduino-cli}. The secret keys are generated locally and are never published.
+
+\begin{table}[t]
+\caption{Where Each Result Comes From}
+\label{tab:repro}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{0.38\columnwidth}p{0.58\columnwidth}@{}}
+\toprule
+Result & Script in \texttt{experiments/} (output in \texttt{results/})\\
+\midrule
+Table~\ref{tab:live}, Fig.~\ref{fig:timeline}, Table~\ref{tab:cm} & \texttt{benchmark\_phase2.py}, \texttt{benchmark\_extended.py}\\
+CARLA runs, Fig.~\ref{fig:carla} & \texttt{carla\_check.py}\\
+Table~\ref{tab:sec} & \texttt{evaluate\_bus\_ids.py}, \texttt{checks/attack\_fake\_ok.py}\\
+ROAD rows of Table~\ref{tab:real} & \texttt{evaluate\_road\_ids.py}\\
+Radar rows, Fig.~\ref{fig:radarml} & \texttt{evaluate\_radar\_vitals.py}, \texttt{train\_radar\_apnea.py}\\
+Camera rows & \texttt{evaluate\_camera\_physdrive.py}\\
+Learned fusion models & \texttt{train\_model.py}\\
+Figures & \texttt{make\_paper\_figures.py}\\
+All of the above, 78 unit tests & (project root) \texttt{run\_all\_checks.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Code and data availability.} Code, CAN database (DBC), firmware and result files: \url{https://github.com/cabinTest/CabinGuard}. Datasets: ROAD~\cite{road}, Schellenberger et al.~\cite{schellenberger}, PhysDrive~\cite{physdrive}, from their original sources.
+
+\section{Conclusion and Next Steps}
+The Phase~2 prototype runs the whole chain from cabin sensing to a signed, latched stop and a private emergency call, keeps working when a sensor, the CabinGuard computer or the emergency link fails, and rejects every command an attacker without keys sent. Real recordings confirmed parts of the design and corrected others: absolute range checks do not work on real CAN traffic, a breathing pause alone is not an emergency, and a camera pulse in a moving car must not veto a faint. Before the final demonstration we will run the radar, webcam, wheel and seat on a team member in a mock-up, put the VMC on its ESP32 board on real CAN wires, and test the camera and in-car radar on more real driving data.
+
+\begin{thebibliography}{00}
+\bibitem{nhtsa2009} NHTSA, ``The contribution of medical conditions to passenger vehicle crashes,'' U.S. DOT, Rep. DOT HS 811 219, Nov. 2009.
+\bibitem{repo} CabinGuard-ADI, ``Prototype code, CAN/V2X specifications and threat analysis,'' GitHub repository, 2026. [Online]. Available: \url{https://github.com/cabinTest/CabinGuard}
+\bibitem{wang2017pos} W. Wang, A. C. den Brinker, S. Stuijk, and G. de Haan, ``Algorithmic principles of remote PPG,'' \textit{IEEE Trans. Biomed. Eng.}, vol.~64, no.~7, pp.~1479--1491, 2017.
+\bibitem{facemesh} Y. Kartynnik, A. Ablavatski, I. Grishchenko, and M. Grundmann, ``Real-time facial surface geometry from monocular video on mobile GPUs,'' in \emph{Proc. CVPR Workshops}, 2019.
+\bibitem{carla} A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun, ``CARLA: An open urban driving simulator,'' in \emph{Proc. CoRL}, 2017, pp. 1--16.
+\bibitem{xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{autosarsecoc} AUTOSAR, ``Specification of Secure Onboard Communication,'' Classic Platform R21-11, 2021.
+\bibitem{autosare2e} AUTOSAR, ``E2E Protocol Specification,'' Foundation R21-11, 2021.
+\bibitem{en15722} EN 15722:2020, ``Intelligent transport systems -- eSafety -- eCall minimum set of data.''
+\bibitem{road} M. E. Verma \textit{et al.}, ``A comprehensive guide to CAN IDS data and introduction of the ROAD dataset,'' \textit{PLoS ONE}, vol.~19, no.~1, art.~e0296879, 2024.
+\bibitem{schellenberger} S. Schellenberger \textit{et al.}, ``A dataset of clinically recorded radar vital signs with synchronised reference sensor signals,'' \textit{Sci. Data}, vol.~7, art.~291, 2020.
+\bibitem{physdrive} J. Wang \textit{et al.}, ``PhysDrive: A multimodal remote physiological measurement dataset for in-vehicle driver monitoring,'' in \textit{Proc. NeurIPS Datasets and Benchmarks Track}, 2025.
+\bibitem{euroncap} Euro NCAP, ``Safe Driving: Driver Engagement, Assessment Protocol,'' v1.1, Oct. 2025 (implementation 2026).
+\bibitem{iso26262} ISO 26262:2018, ``Road vehicles -- Functional safety.''
+\end{thebibliography}
+
+\end{document}

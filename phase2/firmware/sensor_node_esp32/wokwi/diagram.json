@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "CabinGuard-ADI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "handL", "top": -110, "left": -150, "attrs": { "value": "1" } },
+    { "type": "wokwi-slide-switch", "id": "handR", "top": -110, "left": -80, "attrs": { "value": "1" } },
+    { "type": "wokwi-slide-potentiometer", "id": "padFL", "top": 260, "left": -260, "rotate": 270, "attrs": { "travelLength": "30", "value": "600" } },
+    { "type": "wokwi-slide-potentiometer", "id": "padFR", "top": 260, "left": -190, "rotate": 270, "attrs": { "travelLength": "30", "value": "600" } },
+    { "type": "wokwi-slide-potentiometer", "id": "padRL", "top": 260, "left": -120, "rotate": 270, "attrs": { "travelLength": "30", "value": "600" } },
+    { "type": "wokwi-slide-potentiometer", "id": "padRR", "top": 260, "left": -50, "rotate": 270, "attrs": { "travelLength": "30", "value": "600" } },
+    { "type": "wokwi-pushbutton", "id": "okButton", "top": 60, "left": 200, "attrs": { "color": "green", "label": "I'm OK", "bounce": "0" } },
+    { "type": "wokwi-buzzer", "id": "chime", "top": -110, "left": 180, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-led", "id": "belt", "top": -110, "left": 270, "attrs": { "color": "orange", "label": "Seat-belt vibration" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "handL:2", "esp:15", "green", [] ],
+    [ "handL:3", "esp:3V3", "red", [] ],
+    [ "handL:1", "esp:GND.1", "black", [] ],
+    [ "handR:2", "esp:13", "green", [] ],
+    [ "handR:3", "esp:3V3", "red", [] ],
+    [ "handR:1", "esp:GND.1", "black", [] ],
+
+    [ "padFL:SIG", "esp:32", "blue", [] ],
+    [ "padFL:VCC", "esp:3V3", "red", [] ],
+    [ "padFL:GND", "esp:GND.1", "black", [] ],
+    [ "padFR:SIG", "esp:33", "blue", [] ],
+    [ "padFR:VCC", "esp:3V3", "red", [] ],
+    [ "padFR:GND", "esp:GND.1", "black", [] ],
+    [ "padRL:SIG", "esp:34", "blue", [] ],
+    [ "padRL:VCC", "esp:3V3", "red", [] ],
+    [ "padRL:GND", "esp:GND.1", "black", [] ],
+    [ "padRR:SIG", "esp:35", "blue", [] ],
+    [ "padRR:VCC", "esp:3V3", "red", [] ],
+    [ "padRR:GND", "esp:GND.1", "black", [] ],
+
+    [ "okButton:1.l", "esp:27", "green", [] ],
+    [ "okButton:2.l", "esp:GND.2", "black", [] ],
+    [ "chime:2", "esp:25", "purple", [] ],
+    [ "chime:1", "esp:GND.2", "black", [] ],
+    [ "belt:A", "esp:26", "orange", [] ],
+    [ "belt:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

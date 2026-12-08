@@ -1,0 +1,1059 @@
+{
+ "date": "2026-11-24 21:51",
+ "ids_learned": 106,
+ "modes": {
+  "sensitive": {
+   "frames_needed_in_1s": 1,
+   "benign": {
+    "ambient_dyno_reverse": {
+     "split": "validation",
+     "minutes": 0.9,
+     "frames": 123047,
+     "false_alarms": 0,
+     "first": []
+    },
+    "ambient_highway_street_driving_diagnostics": {
+     "split": "validation",
+     "minutes": 7.8,
+     "frames": 1124751,
+     "false_alarms": 221,
+     "first": [
+      [
+       19.914,
+       "0x671",
+       [
+        "timing"
+       ]
+      ],
+      [
+       21.913,
+       "0x671",
+       [
+        "timing"
+       ]
+      ],
+      [
+       22.913,
+       "0x671",
+       [
+        "timing"
+       ]
+      ],
+      [
+       25.913,
+       "0x671",
+       [
+        "timing"
+       ]
+      ],
+      [
+       27.913,
+       "0x671",
+       [
+        "timing"
+       ]
+      ]
+     ]
+    },
+    "ambient_dyno_drive_basic_short": {
+     "split": "test",
+     "minutes": 7.4,
+     "frames": 1063624,
+     "false_alarms": 1,
+     "first": [
+      [
+       141.933,
+       "0x6fc",
+       [
+        "jump"
+       ]
+      ]
+     ]
+    },
+    "ambient_dyno_drive_extended_short": {
+     "split": "test",
+     "minutes": 6.0,
+     "frames": 790442,
+     "false_alarms": 11,
+     "first": [
+      [
+       20.229,
+       "0x430",
+       [
+        "jump"
+       ]
+      ],
+      [
+       21.59,
+       "0x153",
+       [
+        "jump"
+       ]
+      ],
+      [
+       37.925,
+       "0x26e",
+       [
+        "jump"
+       ]
+      ],
+      [
+       40.235,
+       "0x26e",
+       [
+        "jump"
+       ]
+      ],
+      [
+       193.924,
+       "0x6fc",
+       [
+        "jump"
+       ]
+      ]
+     ]
+    },
+    "ambient_dyno_drive_benign_anomaly": {
+     "split": "test",
+     "minutes": 7.6,
+     "frames": 771519,
+     "false_alarms": 31,
+     "first": [
+      [
+       8.169,
+       "0x3c",
+       [
+        "jump"
+       ]
+      ],
+      [
+       108.437,
+       "0x273",
+       [
+        "jump"
+       ]
+      ],
+      [
+       109.457,
+       "0x273",
+       [
+        "jump"
+       ]
+      ],
+      [
+       188.362,
+       "0x55c",
+       [
+        "jump"
+       ]
+      ],
+      [
+       188.397,
+       "0xd0",
+       [
+        "jump"
+       ]
+      ]
+     ]
+    },
+    "ambient_dyno_drive_winter": {
+     "split": "test",
+     "minutes": 0.8,
+     "frames": 114148,
+     "false_alarms": 0,
+     "first": []
+    }
+   },
+   "attacks": {
+    "accelerator_attack_drive_1": {
+     "masquerade": false,
+     "frames": 204760,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 6
+    },
+    "accelerator_attack_drive_2": {
+     "masquerade": false,
+     "frames": 171936,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 7
+    },
+    "accelerator_attack_reverse_1": {
+     "masquerade": false,
+     "frames": 202447,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 1
+    },
+    "accelerator_attack_reverse_2": {
+     "masquerade": false,
+     "frames": 249413,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 4
+    },
+    "correlated_signal_attack_1": {
+     "masquerade": false,
+     "frames": 81262,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2086,
+     "injected_frames_flagged": 2086,
+     "benign_frames_flagged": 2097
+    },
+    "correlated_signal_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 79176,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2086,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "correlated_signal_attack_2": {
+     "masquerade": false,
+     "frames": 69657,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2139,
+     "injected_frames_flagged": 2139,
+     "benign_frames_flagged": 2142
+    },
+    "correlated_signal_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 67517,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2139,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 1
+    },
+    "correlated_signal_attack_3": {
+     "masquerade": false,
+     "frames": 41829,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1265,
+     "injected_frames_flagged": 1265,
+     "benign_frames_flagged": 1265
+    },
+    "correlated_signal_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 40565,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1263,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "fuzzing_attack_1": {
+     "masquerade": false,
+     "frames": 49342,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 591,
+     "injected_frames_flagged": 591,
+     "benign_frames_flagged": 46
+    },
+    "fuzzing_attack_2": {
+     "masquerade": false,
+     "frames": 32351,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 350,
+     "injected_frames_flagged": 350,
+     "benign_frames_flagged": 21
+    },
+    "fuzzing_attack_3": {
+     "masquerade": false,
+     "frames": 13238,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 114,
+     "injected_frames_flagged": 114,
+     "benign_frames_flagged": 6
+    },
+    "max_engine_coolant_temp_attack": {
+     "masquerade": false,
+     "frames": 61923,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 43,
+     "injected_frames_flagged": 43,
+     "benign_frames_flagged": 54
+    },
+    "max_engine_coolant_temp_attack_masquerade": {
+     "masquerade": true,
+     "frames": 61881,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 43,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "max_speedometer_attack_1": {
+     "masquerade": false,
+     "frames": 213397,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2443,
+     "injected_frames_flagged": 2443,
+     "benign_frames_flagged": 2456
+    },
+    "max_speedometer_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 210953,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2443,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "max_speedometer_attack_2": {
+     "masquerade": false,
+     "frames": 145894,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3139,
+     "injected_frames_flagged": 3139,
+     "benign_frames_flagged": 3153
+    },
+    "max_speedometer_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 142754,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3139,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "max_speedometer_attack_3": {
+     "masquerade": false,
+     "frames": 213551,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 6107,
+     "injected_frames_flagged": 6107,
+     "benign_frames_flagged": 6119
+    },
+    "max_speedometer_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 207444,
+     "detected": true,
+     "time_to_detect_s": 0.0,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 6107,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "reverse_light_off_attack_1": {
+     "masquerade": false,
+     "frames": 67902,
+     "detected": true,
+     "time_to_detect_s": 0.039,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 672,
+     "injected_frames_flagged": 668,
+     "benign_frames_flagged": 679
+    },
+    "reverse_light_off_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 67230,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 672,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_off_attack_2": {
+     "masquerade": false,
+     "frames": 99628,
+     "detected": true,
+     "time_to_detect_s": 0.039,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2370,
+     "injected_frames_flagged": 2367,
+     "benign_frames_flagged": 2378
+    },
+    "reverse_light_off_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 97257,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2370,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_off_attack_3": {
+     "masquerade": false,
+     "frames": 140855,
+     "detected": true,
+     "time_to_detect_s": 0.038,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2434,
+     "injected_frames_flagged": 2430,
+     "benign_frames_flagged": 2442
+    },
+    "reverse_light_off_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 138421,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2434,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_1": {
+     "masquerade": false,
+     "frames": 133237,
+     "detected": true,
+     "time_to_detect_s": 0.038,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1992,
+     "injected_frames_flagged": 1988,
+     "benign_frames_flagged": 1997
+    },
+    "reverse_light_on_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 131246,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1992,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_2": {
+     "masquerade": false,
+     "frames": 175945,
+     "detected": true,
+     "time_to_detect_s": 0.04,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3690,
+     "injected_frames_flagged": 3686,
+     "benign_frames_flagged": 3696
+    },
+    "reverse_light_on_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 172256,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3690,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_3": {
+     "masquerade": false,
+     "frames": 156052,
+     "detected": true,
+     "time_to_detect_s": 0.041,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2350,
+     "injected_frames_flagged": 2347,
+     "benign_frames_flagged": 2358
+    },
+    "reverse_light_on_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 153701,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2350,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    }
+   },
+   "benign_validation": {
+    "hours": 0.14,
+    "false_alarms": 221,
+    "per_hour": 1526.2,
+    "by_detector": {
+     "timing": 220,
+     "jump": 1
+    }
+   },
+   "benign_test": {
+    "hours": 0.36,
+    "false_alarms": 43,
+    "per_hour": 118.3,
+    "by_detector": {
+     "jump": 43
+    }
+   }
+  },
+  "confirmed": {
+   "frames_needed_in_1s": 3,
+   "benign": {
+    "ambient_dyno_reverse": {
+     "split": "validation",
+     "minutes": 0.9,
+     "frames": 123047,
+     "false_alarms": 0,
+     "first": []
+    },
+    "ambient_highway_street_driving_diagnostics": {
+     "split": "validation",
+     "minutes": 7.8,
+     "frames": 1124751,
+     "false_alarms": 0,
+     "first": []
+    },
+    "ambient_dyno_drive_basic_short": {
+     "split": "test",
+     "minutes": 7.4,
+     "frames": 1063624,
+     "false_alarms": 0,
+     "first": []
+    },
+    "ambient_dyno_drive_extended_short": {
+     "split": "test",
+     "minutes": 6.0,
+     "frames": 790442,
+     "false_alarms": 0,
+     "first": []
+    },
+    "ambient_dyno_drive_benign_anomaly": {
+     "split": "test",
+     "minutes": 7.6,
+     "frames": 771519,
+     "false_alarms": 6,
+     "first": [
+      [
+       193.678,
+       "0x66c",
+       [
+        "jump"
+       ]
+      ],
+      [
+       200.406,
+       "0x130",
+       [
+        "jump"
+       ]
+      ],
+      [
+       203.675,
+       "0x66c",
+       [
+        "jump"
+       ]
+      ],
+      [
+       211.907,
+       "0x130",
+       [
+        "jump"
+       ]
+      ],
+      [
+       244.911,
+       "0x130",
+       [
+        "jump"
+       ]
+      ]
+     ]
+    },
+    "ambient_dyno_drive_winter": {
+     "split": "test",
+     "minutes": 0.8,
+     "frames": 114148,
+     "false_alarms": 0,
+     "first": []
+    }
+   },
+   "attacks": {
+    "accelerator_attack_drive_1": {
+     "masquerade": false,
+     "frames": 204760,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 0
+    },
+    "accelerator_attack_drive_2": {
+     "masquerade": false,
+     "frames": 171936,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 1
+    },
+    "accelerator_attack_reverse_1": {
+     "masquerade": false,
+     "frames": 202447,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 0
+    },
+    "accelerator_attack_reverse_2": {
+     "masquerade": false,
+     "frames": 249413,
+     "detected": null,
+     "note": "compromised-ECU attack, no injection window labelled",
+     "alarms": 0
+    },
+    "correlated_signal_attack_1": {
+     "masquerade": false,
+     "frames": 81262,
+     "detected": true,
+     "time_to_detect_s": 0.006,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2086,
+     "injected_frames_flagged": 2086,
+     "benign_frames_flagged": 2097
+    },
+    "correlated_signal_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 79176,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2086,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "correlated_signal_attack_2": {
+     "masquerade": false,
+     "frames": 69657,
+     "detected": true,
+     "time_to_detect_s": 0.005,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2139,
+     "injected_frames_flagged": 2139,
+     "benign_frames_flagged": 2142
+    },
+    "correlated_signal_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 67517,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2139,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 1
+    },
+    "correlated_signal_attack_3": {
+     "masquerade": false,
+     "frames": 41829,
+     "detected": true,
+     "time_to_detect_s": 0.008,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1265,
+     "injected_frames_flagged": 1265,
+     "benign_frames_flagged": 1265
+    },
+    "correlated_signal_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 40565,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1263,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "fuzzing_attack_1": {
+     "masquerade": false,
+     "frames": 49342,
+     "detected": true,
+     "time_to_detect_s": 0.01,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 591,
+     "injected_frames_flagged": 591,
+     "benign_frames_flagged": 46
+    },
+    "fuzzing_attack_2": {
+     "masquerade": false,
+     "frames": 32351,
+     "detected": true,
+     "time_to_detect_s": 0.009,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 350,
+     "injected_frames_flagged": 350,
+     "benign_frames_flagged": 21
+    },
+    "fuzzing_attack_3": {
+     "masquerade": false,
+     "frames": 13238,
+     "detected": true,
+     "time_to_detect_s": 0.011,
+     "detector": [
+      "unknown_id"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 114,
+     "injected_frames_flagged": 114,
+     "benign_frames_flagged": 6
+    },
+    "max_engine_coolant_temp_attack": {
+     "masquerade": false,
+     "frames": 61923,
+     "detected": true,
+     "time_to_detect_s": 0.113,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 43,
+     "injected_frames_flagged": 43,
+     "benign_frames_flagged": 54
+    },
+    "max_engine_coolant_temp_attack_masquerade": {
+     "masquerade": true,
+     "frames": 61881,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 43,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "max_speedometer_attack_1": {
+     "masquerade": false,
+     "frames": 213397,
+     "detected": true,
+     "time_to_detect_s": 0.011,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2443,
+     "injected_frames_flagged": 2443,
+     "benign_frames_flagged": 2456
+    },
+    "max_speedometer_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 210953,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2443,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "max_speedometer_attack_2": {
+     "masquerade": false,
+     "frames": 145894,
+     "detected": true,
+     "time_to_detect_s": 0.007,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3139,
+     "injected_frames_flagged": 3139,
+     "benign_frames_flagged": 3153
+    },
+    "max_speedometer_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 142754,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3139,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 2
+    },
+    "max_speedometer_attack_3": {
+     "masquerade": false,
+     "frames": 213551,
+     "detected": true,
+     "time_to_detect_s": 0.012,
+     "detector": [
+      "jump"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 6107,
+     "injected_frames_flagged": 6107,
+     "benign_frames_flagged": 6119
+    },
+    "max_speedometer_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 207444,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 6107,
+     "injected_frames_flagged": 1,
+     "benign_frames_flagged": 1
+    },
+    "reverse_light_off_attack_1": {
+     "masquerade": false,
+     "frames": 67902,
+     "detected": true,
+     "time_to_detect_s": 0.053,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 672,
+     "injected_frames_flagged": 668,
+     "benign_frames_flagged": 679
+    },
+    "reverse_light_off_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 67230,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 672,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_off_attack_2": {
+     "masquerade": false,
+     "frames": 99628,
+     "detected": true,
+     "time_to_detect_s": 0.047,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2370,
+     "injected_frames_flagged": 2367,
+     "benign_frames_flagged": 2378
+    },
+    "reverse_light_off_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 97257,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2370,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_off_attack_3": {
+     "masquerade": false,
+     "frames": 140855,
+     "detected": true,
+     "time_to_detect_s": 0.047,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2434,
+     "injected_frames_flagged": 2430,
+     "benign_frames_flagged": 2442
+    },
+    "reverse_light_off_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 138421,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2434,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_1": {
+     "masquerade": false,
+     "frames": 133237,
+     "detected": true,
+     "time_to_detect_s": 0.047,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1992,
+     "injected_frames_flagged": 1988,
+     "benign_frames_flagged": 1997
+    },
+    "reverse_light_on_attack_1_masquerade": {
+     "masquerade": true,
+     "frames": 131246,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 1992,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_2": {
+     "masquerade": false,
+     "frames": 175945,
+     "detected": true,
+     "time_to_detect_s": 0.05,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3690,
+     "injected_frames_flagged": 3686,
+     "benign_frames_flagged": 3696
+    },
+    "reverse_light_on_attack_2_masquerade": {
+     "masquerade": true,
+     "frames": 172256,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 3690,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    },
+    "reverse_light_on_attack_3": {
+     "masquerade": false,
+     "frames": 156052,
+     "detected": true,
+     "time_to_detect_s": 0.051,
+     "detector": [
+      "timing"
+     ],
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2350,
+     "injected_frames_flagged": 2347,
+     "benign_frames_flagged": 2358
+    },
+    "reverse_light_on_attack_3_masquerade": {
+     "masquerade": true,
+     "frames": 153701,
+     "detected": false,
+     "time_to_detect_s": null,
+     "detector": null,
+     "false_alarms_before_attack": 0,
+     "injected_frames": 2350,
+     "injected_frames_flagged": 0,
+     "benign_frames_flagged": 0
+    }
+   },
+   "benign_validation": {
+    "hours": 0.14,
+    "false_alarms": 0,
+    "per_hour": 0.0,
+    "by_detector": {}
+   },
+   "benign_test": {
+    "hours": 0.36,
+    "false_alarms": 6,
+    "per_hour": 16.5,
+    "by_detector": {
+     "jump": 6
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2804 @@
+[
+ {
+  "subject": "GDN0001",
+  "scenario": "Resting",
+  "seconds": 607.6,
+  "hr_windows": 578,
+  "hr_mae": 0.8971457768005051,
+  "hr_within5": 0.9948096885813149,
+  "rr_mae": 0.71280276816609,
+  "rr_ref_mean": 7.719723183391004,
+  "normal_seconds": 592.6,
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0001",
+  "scenario": "Valsalva",
+  "seconds": 1000.5,
+  "hr_windows": 971,
+  "hr_mae": 3.11927589351173,
+  "hr_within5": 0.8712667353244078
+ },
+ {
+  "subject": "GDN0001",
+  "scenario": "TiltUp",
+  "seconds": 98.2,
+  "hr_windows": 69,
+  "hr_mae": 7.048660219851849,
+  "hr_within5": 0.7971014492753623
+ },
+ {
+  "subject": "GDN0001",
+  "scenario": "TiltDown",
+  "seconds": 684.7,
+  "hr_windows": 655,
+  "hr_mae": 1.3531296528972183,
+  "hr_within5": 0.934351145038168
+ },
+ {
+  "subject": "GDN0002",
+  "scenario": "Resting",
+  "seconds": 622.4,
+  "hr_windows": 593,
+  "hr_mae": 4.120051155592391,
+  "hr_within5": 0.7841483979763912,
+  "rr_mae": 0.38785834738617203,
+  "rr_ref_mean": 12.293423271500844,
+  "normal_seconds": 607.36,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0002",
+  "scenario": "Valsalva",
+  "seconds": 993.5,
+  "hr_windows": 964,
+  "hr_mae": 3.487755870060543,
+  "hr_within5": 0.8226141078838174
+ },
+ {
+  "subject": "GDN0002",
+  "scenario": "TiltUp",
+  "seconds": 589.0,
+  "hr_windows": 559,
+  "hr_mae": 8.23958508655195,
+  "hr_within5": 0.36493738819320215
+ },
+ {
+  "subject": "GDN0002",
+  "scenario": "TiltDown",
+  "seconds": 417.0,
+  "hr_windows": 387,
+  "hr_mae": 4.7650050929489876,
+  "hr_within5": 0.7286821705426356
+ },
+ {
+  "subject": "GDN0003",
+  "scenario": "Resting",
+  "seconds": 601.4,
+  "hr_windows": 572,
+  "hr_mae": 3.0566395227083247,
+  "hr_within5": 0.7902097902097902,
+  "rr_mae": 1.3146853146853146,
+  "rr_ref_mean": 6.531468531468532,
+  "normal_seconds": 586.36,
+  "false_apnoea": {
+   "10.0": 26,
+   "15.0": 8,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 15,
+   "15.0": 2,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 15,
+   "15.0": 2,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0003",
+  "scenario": "Valsalva",
+  "seconds": 1057.1,
+  "hr_windows": 1028,
+  "hr_mae": 5.079473432813924,
+  "hr_within5": 0.688715953307393
+ },
+ {
+  "subject": "GDN0003",
+  "scenario": "TiltUp",
+  "seconds": 768.7,
+  "hr_windows": 739,
+  "hr_mae": 16.980197445957167,
+  "hr_within5": 0.2855209742895805
+ },
+ {
+  "subject": "GDN0003",
+  "scenario": "TiltDown",
+  "seconds": 642.8,
+  "hr_windows": 613,
+  "hr_mae": 2.956370380873578,
+  "hr_within5": 0.8172920065252854
+ },
+ {
+  "subject": "GDN0004",
+  "scenario": "Resting",
+  "seconds": 603.1,
+  "hr_windows": 574,
+  "hr_mae": 0.6983234316196091,
+  "hr_within5": 0.9947735191637631,
+  "rr_mae": 0.34146341463414637,
+  "rr_ref_mean": 10.777003484320558,
+  "normal_seconds": 588.08,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0004",
+  "scenario": "Valsalva",
+  "seconds": 1088.3,
+  "hr_windows": 1059,
+  "hr_mae": 1.489324957981686,
+  "hr_within5": 0.9537299338999056
+ },
+ {
+  "subject": "GDN0004",
+  "scenario": "Apnea",
+  "seconds": 146.9,
+  "hr_windows": 117,
+  "hr_mae": 0.6075034085646563,
+  "hr_within5": 0.9914529914529915,
+  "normal_seconds": 17.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 24.7,
+     "length_s": 54.9,
+     "detected": true,
+     "delay_s": 12.3
+    },
+    {
+     "start": 102.3,
+     "length_s": 33.4,
+     "detected": true,
+     "delay_s": 8.7
+    }
+   ],
+   "15.0": [
+    {
+     "start": 24.7,
+     "length_s": 54.9,
+     "detected": true,
+     "delay_s": 17.3
+    },
+    {
+     "start": 102.3,
+     "length_s": 33.4,
+     "detected": true,
+     "delay_s": 13.7
+    }
+   ],
+   "20.0": [
+    {
+     "start": 24.7,
+     "length_s": 54.9,
+     "detected": true,
+     "delay_s": 22.3
+    },
+    {
+     "start": 102.3,
+     "length_s": 33.4,
+     "detected": true,
+     "delay_s": 18.7
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0004",
+  "scenario": "TiltUp",
+  "seconds": 697.6,
+  "hr_windows": 668,
+  "hr_mae": 18.43850488319499,
+  "hr_within5": 0.32934131736526945
+ },
+ {
+  "subject": "GDN0004",
+  "scenario": "TiltDown",
+  "seconds": 664.1,
+  "hr_windows": 635,
+  "hr_mae": 1.5393521352606216,
+  "hr_within5": 0.952755905511811
+ },
+ {
+  "subject": "GDN0005",
+  "scenario": "Resting",
+  "seconds": 610.1,
+  "hr_windows": 581,
+  "hr_mae": 5.4251904200974135,
+  "hr_within5": 0.5748709122203098,
+  "rr_mae": 0.13769363166953527,
+  "rr_ref_mean": 8.61617900172117,
+  "normal_seconds": 595.1,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0005",
+  "scenario": "Valsalva",
+  "seconds": 1083.0,
+  "hr_windows": 1053,
+  "hr_mae": 6.053234579973592,
+  "hr_within5": 0.5137701804368471
+ },
+ {
+  "subject": "GDN0005",
+  "scenario": "Apnea",
+  "seconds": 150.9,
+  "hr_windows": 121,
+  "hr_mae": 6.308802537290301,
+  "hr_within5": 0.512396694214876,
+  "normal_seconds": 73.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 26.0,
+     "length_s": 19.8,
+     "detected": true,
+     "delay_s": 11.5
+    },
+    {
+     "start": 123.4,
+     "length_s": 13.2,
+     "detected": false,
+     "delay_s": null
+    }
+   ],
+   "15.0": [
+    {
+     "start": 26.0,
+     "length_s": 19.8,
+     "detected": true,
+     "delay_s": 16.5
+    },
+    {
+     "start": 123.4,
+     "length_s": 13.2,
+     "detected": false,
+     "delay_s": null
+    }
+   ],
+   "20.0": [
+    {
+     "start": 26.0,
+     "length_s": 19.8,
+     "detected": false,
+     "delay_s": null
+    },
+    {
+     "start": 123.4,
+     "length_s": 13.2,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0005",
+  "scenario": "TiltUp",
+  "seconds": 448.1,
+  "hr_windows": 419,
+  "hr_mae": 27.109542893843262,
+  "hr_within5": 0.2100238663484487
+ },
+ {
+  "subject": "GDN0005",
+  "scenario": "TiltDown",
+  "seconds": 605.3,
+  "hr_windows": 576,
+  "hr_mae": 6.418378628262342,
+  "hr_within5": 0.5329861111111112
+ },
+ {
+  "subject": "GDN0006",
+  "scenario": "Resting",
+  "seconds": 610.9,
+  "hr_windows": 581,
+  "hr_mae": 3.510502525367989,
+  "hr_within5": 0.7969018932874354,
+  "rr_mae": 1.8967297762478486,
+  "rr_ref_mean": 10.819277108433734,
+  "normal_seconds": 595.94,
+  "false_apnoea": {
+   "10.0": 5,
+   "15.0": 4,
+   "20.0": 3
+  },
+  "reference_pauses": {
+   "10.0": 4,
+   "15.0": 3,
+   "20.0": 1
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 4,
+   "15.0": 3,
+   "20.0": 1
+  }
+ },
+ {
+  "subject": "GDN0006",
+  "scenario": "Valsalva",
+  "seconds": 1309.6,
+  "hr_windows": 1280,
+  "hr_mae": 3.0627007876023247,
+  "hr_within5": 0.89453125
+ },
+ {
+  "subject": "GDN0006",
+  "scenario": "Apnea",
+  "seconds": 143.7,
+  "hr_windows": 114,
+  "hr_mae": 23.44663810681344,
+  "hr_within5": 0.23684210526315788,
+  "normal_seconds": 27.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 10.6,
+     "length_s": 50.8,
+     "detected": true,
+     "delay_s": 12.4
+    },
+    {
+     "start": 103.9,
+     "length_s": 30.3,
+     "detected": true,
+     "delay_s": 9.1
+    }
+   ],
+   "15.0": [
+    {
+     "start": 10.6,
+     "length_s": 50.8,
+     "detected": true,
+     "delay_s": 17.4
+    },
+    {
+     "start": 103.9,
+     "length_s": 30.3,
+     "detected": true,
+     "delay_s": 14.1
+    }
+   ],
+   "20.0": [
+    {
+     "start": 10.6,
+     "length_s": 50.8,
+     "detected": true,
+     "delay_s": 22.4
+    },
+    {
+     "start": 103.9,
+     "length_s": 30.3,
+     "detected": true,
+     "delay_s": 19.1
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0006",
+  "scenario": "TiltUp",
+  "seconds": 795.7,
+  "hr_windows": 766,
+  "hr_mae": 4.364802203974011,
+  "hr_within5": 0.8498694516971279
+ },
+ {
+  "subject": "GDN0006",
+  "scenario": "TiltDown",
+  "seconds": 665.7,
+  "hr_windows": 636,
+  "hr_mae": 1.2309919627202623,
+  "hr_within5": 0.9732704402515723
+ },
+ {
+  "subject": "GDN0007",
+  "scenario": "Resting",
+  "seconds": 634.9,
+  "hr_windows": 605,
+  "hr_mae": 3.3976274376401734,
+  "hr_within5": 0.7636363636363637,
+  "rr_mae": 0.6975206611570248,
+  "rr_ref_mean": 6.20495867768595,
+  "normal_seconds": 619.94,
+  "false_apnoea": {
+   "10.0": 18,
+   "15.0": 3,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 20,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 16,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0007",
+  "scenario": "Valsalva",
+  "seconds": 991.5,
+  "hr_windows": 962,
+  "hr_mae": 3.938232691884109,
+  "hr_within5": 0.7276507276507277
+ },
+ {
+  "subject": "GDN0007",
+  "scenario": "Apnea",
+  "seconds": 186.3,
+  "hr_windows": 157,
+  "hr_mae": 4.261342449836681,
+  "hr_within5": 0.6878980891719745,
+  "normal_seconds": 88.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 58.6,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 6.4
+    },
+    {
+     "start": 126.8,
+     "length_s": 24.3,
+     "detected": true,
+     "delay_s": 8.2
+    }
+   ],
+   "15.0": [
+    {
+     "start": 58.6,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 11.4
+    },
+    {
+     "start": 126.8,
+     "length_s": 24.3,
+     "detected": true,
+     "delay_s": 13.2
+    }
+   ],
+   "20.0": [
+    {
+     "start": 58.6,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 16.4
+    },
+    {
+     "start": 126.8,
+     "length_s": 24.3,
+     "detected": true,
+     "delay_s": 18.2
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 3,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0007",
+  "scenario": "TiltUp",
+  "seconds": 634.9,
+  "hr_windows": 605,
+  "hr_mae": 6.536803659180961,
+  "hr_within5": 0.6429752066115703
+ },
+ {
+  "subject": "GDN0007",
+  "scenario": "TiltDown",
+  "seconds": 644.7,
+  "hr_windows": 615,
+  "hr_mae": 4.280650356607694,
+  "hr_within5": 0.6894308943089431
+ },
+ {
+  "subject": "GDN0008",
+  "scenario": "Resting",
+  "seconds": 618.6,
+  "hr_windows": 589,
+  "hr_mae": 1.0402953912518345,
+  "hr_within5": 0.9915110356536503,
+  "rr_mae": 0.27843803056027167,
+  "rr_ref_mean": 13.697792869269948,
+  "normal_seconds": 603.58,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0008",
+  "scenario": "Valsalva",
+  "seconds": 987.6,
+  "hr_windows": 958,
+  "hr_mae": 3.014761215348587,
+  "hr_within5": 0.9133611691022965
+ },
+ {
+  "subject": "GDN0008",
+  "scenario": "Apnea",
+  "seconds": 106.9,
+  "hr_windows": 77,
+  "hr_mae": 1.8148915553887346,
+  "hr_within5": 0.935064935064935,
+  "normal_seconds": 9.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 20.3,
+     "length_s": 68.1,
+     "detected": true,
+     "delay_s": 11.7
+    }
+   ],
+   "15.0": [
+    {
+     "start": 20.3,
+     "length_s": 68.1,
+     "detected": true,
+     "delay_s": 16.7
+    }
+   ],
+   "20.0": [
+    {
+     "start": 20.3,
+     "length_s": 68.1,
+     "detected": true,
+     "delay_s": 21.7
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0008",
+  "scenario": "TiltUp",
+  "seconds": 707.0,
+  "hr_windows": 677,
+  "hr_mae": 20.97073326054849,
+  "hr_within5": 0.44903988183161003
+ },
+ {
+  "subject": "GDN0008",
+  "scenario": "TiltDown",
+  "seconds": 660.4,
+  "hr_windows": 631,
+  "hr_mae": 3.5236146840066267,
+  "hr_within5": 0.8938193343898574
+ },
+ {
+  "subject": "GDN0009",
+  "scenario": "Resting",
+  "seconds": 649.4,
+  "hr_windows": 620,
+  "hr_mae": 4.056466001401742,
+  "hr_within5": 0.7580645161290323,
+  "rr_mae": 0.8161290322580645,
+  "rr_ref_mean": 7.112903225806452,
+  "normal_seconds": 634.4,
+  "false_apnoea": {
+   "10.0": 16,
+   "15.0": 9,
+   "20.0": 9
+  },
+  "reference_pauses": {
+   "10.0": 17,
+   "15.0": 9,
+   "20.0": 7
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 16,
+   "15.0": 8,
+   "20.0": 7
+  }
+ },
+ {
+  "subject": "GDN0009",
+  "scenario": "Valsalva",
+  "seconds": 976.7,
+  "hr_windows": 947,
+  "hr_mae": 3.7571791806427783,
+  "hr_within5": 0.7624076029567054
+ },
+ {
+  "subject": "GDN0009",
+  "scenario": "Apnea",
+  "seconds": 227.4,
+  "hr_windows": 0,
+  "hr_mae": null,
+  "hr_within5": null,
+  "normal_seconds": 84.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 19.6,
+     "length_s": 67.3,
+     "detected": true,
+     "delay_s": 20.9
+    },
+    {
+     "start": 180.9,
+     "length_s": 31.6,
+     "detected": true,
+     "delay_s": 13.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 19.6,
+     "length_s": 67.3,
+     "detected": true,
+     "delay_s": 25.9
+    },
+    {
+     "start": 180.9,
+     "length_s": 31.6,
+     "detected": true,
+     "delay_s": 18.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 19.6,
+     "length_s": 67.3,
+     "detected": true,
+     "delay_s": 30.9
+    },
+    {
+     "start": 180.9,
+     "length_s": 31.6,
+     "detected": true,
+     "delay_s": 23.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0009",
+  "scenario": "TiltUp",
+  "seconds": 641.9,
+  "hr_windows": 612,
+  "hr_mae": 11.462949809276765,
+  "hr_within5": 0.47058823529411764
+ },
+ {
+  "subject": "GDN0009",
+  "scenario": "TiltDown",
+  "seconds": 631.7,
+  "hr_windows": 602,
+  "hr_mae": 2.8512960112676224,
+  "hr_within5": 0.8289036544850499
+ },
+ {
+  "subject": "GDN0010",
+  "scenario": "Resting",
+  "seconds": 639.1,
+  "hr_windows": 610,
+  "hr_mae": 34.04692826757582,
+  "hr_within5": 0.1901639344262295,
+  "rr_mae": 0.17049180327868851,
+  "rr_ref_mean": 12.065573770491802,
+  "normal_seconds": 624.14,
+  "false_apnoea": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0010",
+  "scenario": "Valsalva",
+  "seconds": 991.7,
+  "hr_windows": 962,
+  "hr_mae": 31.79052277224866,
+  "hr_within5": 0.2525987525987526
+ },
+ {
+  "subject": "GDN0010",
+  "scenario": "Apnea",
+  "seconds": 264.8,
+  "hr_windows": 235,
+  "hr_mae": 9.156272389184279,
+  "hr_within5": 0.7659574468085106,
+  "normal_seconds": 108.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 17.7,
+     "length_s": 69.7,
+     "detected": true,
+     "delay_s": 21.8
+    },
+    {
+     "start": 171.9,
+     "length_s": 41.6,
+     "detected": true,
+     "delay_s": 9.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 17.7,
+     "length_s": 69.7,
+     "detected": true,
+     "delay_s": 39.3
+    },
+    {
+     "start": 171.9,
+     "length_s": 41.6,
+     "detected": true,
+     "delay_s": 14.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 17.7,
+     "length_s": 69.7,
+     "detected": true,
+     "delay_s": 44.3
+    },
+    {
+     "start": 171.9,
+     "length_s": 41.6,
+     "detected": true,
+     "delay_s": 19.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0010",
+  "scenario": "TiltUp",
+  "seconds": 642.9,
+  "hr_windows": 613,
+  "hr_mae": 5.182489485019198,
+  "hr_within5": 0.7455138662316476
+ },
+ {
+  "subject": "GDN0010",
+  "scenario": "TiltDown",
+  "seconds": 638.0,
+  "hr_windows": 608,
+  "hr_mae": 23.375492721096222,
+  "hr_within5": 0.22039473684210525
+ },
+ {
+  "subject": "GDN0011",
+  "scenario": "Resting",
+  "seconds": 648.9,
+  "hr_windows": 619,
+  "hr_mae": 1.9766501118344513,
+  "hr_within5": 0.9450726978998385,
+  "rr_mae": 0.20678513731825526,
+  "rr_ref_mean": 17.41195476575121,
+  "normal_seconds": 633.94,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0011",
+  "scenario": "Valsalva",
+  "seconds": 976.0,
+  "hr_windows": 946,
+  "hr_mae": 2.6906645567061966,
+  "hr_within5": 0.8594080338266384
+ },
+ {
+  "subject": "GDN0011",
+  "scenario": "Apnea",
+  "seconds": 204.9,
+  "hr_windows": 175,
+  "hr_mae": 3.607665254285513,
+  "hr_within5": 0.8057142857142857,
+  "normal_seconds": 61.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 14.1,
+     "length_s": 69.5,
+     "detected": true,
+     "delay_s": 11.9
+    },
+    {
+     "start": 159.8,
+     "length_s": 30.7,
+     "detected": true,
+     "delay_s": 10.2
+    }
+   ],
+   "15.0": [
+    {
+     "start": 14.1,
+     "length_s": 69.5,
+     "detected": true,
+     "delay_s": 30.9
+    },
+    {
+     "start": 159.8,
+     "length_s": 30.7,
+     "detected": true,
+     "delay_s": 15.2
+    }
+   ],
+   "20.0": [
+    {
+     "start": 14.1,
+     "length_s": 69.5,
+     "detected": true,
+     "delay_s": 35.9
+    },
+    {
+     "start": 159.8,
+     "length_s": 30.7,
+     "detected": true,
+     "delay_s": 20.2
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0011",
+  "scenario": "TiltUp",
+  "seconds": 633.4,
+  "hr_windows": 604,
+  "hr_mae": 18.662493555421488,
+  "hr_within5": 0.2897350993377483
+ },
+ {
+  "subject": "GDN0011",
+  "scenario": "TiltDown",
+  "seconds": 629.0,
+  "hr_windows": 600,
+  "hr_mae": 2.5540133238577947,
+  "hr_within5": 0.9
+ },
+ {
+  "subject": "GDN0012",
+  "scenario": "Resting",
+  "seconds": 648.5,
+  "hr_windows": 619,
+  "hr_mae": 1.1503825305267823,
+  "hr_within5": 1.0,
+  "rr_mae": 0.07431340872374798,
+  "rr_ref_mean": 9.835218093699515,
+  "normal_seconds": 633.46,
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 1,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 1,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 1,
+   "15.0": 1,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0012",
+  "scenario": "Valsalva",
+  "seconds": 980.3,
+  "hr_windows": 951,
+  "hr_mae": 1.5133863698659489,
+  "hr_within5": 0.9716088328075709
+ },
+ {
+  "subject": "GDN0012",
+  "scenario": "Apnea",
+  "seconds": 401.8,
+  "hr_windows": 372,
+  "hr_mae": 3.305782323080286,
+  "hr_within5": 0.9193548387096774,
+  "normal_seconds": 248.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 36.5,
+     "length_s": 72.5,
+     "detected": true,
+     "delay_s": 12.0
+    },
+    {
+     "start": 185.5,
+     "length_s": 35.5,
+     "detected": true,
+     "delay_s": 10.5
+    }
+   ],
+   "15.0": [
+    {
+     "start": 36.5,
+     "length_s": 72.5,
+     "detected": true,
+     "delay_s": 17.0
+    },
+    {
+     "start": 185.5,
+     "length_s": 35.5,
+     "detected": true,
+     "delay_s": 15.5
+    }
+   ],
+   "20.0": [
+    {
+     "start": 36.5,
+     "length_s": 72.5,
+     "detected": true,
+     "delay_s": 22.0
+    },
+    {
+     "start": 185.5,
+     "length_s": 35.5,
+     "detected": true,
+     "delay_s": 20.5
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 1,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0012",
+  "scenario": "TiltUp",
+  "seconds": 636.1,
+  "hr_windows": 607,
+  "hr_mae": 3.05653283903683,
+  "hr_within5": 0.8665568369028006
+ },
+ {
+  "subject": "GDN0012",
+  "scenario": "TiltDown",
+  "seconds": 635.4,
+  "hr_windows": 606,
+  "hr_mae": 1.3996351873931712,
+  "hr_within5": 0.971947194719472
+ },
+ {
+  "subject": "GDN0013",
+  "scenario": "Resting",
+  "seconds": 725.6,
+  "hr_windows": 696,
+  "hr_mae": 5.41638251002519,
+  "hr_within5": 0.603448275862069,
+  "rr_mae": 0.22413793103448276,
+  "rr_ref_mean": 10.620689655172415,
+  "normal_seconds": 710.64,
+  "false_apnoea": {
+   "10.0": 7,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 6,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 6,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0013",
+  "scenario": "Valsalva",
+  "seconds": 1009.5,
+  "hr_windows": 980,
+  "hr_mae": 5.867148068100319,
+  "hr_within5": 0.5663265306122449
+ },
+ {
+  "subject": "GDN0013",
+  "scenario": "Apnea",
+  "seconds": 108.9,
+  "hr_windows": 79,
+  "hr_mae": 3.35618427469954,
+  "hr_within5": 0.7974683544303798,
+  "normal_seconds": 3.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 17.2,
+     "length_s": 43.7,
+     "detected": true,
+     "delay_s": 13.3
+    },
+    {
+     "start": 76.6,
+     "length_s": 24.0,
+     "detected": true,
+     "delay_s": 17.9
+    }
+   ],
+   "15.0": [
+    {
+     "start": 17.2,
+     "length_s": 43.7,
+     "detected": true,
+     "delay_s": 18.3
+    },
+    {
+     "start": 76.6,
+     "length_s": 24.0,
+     "detected": true,
+     "delay_s": 22.9
+    }
+   ],
+   "20.0": [
+    {
+     "start": 17.2,
+     "length_s": 43.7,
+     "detected": true,
+     "delay_s": 23.3
+    },
+    {
+     "start": 76.6,
+     "length_s": 24.0,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0013",
+  "scenario": "TiltUp",
+  "seconds": 661.3,
+  "hr_windows": 632,
+  "hr_mae": 13.094349963865614,
+  "hr_within5": 0.43829113924050633
+ },
+ {
+  "subject": "GDN0013",
+  "scenario": "TiltDown",
+  "seconds": 642.7,
+  "hr_windows": 613,
+  "hr_mae": 3.7043783725299604,
+  "hr_within5": 0.7781402936378466
+ },
+ {
+  "subject": "GDN0014",
+  "scenario": "Resting",
+  "seconds": 603.5,
+  "hr_windows": 574,
+  "hr_mae": 0.6620951053622173,
+  "hr_within5": 0.9965156794425087,
+  "rr_mae": 0.17421602787456447,
+  "rr_ref_mean": 13.484320557491289,
+  "normal_seconds": 588.5,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0014",
+  "scenario": "Valsalva",
+  "seconds": 983.5,
+  "hr_windows": 954,
+  "hr_mae": 1.2734683047332467,
+  "hr_within5": 0.9758909853249476
+ },
+ {
+  "subject": "GDN0014",
+  "scenario": "Apnea",
+  "seconds": 394.2,
+  "hr_windows": 365,
+  "hr_mae": 3.120530528181886,
+  "hr_within5": 0.9013698630136986,
+  "normal_seconds": 299.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 167.3,
+     "length_s": 38.4,
+     "detected": true,
+     "delay_s": 12.2
+    },
+    {
+     "start": 367.4,
+     "length_s": 17.5,
+     "detected": true,
+     "delay_s": 12.1
+    }
+   ],
+   "15.0": [
+    {
+     "start": 167.3,
+     "length_s": 38.4,
+     "detected": true,
+     "delay_s": 17.2
+    },
+    {
+     "start": 367.4,
+     "length_s": 17.5,
+     "detected": false,
+     "delay_s": null
+    }
+   ],
+   "20.0": [
+    {
+     "start": 167.3,
+     "length_s": 38.4,
+     "detected": true,
+     "delay_s": 22.2
+    },
+    {
+     "start": 367.4,
+     "length_s": 17.5,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0014",
+  "scenario": "TiltUp",
+  "seconds": 654.9,
+  "hr_windows": 625,
+  "hr_mae": 15.575023167279843,
+  "hr_within5": 0.5616
+ },
+ {
+  "subject": "GDN0014",
+  "scenario": "TiltDown",
+  "seconds": 631.5,
+  "hr_windows": 602,
+  "hr_mae": 0.6033545650633261,
+  "hr_within5": 1.0
+ },
+ {
+  "subject": "GDN0015",
+  "scenario": "Resting",
+  "seconds": 648.5,
+  "hr_windows": 619,
+  "hr_mae": 3.567013780108627,
+  "hr_within5": 0.7948303715670436,
+  "rr_mae": 0.09046849757673667,
+  "rr_ref_mean": 8.478190630048465,
+  "normal_seconds": 633.46,
+  "false_apnoea": {
+   "10.0": 8,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 9,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 7,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0016",
+  "scenario": "Resting",
+  "seconds": 610.6,
+  "hr_windows": 581,
+  "hr_mae": 8.274013277959751,
+  "hr_within5": 0.5542168674698795,
+  "rr_mae": 0.10327022375215146,
+  "rr_ref_mean": 15.29776247848537,
+  "normal_seconds": 595.56,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0016",
+  "scenario": "Valsalva",
+  "seconds": 991.4,
+  "hr_windows": 962,
+  "hr_mae": 8.185916184379506,
+  "hr_within5": 0.5571725571725572
+ },
+ {
+  "subject": "GDN0016",
+  "scenario": "Apnea",
+  "seconds": 113.4,
+  "hr_windows": 84,
+  "hr_mae": 4.499751826451434,
+  "hr_within5": 0.8571428571428571,
+  "normal_seconds": 13.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 11.2,
+     "length_s": 33.2,
+     "detected": true,
+     "delay_s": 10.3
+    },
+    {
+     "start": 72.9,
+     "length_s": 25.1,
+     "detected": true,
+     "delay_s": 7.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 11.2,
+     "length_s": 33.2,
+     "detected": true,
+     "delay_s": 15.3
+    },
+    {
+     "start": 72.9,
+     "length_s": 25.1,
+     "detected": true,
+     "delay_s": 12.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 11.2,
+     "length_s": 33.2,
+     "detected": true,
+     "delay_s": 20.3
+    },
+    {
+     "start": 72.9,
+     "length_s": 25.1,
+     "detected": true,
+     "delay_s": 17.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0016",
+  "scenario": "TiltUp",
+  "seconds": 709.6,
+  "hr_windows": 680,
+  "hr_mae": 10.062849571290055,
+  "hr_within5": 0.4161764705882353
+ },
+ {
+  "subject": "GDN0016",
+  "scenario": "TiltDown",
+  "seconds": 682.6,
+  "hr_windows": 653,
+  "hr_mae": 2.392387434540345,
+  "hr_within5": 0.9264931087289433
+ },
+ {
+  "subject": "GDN0017",
+  "scenario": "Resting",
+  "seconds": 603.3,
+  "hr_windows": 574,
+  "hr_mae": 2.7681315900156602,
+  "hr_within5": 0.8275261324041812,
+  "rr_mae": 0.7282229965156795,
+  "rr_ref_mean": 13.763066202090592,
+  "normal_seconds": 588.26,
+  "false_apnoea": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0017",
+  "scenario": "Valsalva",
+  "seconds": 1060.4,
+  "hr_windows": 1031,
+  "hr_mae": 2.5680508845354857,
+  "hr_within5": 0.8574199806013579
+ },
+ {
+  "subject": "GDN0017",
+  "scenario": "Apnea",
+  "seconds": 152.9,
+  "hr_windows": 123,
+  "hr_mae": 2.3878759120722837,
+  "hr_within5": 0.9105691056910569,
+  "normal_seconds": 43.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 19.8,
+     "length_s": 34.9,
+     "detected": true,
+     "delay_s": 12.2
+    },
+    {
+     "start": 80.9,
+     "length_s": 29.1,
+     "detected": true,
+     "delay_s": 6.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 19.8,
+     "length_s": 34.9,
+     "detected": true,
+     "delay_s": 17.2
+    },
+    {
+     "start": 80.9,
+     "length_s": 29.1,
+     "detected": true,
+     "delay_s": 11.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 19.8,
+     "length_s": 34.9,
+     "detected": true,
+     "delay_s": 22.2
+    },
+    {
+     "start": 80.9,
+     "length_s": 29.1,
+     "detected": true,
+     "delay_s": 16.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0017",
+  "scenario": "TiltUp",
+  "seconds": 644.7,
+  "hr_windows": 615,
+  "hr_mae": 18.070928888726737,
+  "hr_within5": 0.11219512195121951
+ },
+ {
+  "subject": "GDN0017",
+  "scenario": "TiltDown",
+  "seconds": 652.0,
+  "hr_windows": 623,
+  "hr_mae": 4.732118076206514,
+  "hr_within5": 0.6581059390048154
+ },
+ {
+  "subject": "GDN0018",
+  "scenario": "Resting",
+  "seconds": 636.0,
+  "hr_windows": 606,
+  "hr_mae": 6.750110759872659,
+  "hr_within5": 0.7112211221122112,
+  "rr_mae": 1.7590759075907592,
+  "rr_ref_mean": 12.184818481848184,
+  "normal_seconds": 620.98,
+  "false_apnoea": {
+   "10.0": 6,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 4,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 3,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0018",
+  "scenario": "Valsalva",
+  "seconds": 1159.1,
+  "hr_windows": 1130,
+  "hr_mae": 1.3470236029565013,
+  "hr_within5": 0.9690265486725663
+ },
+ {
+  "subject": "GDN0018",
+  "scenario": "Apnea",
+  "seconds": 95.4,
+  "hr_windows": 66,
+  "hr_mae": 3.703084675749571,
+  "hr_within5": 0.7727272727272727,
+  "normal_seconds": 0.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 9.5,
+     "length_s": 48.7,
+     "detected": true,
+     "delay_s": 13.0
+    },
+    {
+     "start": 69.0,
+     "length_s": 19.2,
+     "detected": true,
+     "delay_s": 10.0
+    }
+   ],
+   "15.0": [
+    {
+     "start": 9.5,
+     "length_s": 48.7,
+     "detected": true,
+     "delay_s": 31.5
+    },
+    {
+     "start": 69.0,
+     "length_s": 19.2,
+     "detected": true,
+     "delay_s": 15.0
+    }
+   ],
+   "20.0": [
+    {
+     "start": 9.5,
+     "length_s": 48.7,
+     "detected": true,
+     "delay_s": 36.5
+    },
+    {
+     "start": 69.0,
+     "length_s": 19.2,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0019",
+  "scenario": "Resting",
+  "seconds": 603.1,
+  "hr_windows": 574,
+  "hr_mae": 16.347563486885946,
+  "hr_within5": 0.36585365853658536,
+  "rr_mae": 1.0662020905923344,
+  "rr_ref_mean": 13.421602787456447,
+  "normal_seconds": 588.1,
+  "false_apnoea": {
+   "10.0": 3,
+   "15.0": 1,
+   "20.0": 1
+  },
+  "reference_pauses": {
+   "10.0": 2,
+   "15.0": 1,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0019",
+  "scenario": "Valsalva",
+  "seconds": 1105.0,
+  "hr_windows": 1075,
+  "hr_mae": 12.756934458867406,
+  "hr_within5": 0.5720930232558139
+ },
+ {
+  "subject": "GDN0019",
+  "scenario": "Apnea",
+  "seconds": 124.3,
+  "hr_windows": 95,
+  "hr_mae": 3.9401932128825896,
+  "hr_within5": 0.7894736842105263,
+  "normal_seconds": 20.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 10.9,
+     "length_s": 51.8,
+     "detected": true,
+     "delay_s": 12.1
+    },
+    {
+     "start": 97.9,
+     "length_s": 18.2,
+     "detected": true,
+     "delay_s": 6.1
+    }
+   ],
+   "15.0": [
+    {
+     "start": 10.9,
+     "length_s": 51.8,
+     "detected": true,
+     "delay_s": 17.1
+    },
+    {
+     "start": 97.9,
+     "length_s": 18.2,
+     "detected": true,
+     "delay_s": 11.1
+    }
+   ],
+   "20.0": [
+    {
+     "start": 10.9,
+     "length_s": 51.8,
+     "detected": true,
+     "delay_s": 22.1
+    },
+    {
+     "start": 97.9,
+     "length_s": 18.2,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0019",
+  "scenario": "TiltUp",
+  "seconds": 682.1,
+  "hr_windows": 653,
+  "hr_mae": 11.998282715510653,
+  "hr_within5": 0.49310872894333846
+ },
+ {
+  "subject": "GDN0019",
+  "scenario": "TiltDown",
+  "seconds": 666.7,
+  "hr_windows": 637,
+  "hr_mae": 15.550357845697683,
+  "hr_within5": 0.43328100470957615
+ },
+ {
+  "subject": "GDN0020",
+  "scenario": "Resting",
+  "seconds": 640.2,
+  "hr_windows": 611,
+  "hr_mae": 5.85203466542662,
+  "hr_within5": 0.7937806873977087,
+  "rr_mae": 0.10147299509001637,
+  "rr_ref_mean": 10.471358428805237,
+  "normal_seconds": 625.16,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0020",
+  "scenario": "Valsalva",
+  "seconds": 987.0,
+  "hr_windows": 957,
+  "hr_mae": 9.600889167327198,
+  "hr_within5": 0.5517241379310345
+ },
+ {
+  "subject": "GDN0020",
+  "scenario": "Apnea",
+  "seconds": 246.8,
+  "hr_windows": 217,
+  "hr_mae": 4.665292067415949,
+  "hr_within5": 0.7741935483870968,
+  "normal_seconds": 143.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 16.1,
+     "length_s": 27.4,
+     "detected": true,
+     "delay_s": 12.4
+    },
+    {
+     "start": 200.9,
+     "length_s": 34.1,
+     "detected": true,
+     "delay_s": 12.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 16.1,
+     "length_s": 27.4,
+     "detected": true,
+     "delay_s": 17.4
+    },
+    {
+     "start": 200.9,
+     "length_s": 34.1,
+     "detected": true,
+     "delay_s": 17.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 16.1,
+     "length_s": 27.4,
+     "detected": true,
+     "delay_s": 22.4
+    },
+    {
+     "start": 200.9,
+     "length_s": 34.1,
+     "detected": true,
+     "delay_s": 22.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0020",
+  "scenario": "TiltUp",
+  "seconds": 718.1,
+  "hr_windows": 0,
+  "hr_mae": null,
+  "hr_within5": null
+ },
+ {
+  "subject": "GDN0020",
+  "scenario": "TiltDown",
+  "seconds": 599.4,
+  "hr_windows": 570,
+  "hr_mae": 2.0707520267058968,
+  "hr_within5": 0.9438596491228071
+ },
+ {
+  "subject": "GDN0021",
+  "scenario": "Resting",
+  "seconds": 613.9,
+  "hr_windows": 584,
+  "hr_mae": 1.2442667892545531,
+  "hr_within5": 0.988013698630137,
+  "rr_mae": 0.1643835616438356,
+  "rr_ref_mean": 18.154109589041095,
+  "normal_seconds": 598.94,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0021",
+  "scenario": "Valsalva",
+  "seconds": 1066.5,
+  "hr_windows": 1037,
+  "hr_mae": 1.4535537628770074,
+  "hr_within5": 0.95274831243973
+ },
+ {
+  "subject": "GDN0021",
+  "scenario": "Apnea",
+  "seconds": 104.6,
+  "hr_windows": 75,
+  "hr_mae": 3.51695095429909,
+  "hr_within5": 0.76,
+  "normal_seconds": 22.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 15.8,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 12.2
+    },
+    {
+     "start": 81.0,
+     "length_s": 12.5,
+     "detected": false,
+     "delay_s": null
+    }
+   ],
+   "15.0": [
+    {
+     "start": 15.8,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 17.2
+    },
+    {
+     "start": 81.0,
+     "length_s": 12.5,
+     "detected": false,
+     "delay_s": null
+    }
+   ],
+   "20.0": [
+    {
+     "start": 15.8,
+     "length_s": 29.0,
+     "detected": true,
+     "delay_s": 22.2
+    },
+    {
+     "start": 81.0,
+     "length_s": 12.5,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0021",
+  "scenario": "TiltUp",
+  "seconds": 760.3,
+  "hr_windows": 731,
+  "hr_mae": 23.8138624913457,
+  "hr_within5": 0.4432284541723666
+ },
+ {
+  "subject": "GDN0021",
+  "scenario": "TiltDown",
+  "seconds": 637.0,
+  "hr_windows": 607,
+  "hr_mae": 1.4241240047057677,
+  "hr_within5": 0.9736408566721582
+ },
+ {
+  "subject": "GDN0022",
+  "scenario": "Resting",
+  "seconds": 659.8,
+  "hr_windows": 630,
+  "hr_mae": 2.6620003410323503,
+  "hr_within5": 0.9365079365079365,
+  "rr_mae": 3.806349206349206,
+  "rr_ref_mean": 17.63809523809524,
+  "normal_seconds": 644.76,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0022",
+  "scenario": "Valsalva",
+  "seconds": 1094.9,
+  "hr_windows": 1065,
+  "hr_mae": 2.2419674173166335,
+  "hr_within5": 0.92018779342723
+ },
+ {
+  "subject": "GDN0022",
+  "scenario": "Apnea",
+  "seconds": 153.7,
+  "hr_windows": 124,
+  "hr_mae": 2.0647334601254412,
+  "hr_within5": 0.8870967741935484,
+  "normal_seconds": 46.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 35.9,
+     "length_s": 47.4,
+     "detected": true,
+     "delay_s": 12.1
+    },
+    {
+     "start": 124.0,
+     "length_s": 23.4,
+     "detected": true,
+     "delay_s": 9.0
+    }
+   ],
+   "15.0": [
+    {
+     "start": 35.9,
+     "length_s": 47.4,
+     "detected": true,
+     "delay_s": 17.1
+    },
+    {
+     "start": 124.0,
+     "length_s": 23.4,
+     "detected": true,
+     "delay_s": 14.0
+    }
+   ],
+   "20.0": [
+    {
+     "start": 35.9,
+     "length_s": 47.4,
+     "detected": true,
+     "delay_s": 22.1
+    },
+    {
+     "start": 124.0,
+     "length_s": 23.4,
+     "detected": true,
+     "delay_s": 19.0
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0022",
+  "scenario": "TiltUp",
+  "seconds": 650.2,
+  "hr_windows": 621,
+  "hr_mae": 5.865548186907565,
+  "hr_within5": 0.6505636070853462
+ },
+ {
+  "subject": "GDN0022",
+  "scenario": "TiltDown",
+  "seconds": 677.7,
+  "hr_windows": 648,
+  "hr_mae": 1.671031403080066,
+  "hr_within5": 0.9444444444444444
+ },
+ {
+  "subject": "GDN0023",
+  "scenario": "Resting",
+  "seconds": 678.9,
+  "hr_windows": 649,
+  "hr_mae": 1.6022253201635341,
+  "hr_within5": 0.987673343605547,
+  "rr_mae": 0.10477657935285054,
+  "rr_ref_mean": 8.57935285053929,
+  "normal_seconds": 663.86,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0023",
+  "scenario": "Valsalva",
+  "seconds": 992.4,
+  "hr_windows": 963,
+  "hr_mae": 2.2242497759364728,
+  "hr_within5": 0.9356178608515057
+ },
+ {
+  "subject": "GDN0023",
+  "scenario": "Apnea",
+  "seconds": 291.7,
+  "hr_windows": 262,
+  "hr_mae": 4.700196392793617,
+  "hr_within5": 0.8893129770992366,
+  "normal_seconds": 164.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 13.9,
+     "length_s": 59.7,
+     "detected": true,
+     "delay_s": 12.1
+    },
+    {
+     "start": 122.0,
+     "length_s": 23.6,
+     "detected": true,
+     "delay_s": 17.5
+    }
+   ],
+   "15.0": [
+    {
+     "start": 13.9,
+     "length_s": 59.7,
+     "detected": true,
+     "delay_s": 17.1
+    },
+    {
+     "start": 122.0,
+     "length_s": 23.6,
+     "detected": true,
+     "delay_s": 22.5
+    }
+   ],
+   "20.0": [
+    {
+     "start": 13.9,
+     "length_s": 59.7,
+     "detected": true,
+     "delay_s": 22.1
+    },
+    {
+     "start": 122.0,
+     "length_s": 23.6,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0023",
+  "scenario": "TiltUp",
+  "seconds": 655.6,
+  "hr_windows": 626,
+  "hr_mae": 3.5070042965037325,
+  "hr_within5": 0.8242811501597445
+ },
+ {
+  "subject": "GDN0023",
+  "scenario": "TiltDown",
+  "seconds": 640.8,
+  "hr_windows": 611,
+  "hr_mae": 12.494449390321428,
+  "hr_within5": 0.6890343698854338
+ },
+ {
+  "subject": "GDN0024",
+  "scenario": "Resting",
+  "seconds": 610.5,
+  "hr_windows": 581,
+  "hr_mae": 0.9832431047028624,
+  "hr_within5": 0.9982788296041308,
+  "rr_mae": 0.12736660929432014,
+  "rr_ref_mean": 13.180722891566266,
+  "normal_seconds": 595.48,
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0025",
+  "scenario": "Resting",
+  "seconds": 616.9,
+  "hr_windows": 587,
+  "hr_mae": 1.289215522885645,
+  "hr_within5": 0.9608177172061328,
+  "rr_mae": 0.8722316865417377,
+  "rr_ref_mean": 12.565587734241909,
+  "normal_seconds": 601.94,
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0025",
+  "scenario": "Valsalva",
+  "seconds": 1028.2,
+  "hr_windows": 999,
+  "hr_mae": 2.1546044348406634,
+  "hr_within5": 0.9219219219219219
+ },
+ {
+  "subject": "GDN0025",
+  "scenario": "Apnea",
+  "seconds": 341.7,
+  "hr_windows": 312,
+  "hr_mae": 2.2400759461711215,
+  "hr_within5": 0.8782051282051282,
+  "normal_seconds": 188.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 21.4,
+     "length_s": 86.6,
+     "detected": true,
+     "delay_s": 11.6
+    },
+    {
+     "start": 256.5,
+     "length_s": 21.1,
+     "detected": true,
+     "delay_s": 8.0
+    }
+   ],
+   "15.0": [
+    {
+     "start": 21.4,
+     "length_s": 86.6,
+     "detected": true,
+     "delay_s": 16.6
+    },
+    {
+     "start": 256.5,
+     "length_s": 21.1,
+     "detected": true,
+     "delay_s": 13.0
+    }
+   ],
+   "20.0": [
+    {
+     "start": 21.4,
+     "length_s": 86.6,
+     "detected": true,
+     "delay_s": 21.6
+    },
+    {
+     "start": 256.5,
+     "length_s": 21.1,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0025",
+  "scenario": "TiltUp",
+  "seconds": 648.1,
+  "hr_windows": 619,
+  "hr_mae": 7.690398768811564,
+  "hr_within5": 0.654281098546042
+ },
+ {
+  "subject": "GDN0025",
+  "scenario": "TiltDown",
+  "seconds": 640.6,
+  "hr_windows": 611,
+  "hr_mae": 1.4048050807315033,
+  "hr_within5": 0.9639934533551555
+ },
+ {
+  "subject": "GDN0026",
+  "scenario": "Resting",
+  "seconds": 821.0,
+  "hr_windows": 792,
+  "hr_mae": 6.678075827521433,
+  "hr_within5": 0.6111111111111112,
+  "rr_mae": 0.24494949494949494,
+  "rr_ref_mean": 12.505050505050505,
+  "normal_seconds": 806.04,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0026",
+  "scenario": "TiltUp",
+  "seconds": 694.6,
+  "hr_windows": 665,
+  "hr_mae": 9.424859058562744,
+  "hr_within5": 0.4345864661654135
+ },
+ {
+  "subject": "GDN0026",
+  "scenario": "TiltDown",
+  "seconds": 767.3,
+  "hr_windows": 738,
+  "hr_mae": 2.6462245034078786,
+  "hr_within5": 0.8780487804878049
+ },
+ {
+  "subject": "GDN0027",
+  "scenario": "Resting",
+  "seconds": 627.9,
+  "hr_windows": 598,
+  "hr_mae": 0.6228646408215736,
+  "hr_within5": 1.0,
+  "rr_mae": 0.10367892976588629,
+  "rr_ref_mean": 10.498327759197325,
+  "normal_seconds": 612.88,
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0027",
+  "scenario": "Valsalva",
+  "seconds": 1037.3,
+  "hr_windows": 1008,
+  "hr_mae": 0.9384828272936773,
+  "hr_within5": 0.9722222222222222
+ },
+ {
+  "subject": "GDN0027",
+  "scenario": "Apnea",
+  "seconds": 167.7,
+  "hr_windows": 138,
+  "hr_mae": 1.9000340244015197,
+  "hr_within5": 0.855072463768116,
+  "normal_seconds": 28.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 18.6,
+     "length_s": 77.6,
+     "detected": true,
+     "delay_s": 11.9
+    },
+    {
+     "start": 135.9,
+     "length_s": 24.9,
+     "detected": true,
+     "delay_s": 9.6
+    }
+   ],
+   "15.0": [
+    {
+     "start": 18.6,
+     "length_s": 77.6,
+     "detected": true,
+     "delay_s": 16.9
+    },
+    {
+     "start": 135.9,
+     "length_s": 24.9,
+     "detected": true,
+     "delay_s": 14.6
+    }
+   ],
+   "20.0": [
+    {
+     "start": 18.6,
+     "length_s": 77.6,
+     "detected": true,
+     "delay_s": 21.9
+    },
+    {
+     "start": 135.9,
+     "length_s": 24.9,
+     "detected": true,
+     "delay_s": 19.6
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0027",
+  "scenario": "TiltUp",
+  "seconds": 669.5,
+  "hr_windows": 640,
+  "hr_mae": 1.630187257911015,
+  "hr_within5": 0.96875
+ },
+ {
+  "subject": "GDN0027",
+  "scenario": "TiltDown",
+  "seconds": 665.5,
+  "hr_windows": 636,
+  "hr_mae": 0.858349647280297,
+  "hr_within5": 0.9937106918238994
+ },
+ {
+  "subject": "GDN0028",
+  "scenario": "Resting",
+  "seconds": 611.9,
+  "hr_windows": 582,
+  "hr_mae": 6.778502389387346,
+  "hr_within5": 0.7903780068728522,
+  "rr_mae": 2.4536082474226806,
+  "rr_ref_mean": 8.20274914089347,
+  "normal_seconds": 596.9,
+  "false_apnoea": {
+   "10.0": 20,
+   "15.0": 7,
+   "20.0": 4
+  },
+  "reference_pauses": {
+   "10.0": 12,
+   "15.0": 3,
+   "20.0": 1
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 12,
+   "15.0": 3,
+   "20.0": 1
+  }
+ },
+ {
+  "subject": "GDN0028",
+  "scenario": "Valsalva",
+  "seconds": 992.7,
+  "hr_windows": 963,
+  "hr_mae": 9.576898441833048,
+  "hr_within5": 0.7102803738317757
+ },
+ {
+  "subject": "GDN0028",
+  "scenario": "Apnea",
+  "seconds": 242.2,
+  "hr_windows": 213,
+  "hr_mae": 5.14741810317752,
+  "hr_within5": 0.7417840375586855,
+  "normal_seconds": 87.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 43.3,
+     "length_s": 78.2,
+     "detected": true,
+     "delay_s": 0.2
+    },
+    {
+     "start": 195.9,
+     "length_s": 36.2,
+     "detected": true,
+     "delay_s": 8.1
+    }
+   ],
+   "15.0": [
+    {
+     "start": 43.3,
+     "length_s": 78.2,
+     "detected": true,
+     "delay_s": 16.7
+    },
+    {
+     "start": 195.9,
+     "length_s": 36.2,
+     "detected": true,
+     "delay_s": 13.1
+    }
+   ],
+   "20.0": [
+    {
+     "start": 43.3,
+     "length_s": 78.2,
+     "detected": true,
+     "delay_s": 21.7
+    },
+    {
+     "start": 195.9,
+     "length_s": 36.2,
+     "detected": true,
+     "delay_s": 18.1
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 4,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0028",
+  "scenario": "TiltUp",
+  "seconds": 635.9,
+  "hr_windows": 0,
+  "hr_mae": null,
+  "hr_within5": null
+ },
+ {
+  "subject": "GDN0028",
+  "scenario": "TiltDown",
+  "seconds": 637.5,
+  "hr_windows": 608,
+  "hr_mae": 21.844858677794054,
+  "hr_within5": 0.41776315789473684
+ },
+ {
+  "subject": "GDN0029",
+  "scenario": "Resting",
+  "seconds": 615.9,
+  "hr_windows": 586,
+  "hr_mae": 1.4718546338816048,
+  "hr_within5": 0.9880546075085325,
+  "rr_mae": 0.43686006825938567,
+  "rr_ref_mean": 10.092150170648464,
+  "normal_seconds": 600.86,
+  "false_apnoea": {
+   "10.0": 1,
+   "15.0": 1,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 2,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 1,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0029",
+  "scenario": "Valsalva",
+  "seconds": 996.5,
+  "hr_windows": 967,
+  "hr_mae": 2.9562110349772275,
+  "hr_within5": 0.9089968976215098
+ },
+ {
+  "subject": "GDN0029",
+  "scenario": "Apnea",
+  "seconds": 165.5,
+  "hr_windows": 136,
+  "hr_mae": 1.9483301375296875,
+  "hr_within5": 0.9044117647058824,
+  "normal_seconds": 25.0,
+  "holds": {
+   "10.0": [
+    {
+     "start": 24.9,
+     "length_s": 62.1,
+     "detected": true,
+     "delay_s": 18.6
+    },
+    {
+     "start": 110.5,
+     "length_s": 32.8,
+     "detected": true,
+     "delay_s": 11.5
+    }
+   ],
+   "15.0": [
+    {
+     "start": 24.9,
+     "length_s": 62.1,
+     "detected": true,
+     "delay_s": 39.1
+    },
+    {
+     "start": 110.5,
+     "length_s": 32.8,
+     "detected": true,
+     "delay_s": 16.5
+    }
+   ],
+   "20.0": [
+    {
+     "start": 24.9,
+     "length_s": 62.1,
+     "detected": true,
+     "delay_s": 44.1
+    },
+    {
+     "start": 110.5,
+     "length_s": 32.8,
+     "detected": true,
+     "delay_s": 21.5
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0029",
+  "scenario": "TiltUp",
+  "seconds": 645.4,
+  "hr_windows": 616,
+  "hr_mae": 4.213382163198922,
+  "hr_within5": 0.8798701298701299
+ },
+ {
+  "subject": "GDN0029",
+  "scenario": "TiltDown",
+  "seconds": 641.1,
+  "hr_windows": 612,
+  "hr_mae": 1.8573136772498247,
+  "hr_within5": 0.9558823529411765
+ },
+ {
+  "subject": "GDN0030",
+  "scenario": "Resting",
+  "seconds": 626.6,
+  "hr_windows": 597,
+  "hr_mae": 8.613687531290275,
+  "hr_within5": 0.5058626465661642,
+  "rr_mae": 1.0954773869346734,
+  "rr_ref_mean": 11.11892797319933,
+  "normal_seconds": 611.6,
+  "false_apnoea": {
+   "10.0": 11,
+   "15.0": 1,
+   "20.0": 0
+  },
+  "reference_pauses": {
+   "10.0": 6,
+   "15.0": 0,
+   "20.0": 0
+  },
+  "radar_alarm_confirmed_by_reference": {
+   "10.0": 4,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0030",
+  "scenario": "Valsalva",
+  "seconds": 1028.5,
+  "hr_windows": 999,
+  "hr_mae": 5.069071963431496,
+  "hr_within5": 0.6986986986986987
+ },
+ {
+  "subject": "GDN0030",
+  "scenario": "Apnea",
+  "seconds": 169.0,
+  "hr_windows": 140,
+  "hr_mae": 1.8739115940205109,
+  "hr_within5": 0.9071428571428571,
+  "normal_seconds": 62.5,
+  "holds": {
+   "10.0": [
+    {
+     "start": 30.3,
+     "length_s": 46.4,
+     "detected": true,
+     "delay_s": 11.7
+    },
+    {
+     "start": 138.8,
+     "length_s": 19.9,
+     "detected": true,
+     "delay_s": 7.2
+    }
+   ],
+   "15.0": [
+    {
+     "start": 30.3,
+     "length_s": 46.4,
+     "detected": true,
+     "delay_s": 16.7
+    },
+    {
+     "start": 138.8,
+     "length_s": 19.9,
+     "detected": true,
+     "delay_s": 12.2
+    }
+   ],
+   "20.0": [
+    {
+     "start": 30.3,
+     "length_s": 46.4,
+     "detected": true,
+     "delay_s": 21.7
+    },
+    {
+     "start": 138.8,
+     "length_s": 19.9,
+     "detected": false,
+     "delay_s": null
+    }
+   ]
+  },
+  "false_apnoea": {
+   "10.0": 0,
+   "15.0": 0,
+   "20.0": 0
+  }
+ },
+ {
+  "subject": "GDN0030",
+  "scenario": "TiltUp",
+  "seconds": 656.8,
+  "hr_windows": 0,
+  "hr_mae": null,
+  "hr_within5": null
+ },
+ {
+  "subject": "GDN0030",
+  "scenario": "TiltDown",
+  "seconds": 655.8,
+  "hr_windows": 626,
+  "hr_mae": 1.8324499060321564,
+  "hr_within5": 0.939297124600639
+ }
+]
