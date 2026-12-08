@@ -36,7 +36,8 @@ installed, the certificates are made with the Python `cryptography` package.
    (`arduino-cli lib install --git-url ...` after enabling unsafe installs in the Arduino CLI config).
 2. Put the keys into the firmware (never share the resulting `keys.h` files):
    `python -m cabinguard.keys_tool`
-3. Build and flash, for example the VMC on COM6:
+3. Build and flash (Windows: `showcase/9_FLASH_FIRMWARE.bat` asks for the board and the port and does steps 1-3),
+   for example the VMC on COM6:
    `arduino-cli compile --upload -p COM6 --fqbn esp32:esp32:esp32 firmware/vmc_esp32`
    The radar bridge uses `--fqbn esp32:esp32:XIAO_ESP32C6`.
 

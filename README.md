@@ -24,7 +24,10 @@ python run_demo.py          # dashboard at http://127.0.0.1:8770
 python -m pytest tests      # 78 unit tests
 ```
 
-Secret keys and TLS certificates are created locally on first run and are never in this repository.
+On Windows, just double-click `phase2/START_HERE.bat`: a menu runs the install, every demo, the tests and checks,
+and the firmware flashing.
+
+Secret keys and TLS certificates are created locally on first run and are never in this repository. No API keys or online accounts are needed.
 
 ## Phase 1: concept and proof of concept
 

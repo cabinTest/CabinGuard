@@ -9,7 +9,9 @@ boards on a real CAN bus) or a professional driving simulator (CARLA).
 
 ## Start in 2 minutes
 
-**Windows, no command line:** open `showcase/`, double-click `0_INSTALL.bat` once, then `1_DEMO_simulated.bat`.
+**Windows, no command line:** double-click `START_HERE.bat`. It shows a menu of everything: install (option 0, once),
+the demos (simulated, webcam, CARLA, Wokwi board, real boards), the tests and checks, firmware flashing and the results.
+Each option is also a file in `showcase/` that you can double-click on its own.
 
 **Any system:**
 
@@ -59,7 +61,8 @@ models/                trained models (generated)
 results/               reports written by the experiments (generated, not in git)
 paper/                 the IEEE paper (LaTeX, PDF, figures)
 docs/                  documentation (see below)
-showcase/              double-click .bat files for Windows
+START_HERE.bat         Windows menu that runs everything below
+showcase/              the .bat files behind the menu (one per action)
 keys/, certs/          secret keys and certificates, created on first run. NEVER share or commit.
 datasets/              third-party datasets you download yourself (not in git)
 ```

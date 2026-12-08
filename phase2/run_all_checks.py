@@ -220,6 +220,9 @@ def paper():
 
 
 def main():
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        return
     quick, no_carla = "--quick" in sys.argv, "--no-carla" in sys.argv
     t0 = time.time()
     stage("Unit tests", unit)

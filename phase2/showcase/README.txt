@@ -1,14 +1,29 @@
-CabinGuard-ADI - showcase (double-click the files in this order)
+CabinGuard-ADI - showcase
 
-0_INSTALL.bat            run once: installs the Python packages (needs internet, about 200 MB)
-1_DEMO_simulated.bat     the live demo with everything simulated: dashboard in the browser
-2_DEMO_with_webcam.bat   same, with your webcam as the cabin camera
-3_DEMO_CARLA.bat         the demo in the CARLA driving simulator (only where CARLA is installed)
-4_RUN_TESTS.bat          the unit tests (about 10 seconds)
-5_QUICK_CHECK.bat        quick full check: tests + live benchmark + attacks (about 25 minutes)
-6_SHOW_RESULTS.bat       opens the paper draft and all the results
-7_DEMO_SIMULATED_BOARD.bat  the demo with our real wheel/seat firmware running in the Wokwi simulator
-                         (start the simulator first: firmware\sensor_node_esp32\wokwi\README.md)
+Easiest: double-click START_HERE.bat (one folder up). It shows a menu with every option below.
+You can also double-click these files directly.
+
+0_INSTALL.bat               run once: installs the Python packages (needs internet, about 200 MB)
+
+Demos (the dashboard opens in your browser):
+1_DEMO_simulated.bat        everything simulated. Start here.
+2_DEMO_with_webcam.bat      same, with your webcam as the cabin camera
+3_DEMO_CARLA.bat            in the CARLA driving simulator (only where CARLA is installed)
+7_DEMO_SIMULATED_BOARD.bat  with our real wheel/seat firmware running in the Wokwi simulator
+                            (build it first with 10_BUILD_SIMULATED_BOARD.bat, then start the simulator)
+8_DEMO_REAL_HARDWARE.bat    with the real ESP32 boards and the radar: lists the USB ports and asks which is which
+
+Checks and results:
+4_RUN_TESTS.bat             the unit tests (about 10 seconds)
+5_QUICK_CHECK.bat           tests + firmware builds + live benchmark + attacks (about 25 minutes)
+11_FULL_CHECK.bat           everything, with or without CARLA (about 1.5 hours)
+6_SHOW_RESULTS.bat          opens the paper and all the results
+
+Firmware:
+9_FLASH_FIRMWARE.bat        build and flash one ESP32 board (option 0 the first time installs the board support)
+10_BUILD_SIMULATED_BOARD.bat  build the wheel/seat firmware for the Wokwi simulator
+
+_find_tools.bat is a helper used by the others; do not run it on its own.
 
 What to try in the dashboard:
   Scenarios   "Cardiac faint" or "Epileptic seizure" (event 10 s after the click). "Reaching for the
@@ -19,4 +34,6 @@ What to try in the dashboard:
               the car never brakes for an attacker, the gateway raises an alarm.
 
 Needs: Windows, Python 3.10 or newer (python.org, tick "Add to PATH").
-Stop the demo: close its black window (or press Ctrl+C in it).
+No API keys or accounts are needed. The secret keys for the signed messages are created on this PC on the
+first run (keys/ folder); never share that folder or the firmware keys.h files.
+Stop a demo: close its black window (or press Ctrl+C in it).
