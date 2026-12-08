@@ -5,7 +5,7 @@
     python run_all_checks.py --quick      unit tests, firmware, main benchmark, attacks (about 25 minutes)
 
 Stages: unit tests, firmware builds, live benchmark (emergencies, failures, attacks), extended benchmark, fake
-"I'm OK" attack, CARLA (emergencies with traffic, red light, frame pacing), real-data evaluations (ROAD, radar,
+"I'm OK" attack, simulated board, CARLA (emergencies with traffic, red light, frame pacing, simulated board), real-data evaluations (ROAD, radar,
 our bus, camera), paper build. Each stage has explicit pass rules; a failed stage does not stop the others.
 """
 from __future__ import annotations
@@ -143,6 +143,10 @@ def carla_emergencies():
     return st == n and lane == n and calls == n and coll == 0, f"{st}/{n} stopped, {lane}/{n} right-most lane, {calls}/{n} calls, {coll} with collision (8 cars)"
 
 
+def carla_sim_board():
+    return sim_board(["--carla", "--traffic", "8"])
+
+
 def carla_light():
     code, out, _ = run([PY, "-m", "experiments.checks.carla_light"], timeout=600)
     m = re.search(r"closest approach on red (-?[\d.]+) m before the line, crossed on red: (\w+)", out)
@@ -188,8 +192,8 @@ def radar_ml():
                                  f"{best['median_delay_s']} s, {best['false_alarms_per_hour_rest']} alarms/h")
 
 
-def sim_board():
-    code, out, _ = run([PY, "-m", "experiments.checks.sim_board_link"], timeout=600)
+def sim_board(extra=()):
+    code, out, _ = run([PY, "-m", "experiments.checks.sim_board_link", *extra], timeout=600)
     j = json.loads([l for l in out.splitlines() if l.startswith("{")][-1])
     return j["ok"], (f"board hands used {j['board_hands_used']}, states heard {j['states_heard_by_board']}, "
                      f"signed press rejected {j['ack_rejected']}, stopped {j['stopped']}")
@@ -239,6 +243,7 @@ def main():
             stage("CARLA: emergencies with 8 cars", carla_emergencies)
             stage("CARLA: red light", carla_light)
             stage("CARLA: frame pacing", carla_pacing)
+            stage("CARLA with the simulated wheel/seat board", carla_sim_board)
         except Exception as ex:
             record("CARLA", False, f"error: {ex}", 0)
         finally:

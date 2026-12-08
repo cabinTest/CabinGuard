@@ -14,6 +14,7 @@ echo   2  Live demo with your webcam
 echo   3  Live demo in the CARLA driving simulator
 echo   7  Live demo with the simulated wheel/seat board (Wokwi)
 echo   8  Live demo with the real boards and sensors
+echo  12  CARLA driving + the simulated wheel/seat board (Wokwi)
 echo.
 echo   4  Unit tests                                (10 seconds)
 echo   5  Quick full check                          (about 25 minutes)

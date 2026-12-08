@@ -12,6 +12,7 @@ Demos (the dashboard opens in your browser):
 7_DEMO_SIMULATED_BOARD.bat  with our real wheel/seat firmware running in the Wokwi simulator
                             (build it first with 10_BUILD_SIMULATED_BOARD.bat, then start the simulator)
 8_DEMO_REAL_HARDWARE.bat    with the real ESP32 boards and the radar: lists the USB ports and asks which is which
+12_DEMO_CARLA_SIMULATED_BOARD.bat  CARLA driving, with the driver's hands and seat coming from the Wokwi board
 
 Checks and results:
 4_RUN_TESTS.bat             the unit tests (about 10 seconds)
@@ -23,7 +24,7 @@ Firmware:
 9_FLASH_FIRMWARE.bat        build and flash one ESP32 board (option 0 the first time installs the board support)
 10_BUILD_SIMULATED_BOARD.bat  build the wheel/seat firmware for the Wokwi simulator
 
-_find_tools.bat is a helper used by the others; do not run it on its own.
+_find_tools.bat and _start_carla.bat are helpers used by the others; do not run them on their own.
 
 What to try in the dashboard:
   Scenarios   "Cardiac faint" or "Epileptic seizure" (event 10 s after the click). "Reaching for the

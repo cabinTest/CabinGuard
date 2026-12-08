@@ -35,6 +35,12 @@ signed "I'm OK" press, is the same code as the real board.
    vibrates, and pressing **I'm OK** is accepted (it is signed). Leave the hands off and do not press: the car stops and
    calls for help.
 
+**With CARLA:** start CARLA too, then run
+`python run_demo.py --carla --traffic 8 --gateway rfc2217://localhost:4000 --real-sensors`
+(or double-click `showcase/12_DEMO_CARLA_SIMULATED_BOARD.bat`, which also starts CARLA). The car drives in CARLA and the
+driver's hands and seat come from the board: flip the hand switches off during **Cardiac faint** and the car in CARLA
+changes to the right lane and stops.
+
 Start the simulated board **before** the demo, and restart both together: the board's button counter starts from zero
 in the simulator, and the ECU only accepts presses newer than the last one it saw.
 

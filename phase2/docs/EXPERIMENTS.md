@@ -22,6 +22,7 @@ Every number in the paper comes from one of these scripts. Run them from anywher
 | `carla_check.py --traffic 8 --seeds 3` | faints and seizures with 8 other cars: stop, lane, call, collisions |
 | `checks/carla_light.py` | the car stops at a red light while the driver is fine, with no false alert |
 | `checks/carla_pacing.py` | smooth frame timing |
+| `checks/sim_board_link.py --carla --traffic 8` | the driving car in CARLA with the hands and seat coming from a stand-in for the wheel/seat board (same link as Wokwi) |
 
 ## Real recordings (download the datasets first, see docs/DATASETS.md)
 

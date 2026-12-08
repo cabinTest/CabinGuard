@@ -24,6 +24,7 @@ installed, the certificates are made with the Python `cryptography` package.
 3. Start the simulator: `CarlaUE4.exe -quality-level=Epic -windowed -ResX=1280 -ResY=720`
    (use `-quality-level=Low` on a weaker laptop, and watch the temperature).
 4. Then: `python run_demo.py --carla --traffic 8`, or `showcase/3_DEMO_CARLA.bat`.
+   With the Wokwi wheel/seat board as well: `showcase/12_DEMO_CARLA_SIMULATED_BOARD.bat`.
 
 ## 3. ESP32 firmware (optional, for the real boards)
 

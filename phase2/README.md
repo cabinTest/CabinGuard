@@ -31,6 +31,7 @@ right lane and call for help. Then try the **Failures** and **Attacks** buttons.
 | the CARLA simulator and 8 other cars (start CARLA first) | `python run_demo.py --carla --traffic 8` |
 | real ESP32 boards on a real CAN bus | `python run_demo.py --gateway COM6 --no-vmc --real-sensors` |
 | our wheel/seat firmware in the Wokwi ESP32 simulator ([how](firmware/sensor_node_esp32/wokwi/README.md)) | `python run_demo.py --gateway rfc2217://localhost:4000 --real-sensors` |
+| the Wokwi board and CARLA together (the car drives in CARLA, the hands and seat come from the board) | `python run_demo.py --carla --traffic 8 --gateway rfc2217://localhost:4000 --real-sensors` |
 
 ## Folder layout
 

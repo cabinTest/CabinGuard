@@ -1,6 +1,8 @@
 """End-to-end check of the simulated-board link, without Wokwi.
 
-    python -m experiments.checks.sim_board_link        prints one JSON line
+    python -m experiments.checks.sim_board_link                  prints one JSON line
+    python -m experiments.checks.sim_board_link --carla --traffic 8
+                                                       same, with the car driving in CARLA (start CarlaUE4.exe first)
 
 A Python stand-in for the wheel/seat board speaks exactly what the firmware sends over USB ("R <id> <dlc> <hex>"
 lines, E2E-protected hands and seat frames, signed "I'm OK" presses) on a TCP port. The real demo is started with
@@ -13,6 +15,7 @@ lines, E2E-protected hands and seat frames, signed "I'm OK" presses) on a TCP po
 import os as _os, sys as _sys  # noqa: E401  (lets "python experiments/checks/<name>.py" find the cabinguard package)
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
 
+import argparse  # noqa: E402
 import json  # noqa: E402
 import socket  # noqa: E402
 import subprocess  # noqa: E402
@@ -104,27 +107,33 @@ def ecu(st):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--carla", action="store_true", help="drive in CARLA (CarlaUE4.exe must be running)")
+    ap.add_argument("--traffic", type=int, default=0, help="with --carla: number of other cars")
+    a = ap.parse_args()
     board = FakeBoard()
     threading.Thread(target=board.serve, daemon=True).start()
-    demo = subprocess.Popen([sys.executable, "run_demo.py", "--no-browser", "--gateway", f"socket://127.0.0.1:{PORT}",
-                             "--real-sensors"], cwd=C.ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-    res = {"board_hands_used": False, "states_heard_by_board": [], "presses_sent": 0, "ack_rejected": None,
-           "driver_response_seen": False, "stopped": False}
+    cmd = [sys.executable, "run_demo.py", "--no-browser", "--gateway", f"socket://127.0.0.1:{PORT}", "--real-sensors"]
+    if a.carla:
+        cmd += ["--carla", "--traffic", str(a.traffic)]
+    demo = subprocess.Popen(cmd, cwd=C.ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    res = {"world": "carla" if a.carla else "simulator", "board_hands_used": False, "states_heard_by_board": [],
+           "presses_sent": 0, "ack_rejected": None, "driver_response_seen": False, "stopped": False}
     try:
-        for _ in range(40):
+        for _ in range(90 if a.carla else 40):
             try:
-                state()
-                break
+                if not a.carla or ecu(state()).get("signals"):   # CARLA: wait until the car is driving
+                    break
             except Exception:
                 time.sleep(1)
         board.hands = (False, False)                       # normal driving, but the board says "hands off":
-        time.sleep(6)                                      # the simulator alone would report hands on
+        time.sleep(15 if a.carla else 6)                                      # the simulator alone would report hands on
         res["board_hands_used"] = ecu(state()).get("signals", {}).get("hands") == [0, 0]
         req = urllib.request.Request(WEB + "/api/scenario", method="POST", headers={"Content-Type": "application/json"},
                                      data=json.dumps({"scenario": "syncope", "onset_s": 2, "speed_kph": 110}).encode())
         urllib.request.urlopen(req, timeout=3).read()
         pressed, t0 = False, time.time()
-        while time.time() - t0 < 80:
+        while time.time() - t0 < (150 if a.carla else 80):
             st = state()
             raw = json.dumps(st)
             if 2 in board.states_heard and not pressed:     # VERIFICATION heard: press "I'm OK" once
