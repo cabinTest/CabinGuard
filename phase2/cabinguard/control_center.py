@@ -132,6 +132,7 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="CabinGuard control centre and dashboard")
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--webcam", action="store_true", help="use the real webcam as the cabin camera")
+    ap.add_argument("--mediapipe", action="store_true", help="with --webcam: track the face with the MediaPipe AI model (478 points)")
     ap.add_argument("--radar", default=None, help="serial port of the MR60BHA2 radar, e.g. COM5")
     ap.add_argument("--gateway", default=None, help="serial port of the ESP32 CAN gateway, e.g. COM6 (real CAN bus), or rfc2217://localhost:4000 (Wokwi)")
     ap.add_argument("--no-vmc", action="store_true", help="the real VMC ESP32 is on the bus; do not start the laptop VMC")
@@ -139,6 +140,8 @@ def main(argv=None) -> None:
     ap.add_argument("--carla", action="store_true", help="drive in the CARLA simulator (start CarlaUE4.exe first)")
     ap.add_argument("--traffic", type=int, default=0, help="with --carla: number of other cars on the highway")
     a = ap.parse_args(argv)
+    if a.mediapipe:
+        os.environ["CABINGUARD_MEDIAPIPE"] = "1"     # the ECU process inherits it
     extra = {"ecu": (["--webcam"] if a.webcam else []) + (["--radar", a.radar] if a.radar else []),
              "world": ["--no-hands-node", "--no-seat-node"] if a.real_sensors else []}
     if a.gateway:

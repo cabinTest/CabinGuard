@@ -86,7 +86,8 @@ class WebcamSensor:
     """Runs a capture thread; read() returns the latest camera dictionary (called every 100 ms)."""
 
     def __init__(self, index: int = 0, frame_source: Optional[Callable[[], Optional[np.ndarray]]] = None,
-                 fps: float = FPS_TARGET, start: bool = True, use_mediapipe: Optional[bool] = None):
+                 fps: float = FPS_TARGET, start: bool = True, use_mediapipe: Optional[bool] = None,
+                 show: Optional[bool] = None):
         self.fps = fps
         self.cap = None
         if frame_source is None and start:
@@ -104,6 +105,7 @@ class WebcamSensor:
         self.eyes_missing = 0
         self.base_pitch: Optional[float] = None
         self.raw_pitch: Optional[float] = None
+        self.pts: Optional[np.ndarray] = None          # MediaPipe landmarks of the last frame, for the preview window
         if use_mediapipe is None:
             use_mediapipe = os.environ.get("CABINGUARD_MEDIAPIPE") == "1"
         lm = make_landmarker() if use_mediapipe else None
@@ -112,6 +114,11 @@ class WebcamSensor:
         self.lock = threading.Lock()
         self.latest = {"available": False}
         self.running = start
+        # Live preview window (on screen only, nothing saved). On by default with a real webcam;
+        # CABINGUARD_CAMERA_VIEW=0 switches it off.
+        if show is None:
+            show = self.cap is not None and os.environ.get("CABINGUARD_CAMERA_VIEW", "1") != "0"
+        self.show = show
         if start:                                   # start=False: offline use, call process() and summarize() yourself
             threading.Thread(target=self._loop, daemon=True).start()
 
@@ -149,9 +156,11 @@ class WebcamSensor:
         img = self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         res = self.landmarker.detect_for_video(img, int(t * 1000))
         if not res.face_landmarks:
+            self.pts = None
             return
         H, W = frame.shape[:2]
         pts = np.array([(p.x * W, p.y * H) for p in res.face_landmarks[0]])
+        self.pts = pts
         x0, y0 = pts.min(axis=0)
         x1, y1 = pts.max(axis=0)
         x, y, w, h = int(max(0, x0)), int(max(0, y0)), int(x1 - x0), int(y1 - y0)
@@ -213,8 +222,60 @@ class WebcamSensor:
                 with self.lock:
                     self.latest = s
                 last_sum = t0
+            if self.show:
+                self._preview(frame, t0)
             if self.cap is None:
                 time.sleep(max(0.0, period - (time.time() - t0)))
+
+    def _preview(self, frame: np.ndarray, t: float) -> None:
+        """Small window showing what the camera detects. Drawn on a copy; nothing is stored or sent."""
+        try:
+            k = 720.0 / frame.shape[1]
+            img = cv2.resize(frame, (720, int(frame.shape[0] * k)))
+            H, W = img.shape[:2]
+            s = self.latest
+            face = bool(s.get("face_in_view"))
+            CY, MG, GR, WH = (255, 229, 0), (203, 61, 255), (120, 220, 120), (240, 240, 240)
+            top = img.copy()
+            cv2.rectangle(top, (0, 0), (W, 140), (14, 7, 3), -1)
+            cv2.rectangle(top, (0, H - 46), (W, H), (14, 7, 3), -1)
+            img = cv2.addWeighted(top, 0.6, img, 0.4, 0)
+            if face and self.face_box is not None:
+                x, y, w, h = (int(v * k) for v in self.face_box)
+                if self.tracker == "mediapipe" and self.pts is not None:
+                    for px, py in self.pts[::3] * k:
+                        cv2.circle(img, (int(px), int(py)), 1, CY, -1, cv2.LINE_AA)
+                else:
+                    cv2.rectangle(img, (x, y), (x + w, y + h), CY, 2)
+                for (a, b, c, d) in ((0.3, 0.08, 0.7, 0.25), (0.15, 0.5, 0.35, 0.7), (0.65, 0.5, 0.85, 0.7)):
+                    cv2.rectangle(img, (x + int(a * w), y + int(b * h)), (x + int(c * w), y + int(d * h)), MG, 1)
+            pitch = s.get("head_pitch_deg")
+            eyes = s.get("eyes_closed")
+            jit = s.get("landmark_jitter")
+            hr = s.get("rppg_hr_bpm")
+            n = sum(1 for ts, _ in self.rgb if t - ts <= WIN_S)
+            rows = [
+                ("Face", "found" if face else "not found", GR if face else MG),
+                ("Eyes", "-" if eyes is None else ("CLOSED" if eyes else "open"), MG if eyes else GR),
+                ("Head", "-" if pitch is None else ("DROPPED (%.0f deg)" % pitch if pitch < -20 else "up (%+.0f deg)" % pitch),
+                 MG if (pitch is not None and pitch < -20) else GR),
+                ("Movement", "-" if jit is None else ("SHAKING (%.2f)" % jit if jit > 0.4 else "steady (%.2f)" % jit),
+                 MG if (jit is not None and jit > 0.4) else GR),
+                ("Pulse", ("%.0f bpm" % hr) if hr else ("measuring... keep still" if face and n < self.fps * 5
+                                                       else ("not clear yet" if face else "-")), GR if hr else WH),
+            ]
+            for i, (key, val, col) in enumerate(rows):
+                yy = 26 + i * 26
+                cv2.putText(img, key, (14, yy), cv2.FONT_HERSHEY_SIMPLEX, 0.62, WH, 1, cv2.LINE_AA)
+                cv2.putText(img, val, (130, yy), cv2.FONT_HERSHEY_SIMPLEX, 0.62, col, 2, cv2.LINE_AA)
+            label = "AI face model: MediaPipe, 478 points" if self.tracker == "mediapipe" else "OpenCV face and eye detector"
+            cv2.putText(img, label, (14, H - 26), cv2.FONT_HERSHEY_SIMPLEX, 0.52, CY, 1, cv2.LINE_AA)
+            cv2.putText(img, "Live preview only, nothing is recorded or sent. Pink boxes: skin used for the pulse.",
+                        (14, H - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.42, WH, 1, cv2.LINE_AA)
+            cv2.imshow("CabinGuard - cabin camera", img)
+            cv2.waitKey(1)
+        except cv2.error:
+            self.show = False                  # no display available (e.g. a headless run): keep sensing without it
 
     def read(self) -> Dict:
         with self.lock:
@@ -224,3 +285,8 @@ class WebcamSensor:
         self.running = False
         if self.cap is not None:
             self.cap.release()
+        if self.show:
+            try:
+                cv2.destroyAllWindows()
+            except cv2.error:
+                pass

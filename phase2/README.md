@@ -27,6 +27,7 @@ right lane and call for help. Then try the **Failures** and **Attacks** buttons.
 | Run the demo with | Command |
 |---|---|
 | the laptop webcam as the cabin camera | `python run_demo.py --webcam` |
+| the webcam, tracked by the MediaPipe AI face model (478 points) | `python run_demo.py --webcam --mediapipe` |
 | the MR60BHA2 radar kit | `python run_demo.py --radar COM5` |
 | the CARLA simulator and 8 other cars (start CARLA first) | `python run_demo.py --carla --traffic 8` |
 | real ESP32 boards on a real CAN bus | `python run_demo.py --gateway COM6 --no-vmc --real-sensors` |
