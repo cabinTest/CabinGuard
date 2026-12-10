@@ -4,7 +4,8 @@ Wearable-free detection of driver medical emergencies and safe stop.
 
 When a driver has a seizure or faints at the wheel, nobody is braking or steering. CabinGuard-ADI combines a camera, a radar, a sensing steering wheel and seat, and the car's own driving data to recognize the emergency, tell the two causes apart, stop the car safely and call for help. Stop and brake commands are signed against forgery, and health data goes only to the emergency services.
 
-This repository holds our entry to the TSYP14 CabinGuard-ADI challenge.
+This repository holds our entry to the TSYP14 CabinGuard-ADI challenge. Each phase of the challenge has its own folder:
+**[`phase2/`](phase2/)** is the final prototype, [`phase1/`](phase1/) is the concept it grew from.
 
 ## Phase 2: end-to-end prototype → [`phase2/`](phase2/)
 
@@ -29,14 +30,25 @@ and the firmware flashing.
 
 Secret keys and TLS certificates are created locally on first run and are never in this repository. No API keys or online accounts are needed.
 
-## Phase 1: concept and proof of concept
+## Phase 1: concept and proof of concept → [`phase1/`](phase1/)
+
+The concept paper and the first proof of concept. Phase 2 builds on it (its detector, state machine and message
+signing are reused in `phase2/cabinguard/phase1/`).
 
 | Path | Contents |
 |---|---|
-| [`paper/`](paper/) | The Phase 1 IEEE paper as PDF and LaTeX |
-| [`prototype_poc/`](prototype_poc/) | Phase 1 proof-of-concept code, saved results and setup steps |
-| [`can_v2x_specs/`](can_v2x_specs/) | Phase 1 CAN DBC file, eCall and V2X message formats (Phase 2 versions are in `phase2/can_v2x_specs/`) |
-| [`threat_model/`](threat_model/) | ISO/SAE 21434 style threat analysis (Phase 2 additions: `phase2/docs/THREAT_MODEL_PHASE2.md`) |
-| [`DATA_SOURCES.md`](DATA_SOURCES.md) | Where the public ECG data used in Phase 1 comes from |
+| [`phase1/paper/`](phase1/paper/) | The Phase 1 IEEE paper as PDF and LaTeX |
+| [`phase1/prototype_poc/`](phase1/prototype_poc/) | Phase 1 proof-of-concept code, saved results and setup steps |
+| [`phase1/can_v2x_specs/`](phase1/can_v2x_specs/) | Phase 1 CAN DBC file, eCall and V2X message formats (Phase 2 versions are in `phase2/can_v2x_specs/`) |
+| [`phase1/threat_model/`](phase1/threat_model/) | ISO/SAE 21434 style threat analysis (Phase 2 additions: `phase2/docs/THREAT_MODEL_PHASE2.md`) |
+| [`phase1/DATA_SOURCES.md`](phase1/DATA_SOURCES.md) | Where the public ECG data used in Phase 1 comes from |
 
-The Phase 1 demo needs Python 3.9 or newer and no extra packages: `cd prototype_poc` then `python live_demo_cli.py` (on Windows, double-click `prototype_poc/run_demo.bat`).
+The Phase 1 demo needs Python 3.9 or newer and no extra packages: `cd phase1/prototype_poc` then
+`python live_demo_cli.py` (on Windows, double-click `phase1/prototype_poc/run_demo.bat`).
+
+## Repository layout
+
+```
+phase1/     Phase 1: concept paper, proof of concept, first CAN specs and threat analysis
+phase2/     Phase 2: the end-to-end prototype, its paper, results and documentation  (start here)
+```

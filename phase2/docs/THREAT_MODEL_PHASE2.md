@@ -1,6 +1,6 @@
 # Threat analysis: Phase 2 update
 
-Extends the Phase 1 TARA (`05_GitHub_Repo/threat_model/iso_sae_21434_tara.md`, threats T-01 to T-14). Only what
+Extends the Phase 1 TARA ([`phase1/threat_model/iso_sae_21434_tara.md`](../../phase1/threat_model/iso_sae_21434_tara.md), threats T-01 to T-14). Only what
 changed in Phase 2 is listed here. "Shown" = tested on the live prototype (`results/benchmark_phase2.md`,
 `results/bus_ids_report.md`) or on real recordings (`results/road_ids_report.md`).
 
