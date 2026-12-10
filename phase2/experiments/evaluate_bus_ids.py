@@ -91,7 +91,7 @@ def score():
             continue
         ids.reset_state()
         af = AlarmFilter()
-        alarms, first, att_frames, att_hit = [], None, 0, 0
+        alarms, att_frames, att_hit = [], 0, 0
         first_att = None
         for t, a, d, s in frames:
             if not in_phase(t, p):

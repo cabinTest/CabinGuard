@@ -44,6 +44,11 @@ changes to the right lane and stops.
 Start the simulated board **before** the demo, and restart both together: the board's button counter starts from zero
 in the simulator, and the ECU only accepts presses newer than the last one it saw.
 
+Keep the Wokwi tab visible while you use it: the simulation can pause when the tab is hidden. On a slow PC the
+simulator may run at only 15-40 % of real time (shown top right); that is fine, CabinGuard waits up to 3 s for the
+board's frames when it is connected to the simulator (`CABINGUARD_BOARD_TIMEOUT`), against 0.3 s for the real board.
+Hand and seat changes then take a second or two to show on the dashboard.
+
 ## Checked without Wokwi
 
 `python -m experiments.checks.sim_board_link` runs the same link with a Python stand-in for the board (same serial

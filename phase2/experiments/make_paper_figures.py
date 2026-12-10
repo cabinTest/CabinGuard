@@ -59,7 +59,6 @@ def timeline():
     plt.close(fig)
 
     # confusion matrix over whole episodes (live system)
-    cm = {"EPILEPTIC_SEIZURE": 0, "CARDIAC_SYNCOPE": 0}
     out = {}
     for key in ("seizure", "syncope"):
         rr = [r for r in runs if r["scenario"] == key]
