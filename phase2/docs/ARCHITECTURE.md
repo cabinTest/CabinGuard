@@ -88,6 +88,9 @@ Kvaser Database Editor). The threats are listed in `docs/THREAT_MODEL_PHASE2.md`
   timing, the webcam pipeline, and the radar processing.
 - **Checked on real recordings:** intrusion detection on a real car (ROAD), radar breathing, heart rate and the learned
   breath-hold model on 30 people, camera face tracking in a real moving car. See `docs/RESULTS_SUMMARY.md`.
-- **Simulated:** the driver's body during an emergency (nobody can have a seizure on demand).
-- **Compiled, waiting for boards:** the four ESP32 programs. The wheel/seat node also runs in the Wokwi ESP32
+- **Simulated:** the driver's body during an emergency (nobody can have a seizure on demand). Heart rate in the steering wheel
+  is simulated only: the real wheel board senses hands on the wheel (capacitive touch, as in production cars), it has
+  no heart sensor.
+- **Compiled, not yet run on hardware:** the four ESP32 programs and the radar bridge (the boards and the MR60BHA2 radar
+  kit have not been flashed yet). The wheel/seat node also runs in the Wokwi ESP32
   simulator, connected to the live system over its USB serial port (`firmware/sensor_node_esp32/wokwi/`).

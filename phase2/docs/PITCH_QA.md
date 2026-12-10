@@ -76,12 +76,15 @@ and raw signals never leave the computer. The emergency centre refuses any extra
 ## Prototype
 
 **16. What is real and what is simulated?**
-Real: all the software, the signed messages, the attacks, the emergency call, the ESP32 firmware (compiles for 4
-boards), CARLA. Simulated: the driver's body and, until the parts arrive, some sensors.
+Real: all the software, the signed messages, the attacks, the emergency call, CARLA, and the webcam (works live).
+Built but not yet run on hardware: the ESP32 firmware for 4 boards and the radar bridge (they compile; the boards
+have not been flashed yet). Simulated: the driver's body, including heart rate in the steering wheel (the real wheel
+board only senses hands on the wheel).
 
 **17. Why CARLA?**
 It is an open driving simulator used in research; it gives real vehicle physics, a highway and traffic. With 8 other
-cars, 6 of 6 emergencies stopped in the right lane with no collision.
+cars, in three runs of 3 faints and 3 seizures each, all 18 stopped with the call delivered and no collision, and 16 of
+18 reached the right-most lane.
 
 **18. What would it cost in a real car?**
 We have not costed production. The software reuses sensors the car already has; our bench parts cost about
