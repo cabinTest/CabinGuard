@@ -33,6 +33,33 @@ right lane and call for help. Then try the **Failures** and **Attacks** buttons.
 | our wheel/seat firmware in the Wokwi ESP32 simulator ([how](firmware/sensor_node_esp32/wokwi/README.md)) | `python run_demo.py --gateway rfc2217://localhost:4000 --real-sensors` |
 | the Wokwi board and CARLA together (the car drives in CARLA, the hands and seat come from the board) | `python run_demo.py --carla --traffic 8 --gateway rfc2217://localhost:4000 --real-sensors` |
 
+## See the full project
+
+The steps above need only Python. To see everything, including the car driving in a 3D simulator, you need a few
+more downloads. Each one is optional; skip any you don't need.
+
+| To see | Download | Size | Then |
+|---|---|---|---|
+| everything except the extras below | [Python 3.10 or newer](https://www.python.org/downloads/) (tick "Add to PATH") | about 30 MB, plus 200 MB of packages | `START_HERE.bat` → option 0 (once), then option 1 |
+| the webcam as the cabin camera | nothing, any laptop webcam works | - | option 2 |
+| **the car driving and stopping in CARLA** | [CARLA 0.9.15](https://github.com/carla-simulator/carla/releases/tag/0.9.15) for Windows **and** its *AdditionalMaps* package, plus [Python 3.9](https://www.python.org/downloads/release/python-3913/) | about 20 GB | see below |
+| our firmware running in a simulated ESP32 board | [VS Code with the Wokwi extension](https://docs.wokwi.com/vscode/getting-started) (free account) and [Arduino CLI](https://arduino.github.io/arduino-cli/latest/installation/) | about 1 GB | option 10, then option 7 ([steps](firmware/sensor_node_esp32/wokwi/README.md)) |
+| the checks on real recordings | the public datasets in [docs/DATASETS.md](docs/DATASETS.md) | 0.5 to 16 GB each | option 11 |
+| the real boards and radar | our ESP32 boards, CAN transceivers and the MR60BHA2 radar kit (hardware) | - | option 9, then option 8 |
+
+**CARLA in 4 steps (Windows):**
+
+1. Download `CARLA_0.9.15.zip` and `AdditionalMaps_0.9.15.zip` from the
+   [CARLA 0.9.15 release page](https://github.com/carla-simulator/carla/releases/tag/0.9.15). Unzip both into
+   `C:\Users\<you>\CARLA_0.9.15\` (the second one adds the Town06 highway). Somewhere else is fine too: then set
+   `CARLA_EXE` to the full path of `CarlaUE4.exe`.
+2. Install [Python 3.9](https://www.python.org/downloads/release/python-3913/) next to your normal Python (CARLA 0.9.15
+   only works with 3.9), then run: `py -3.9 -m pip install carla==0.9.15 numpy scipy`
+3. Double-click `START_HERE.bat` → option **3**. It starts CARLA by itself (about 1 minute), then the dashboard.
+4. On the dashboard, click **Cardiac faint**: in CARLA the car warns, changes to the right lane and stops among 8 other
+   cars. A dedicated graphics card is recommended; on a weaker laptop, use `-quality-level=Low` (see
+   [docs/SETUP.md](docs/SETUP.md)).
+
 ## Folder layout
 
 ```
