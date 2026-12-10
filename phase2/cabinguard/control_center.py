@@ -146,6 +146,8 @@ def main(argv=None) -> None:
              "world": ["--no-hands-node", "--no-seat-node"] if a.real_sensors else []}
     if a.gateway:
         extra["gateway"] = [a.gateway]
+        if "://" in a.gateway:   # Wokwi board: it can run far slower than real time, so wait longer for its frames
+            os.environ.setdefault("CABINGUARD_BOARD_TIMEOUT", "3.0")
     center = Center(extra, skip={"vmc"} if a.no_vmc else set())
     if a.carla:
         center.launcher.use_carla(a.traffic)

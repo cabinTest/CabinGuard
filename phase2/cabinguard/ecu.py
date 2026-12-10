@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import socket
 import time
 from typing import Dict, List, Optional
@@ -25,6 +26,9 @@ from .phase1.live_demo_cli import (PULSE_ABSENT, PULSE_PRESENT, FeatureExtractor
 from .phase1.secoc_engine import E2EProtector, HsmKeySlot, MrmAction, SecOCSender, mask_to_str
 from .phase1.synthetic_data_sim import CLASS_NAMES, CLASS_NORMAL, CLASS_SEIZURE, CLASS_SYNCOPE
 
+
+# Frames from the wheel/seat board must be newer than this. Longer for the Wokwi board, which can run slower than real time.
+BOARD_T = float(os.environ.get("CABINGUARD_BOARD_TIMEOUT", "0.3"))
 
 class CabinGuardECU:
     def __init__(self, webcam: bool = False, radar_port: Optional[str] = None):
@@ -40,7 +44,7 @@ class CabinGuardECU:
                                  fvm=C.PersistentFreshness("0F2"))
         self.hb = E2EProtector(C.ID_HEARTBEAT)
         self.rx = {i: D.E2ERx(i, t) for i, t in ((C.ID_EPS_TORQUE, 0.15), (C.ID_VEHICLE_DYN, 0.3), (C.ID_LANE_INFO, 0.3),
-                                                 (C.ID_HANDS_ON, 0.3), (C.ID_SEAT, 0.3), (C.ID_HMI_ACK, 1e9))}
+                                                 (C.ID_HANDS_ON, BOARD_T), (C.ID_SEAT, BOARD_T), (C.ID_HMI_ACK, 1e9))}
         self.can_ack_t = -1.0
         self.ack_key = C.load_or_create_key("secoc_ack.key", 32)
         self.ack_fvm = D.PersistentRxFreshness("0E2")

@@ -12,6 +12,7 @@ import argparse
 import threading
 import time
 
+from . import config as C
 from .can_bus import CanNode
 from .phase1.secoc_engine import CanFrame
 
@@ -38,7 +39,7 @@ def main() -> None:
     a = ap.parse_args()
     read, write = open_port(a.port)
     node = CanNode("RealBus")
-    stats = {"to_bus": 0, "from_bus": 0}
+    stats = {"to_board": 0, "from_board": 0}
 
     def uplink():
         buf = b""
@@ -56,15 +57,20 @@ def main() -> None:
                     except ValueError:
                         continue
                     node.send(frame)
-                    stats["from_bus"] += 1
+                    stats["from_board"] += 1
 
     threading.Thread(target=uplink, daemon=True).start()
-    print(f"gateway {a.port} <-> virtual CAN running")
+    # A network port (the Wokwi simulated board, or its stand-in) is a single sensor node, not a whole CAN bus: it only
+    # needs CabinGuard's heartbeat. Forwarding all ~200 frames/s slows the simulator so much that its own frames time out.
+    only = {C.ID_HEARTBEAT} if "://" in a.port else None
+    print(f"gateway {a.port} <-> virtual CAN running" + (" (heartbeat only to the board)" if only else ""))
     last = time.time()
     while True:
         for frame, ts, sender in node.recv_all():
+            if only is not None and frame.can_id not in only:
+                continue
             write(f"T {frame.can_id:03X} {len(frame.data)} {frame.data.hex().upper()}\n".encode())
-            stats["to_bus"] += 1
+            stats["to_board"] += 1
         if time.time() - last > 5:
             node.keepalive()
             print(stats)
