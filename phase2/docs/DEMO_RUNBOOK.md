@@ -15,27 +15,27 @@ Rehearse it at least 3 times on the demo laptop. Everything runs offline (no int
    (`--traffic 8` puts 8 other cars on the highway; the car only changes lane when the lane is free. Drop it if the
    laptop is slow.)
 4. The dashboard opens at http://localhost:8770. Put CARLA on the left half of the screen, the dashboard on the right.
-5. Click **Normal driving** once and check: the car drives, all sensor dots are green, "Gateway IDS: watching, no
-   alarm", "Brakes rejected: 0". (Rehearsed 24 Nov: faint -> alert +3.5 s, stop +23.8 s in the right-most lane,
-   eCall delivered, 8 cars, no collision.)
+5. Click **Normal driving** once and check: the car drives, all sensor dots are green, no alarm, nothing blocked yet.
+   Open **AI second opinion** in the dashboard so the judges can see it.
 
 ## The 2 minutes
+Keep it simple: show it working, don't explain the inside. If the judges want details, they will ask.
 Clicking a scenario restarts the car; the event starts 10 s later (that is your normal-driving intro).
 
-| Time | Do | Say (short) |
+| Time | Click | Say |
 |---|---|---|
-| 0:00 | Click **Cardiac faint** | "Normal highway driving at 110 km/h. Four sources watch the driver; nothing is worn." |
-| 0:10 | (event starts) | "Now the driver faints." |
-| 0:13 | Stage bar: Suspect (chime) | "About 3 seconds later CabinGuard suspects a faint: chime and dashboard warning." |
-| 0:16 | Verification (vibrating belt, OK button) | "It asks the driver to press I'm OK." (The simulated driver may press once or twice before fainting: the dashboard then shows the speed advisory; that is expected.) |
-| 0:21 | Confirmed, Deceleration | "Two sources agree: confirmed. CabinGuard only *requests* the stop, signed. The motion controller owns it." |
-| 0:23 | CARLA: car moves to the right lane, slows at 2.5 m/s² | "It moves to the right-most lane and brakes smoothly." |
-| 0:34 | Safe stop: hazards, parking brake | "Stopped: parking brake, doors unlocked, hazards." |
-| 0:38 | eCall panel: MSD_SENT, TLS 1.3 | "The telematics unit calls the emergency centre over TLS 1.3, with only the minimum data." |
-| 0:45 | Click **Normal driving**, wait 3 s, then **Forge stop request** and **Spoof brake command** | "Now an attacker on the bus, without keys." |
-| 1:00 | Security panel: rejected 10/10, gateway IDS alarm | "Every forged command is rejected and the gateway raises an alarm. The car never brakes." |
-| 1:15 | Click **Cardiac faint**, then **Crash CabinGuard ECU** once it is decelerating (optional) | "Even if CabinGuard crashes mid-stop, the stop finishes and the call still goes out." |
-| 1:50 | — | "Real data checked: real CAN attacks on a real car, real radar from 30 people. Details in the paper." |
+| 0:00 | **Cardiac faint** | "The car is driving normally on the highway at 110 km/h. Nothing is worn by the driver." |
+| 0:10 | (wait) | "Now the driver faints." |
+| 0:13 | (watch the stage bar: warning) | "A few seconds later the car notices and warns the driver." |
+| 0:16 | (watch: "Are you OK?") | "It asks: are you OK? No answer." (The simulated driver may press once before fainting; that is expected.) |
+| 0:21 | (watch: confirmed, slowing down) | "Two signs agree, so the car takes over. Here you can also see what our AI thinks." |
+| 0:23 | (CARLA: car moves right and slows) | "It moves to the right lane and brakes gently." |
+| 0:34 | (stopped: hazard lights) | "Stopped, hazard lights on, doors unlocked." |
+| 0:38 | (emergency call panel: sent) | "And it has called the emergency services." |
+| 0:45 | **Normal driving**, wait 3 s, then **Fake stop request** and **Fake brake command** | "Now a hacker tries to stop the car with fake messages." |
+| 1:00 | (security panel: blocked, alarm) | "Every fake message is blocked and an alarm goes off. The car keeps driving." |
+| 1:15 | **Cardiac faint**, then **Crash CabinGuard** once it is slowing down (optional) | "Even if our system crashes in the middle, the car still finishes the stop and calls for help." |
+| 1:50 | — | "We also tested it on real recordings. Happy to show more in the questions." |
 
 ## If something goes wrong
 - CARLA frozen or not connected: stop with Ctrl+C, run `python run_demo.py` (no `--carla`): same dashboard, built-in car model.
