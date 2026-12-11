@@ -11,7 +11,8 @@ same CAN messages as sim_world.
 
 Behaviour
   normal driving : our own simple driver model (speed loop + waypoint lane keeping; no CARLA autopilot, which slowed
-                   down by itself before junctions); the car starts at cruise speed
+                   down by itself before junctions); the car starts at cruise speed and slows down before bends
+                   (2.5 m/s2 sideways at most), so it takes the hairpin at the end of the demo straight
   seizure wedge  : the stuck accelerator raises the target speed until the VMC cuts the throttle
   VMC stop       : closed-loop brake tracks the VMC's target deceleration (measured, not a fixed pedal); lane keeping
                    by waypoints, never taking an exit;
@@ -47,6 +48,8 @@ SUBSTEPS = 3                   # CARLA frames per 100 ms CabinGuard tick (30 fps
 CAM_SMOOTH = 0.25
 LIGHT_LOOKAHEAD_M = 80.0       # look for traffic lights this far ahead on our route
 LIGHT_DECEL = 2.5              # comfortable deceleration when stopping for a red light (m/s2)
+CURVE_LAT_ACC = 2.5            # sideways acceleration allowed in a bend (m/s2): a 50 m bend is taken at about 40 km/h
+CURVE_DECEL = 1.5              # gentle slowing before a bend (m/s2), planned early
 LIGHT_STOP_GAP = 4.0           # stop this many metres before the light's stop line              # chase camera follows the car smoothly (fraction of the gap closed per frame)
 WEDGE_KPH_PER_PCT = 0.33       # stuck accelerator: extra target speed per % of pedal above the driver's normal pedal
 
@@ -142,11 +145,12 @@ class CarlaWorld(World):
 
     # ------------------------------------------------------------ vehicle lifecycle
     def spawn(self) -> None:
-        for a in self.npcs + ([self.col_sensor] if self.col_sensor else []):
-            a.destroy()
-        self.npcs, self.col_sensor = [], None
-        if self.ego is not None:
-            self.ego.destroy()
+        for a in self.npcs + ([self.col_sensor] if self.col_sensor else []) + ([self.ego] if self.ego else []):
+            try:
+                a.destroy()
+            except RuntimeError:        # already gone (CARLA removed it): nothing to clean up
+                pass
+        self.npcs, self.col_sensor, self.ego = [], None, None
         bp = self.cw.get_blueprint_library().filter("vehicle.tesla.model3")[0]
         start = self.pick_start()
         self.ego = self.cw.spawn_actor(bp, start)
@@ -290,6 +294,25 @@ class CarlaWorld(World):
         return True
 
     # ------------------------------------------------------------ our own driver model (no CARLA autopilot)
+    def _curve_speed(self, wp, v: float) -> float:
+        """Highest speed now that still lets the car take the bends ahead at CURVE_LAT_ACC, slowing at CURVE_DECEL.
+        Without it the car kept 110 km/h into the hairpin at the end of the demo straight and left the road."""
+        look = 40.0 + v * v / (2 * CURVE_DECEL)
+        cur, s, best = wp, 0.0, 99.0
+        yaw = cur.transform.rotation.yaw
+        while s < look:
+            nxt = self._follow(cur, 5.0)
+            if nxt is None:
+                break
+            s += 5.0
+            y = nxt.transform.rotation.yaw
+            k = abs(math.radians((y - yaw + 180) % 360 - 180)) / 5.0        # curvature (1 / radius)
+            yaw, cur = y, nxt
+            if k > 1e-3:
+                v_bend = math.sqrt(CURVE_LAT_ACC / k)
+                best = min(best, math.sqrt(v_bend * v_bend + 2 * CURVE_DECEL * max(0.0, s - 5.0)))
+        return best
+
     def _steer(self, wp, carla_v: float) -> float:
         """Pure pursuit to a waypoint ahead in lane `wp`; at forks, the branch that keeps the heading (no exits)."""
         tf = self.ego.get_transform()
@@ -317,6 +340,8 @@ class CarlaWorld(World):
             # same effect as our built-in car model (110 -> about 134 km/h with the pedal held near 95 %); a larger
             # effect pushed CARLA to 170 km/h, where the simulated driver's signals no longer match the clinical model
             target_v = (float(self.cfg["speed_kph"]) + WEDGE_KPH_PER_PCT * wedge) / 3.6
+            # the car's lane keeping slows down for bends (the demo straight ends in a hairpin after about 900 m)
+            target_v = min(target_v, self._curve_speed(wp, carla_v))
             stop_d = self._light_stop_distance(wp, carla_v) if self.sim.driver_conscious() else None
             if stop_d is not None:                                  # red light ahead: comfortable stop before the line
                 target_v = min(target_v, math.sqrt(2.0 * LIGHT_DECEL * max(0.0, stop_d - LIGHT_STOP_GAP)))
@@ -332,7 +357,7 @@ class CarlaWorld(World):
                     self.brk_light = max(0.0, min(0.6, getattr(self, "brk_light", 0.05) + 0.012 * (a_req - self.a_meas)))
                     brake = self.brk_light
             elif err < -2.0:
-                self.thr, brake = 0.0, 0.03
+                self.thr, brake = 0.0, min(0.12, 0.03 + 0.006 * (-err - 2.0))    # firmer when far above the target
             else:
                 self.brk_light = 0.05
                 self.thr = max(0.0, min(1.0, self.thr + 0.03 * err))
@@ -356,6 +381,8 @@ class CarlaWorld(World):
         self.at_right_edge = right is None
         # closed-loop brake: track the VMC's requested deceleration (2.5 m/s2), not a fixed pedal position
         target = v.decel_cmd_mps2 if v.decel_cmd_mps2 > 0 else 2.5
+        if carla_v > self._curve_speed(wp, carla_v) + 1.0:
+            target = max(target, 4.0)                   # a bend ahead is too sharp for this speed: brake harder
         # CARLA's brake is strong (0.2 gives about 10 m/s2) and its automatic gearbox drops to 1st gear, adding heavy
         # engine braking; in neutral the car coasts at about 0.8 m/s2, so the brake alone sets the deceleration.
         if carla_v > 0.5:
