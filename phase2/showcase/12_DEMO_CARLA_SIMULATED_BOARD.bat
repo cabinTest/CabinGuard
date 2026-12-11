@@ -13,6 +13,7 @@ echo.
 echo BEFORE this:
 echo   1. 10_BUILD_SIMULATED_BOARD.bat (once), then start the Wokwi simulator in VS Code.
 echo   2. Keep both hand switches ON while driving normally.
+echo Keep the VS Code window with the Wokwi board visible: Wokwi pauses the board when VS Code is hidden.
 echo.
 pause
 call showcase\_start_carla.bat

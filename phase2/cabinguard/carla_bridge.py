@@ -50,6 +50,8 @@ LIGHT_LOOKAHEAD_M = 80.0       # look for traffic lights this far ahead on our r
 LIGHT_DECEL = 2.5              # comfortable deceleration when stopping for a red light (m/s2)
 CURVE_LAT_ACC = 2.5            # sideways acceleration allowed in a bend (m/s2): a 50 m bend is taken at about 40 km/h
 CURVE_DECEL = 1.5              # gentle slowing before a bend (m/s2), planned early
+THR_KP = 0.06                  # speed loop: throttle per m/s of speed error
+THR_KI = 0.004                 # speed loop: throttle added per tick and per m/s of error (slow)
 LIGHT_STOP_GAP = 4.0           # stop this many metres before the light's stop line              # chase camera follows the car smoothly (fraction of the gap closed per frame)
 WEDGE_KPH_PER_PCT = 0.33       # stuck accelerator: extra target speed per % of pedal above the driver's normal pedal
 
@@ -166,7 +168,7 @@ class CarlaWorld(World):
             self.spawn_traffic(start, v0)
         self.target_lane = False
         self.at_right_edge = False
-        self.thr, self.brk, self.v_prev, self.a_meas = 0.3, 0.0, v0, 0.0
+        self.thr, self.thr_i, self.brk, self.v_prev, self.a_meas = 0.3, 0.3, 0.0, v0, 0.0
 
     def reset(self, cfg) -> None:
         super().reset(cfg)
@@ -359,8 +361,11 @@ class CarlaWorld(World):
             elif err < -2.0:
                 self.thr, brake = 0.0, min(0.12, 0.03 + 0.006 * (-err - 2.0))    # firmer when far above the target
             else:
+                # speed loop: proportional part for a quick answer, slow integral part for the throttle that holds the
+                # speed (an integral-only loop swung between about 90 and 120 km/h)
                 self.brk_light = 0.05
-                self.thr = max(0.0, min(1.0, self.thr + 0.03 * err))
+                self.thr_i = max(0.0, min(0.9, self.thr_i + THR_KI * err))
+                self.thr = max(0.0, min(1.0, self.thr_i + THR_KP * err))
                 brake = 0.0
             self.brk = 0.0
             self.ego.apply_control(carla.VehicleControl(throttle=self.thr if brake == 0.0 else 0.0, brake=brake,

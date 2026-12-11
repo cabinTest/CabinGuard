@@ -14,6 +14,11 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+%PY% showcase\wait_for_carla.py --already-open
+if not errorlevel 1 (
+  echo CARLA is already open: using it.
+  exit /b 0
+)
 echo Starting CARLA (Town06 highway, about 1 minute)...
 start "" "%CARLA_EXE%" -quality-level=Epic -windowed -ResX=1280 -ResY=720
 %PY% showcase\wait_for_carla.py
